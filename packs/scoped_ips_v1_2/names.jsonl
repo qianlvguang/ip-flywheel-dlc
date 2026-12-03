@@ -155,7 +155,7 @@
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__hiroshi_agasa","name_zh":"阿笠博士","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__jinpei_matsuda","name_zh":"松田阵平","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__juzo_megure","name_zh":"目暮十三","method":"editorial_zh_hans","source_url":"","aliases":[]}
-{"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__kaito_kuroba","name_zh":"黑羽快斗","method":"editorial_zh_hans","source_url":"","aliases":[]}
+{"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__kaito_kuroba","name_zh":"黑羽快斗","method":"editorial_zh_hans","source_url":"","aliases":["怪盗基德","怪盗キッド","Kaitou Kid"]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__kazuha_tooyama","name_zh":"远山和叶","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__kogorou_mouri","name_zh":"毛利小五郎","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__makoto_kyogoku","name_zh":"京极真","method":"editorial_zh_hans","source_url":"","aliases":[]}
@@ -163,7 +163,7 @@
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__miwako_satou","name_zh":"佐藤美和子","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__ran_mouri","name_zh":"毛利兰","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__saguru_hakuba","name_zh":"白马探","method":"editorial_zh_hans","source_url":"","aliases":[]}
-{"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__shuichi_akai","name_zh":"赤井秀一","method":"editorial_zh_hans","source_url":"","aliases":[]}
+{"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__shuichi_akai","name_zh":"赤井秀一","method":"editorial_zh_hans","source_url":"","aliases":["冲矢昴","沖矢 昴","Subaru Okiya"]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__sonoko_suzuki","name_zh":"铃木园子","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__tooru_amuro","name_zh":"安室透","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__vermouth","name_zh":"贝尔摩德","method":"editorial_zh_hans","source_url":"","aliases":[]}
@@ -264,7 +264,7 @@
 {"ip_doc_id":"naruto","doc_id":"naruto__tsunade_senju","name_zh":"纲手","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__bart_simpson","name_zh":"巴特·辛普森","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__homer_simpson","name_zh":"荷马·辛普森","method":"editorial_zh_hans","source_url":"","aliases":[]}
-{"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__krusty_the_clown","name_zh":"小丑克鲁斯蒂","method":"editorial_zh_hans","source_url":"","aliases":[]}
+{"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__krusty_the_clown","name_zh":"小丑克鲁斯蒂","method":"editorial_zh_hans","source_url":"","aliases":["Krusty the Klown"]}
 {"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__lisa_simpson","name_zh":"丽莎·辛普森","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__maggie_simpson","name_zh":"玛吉·辛普森","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__marge_simpson","name_zh":"玛芝·辛普森","method":"editorial_zh_hans","source_url":"","aliases":[]}
@@ -1117,7 +1117,7 @@
 {"ip_doc_id":"adventuretime","doc_id":"adventuretime__finn","name_zh":"芬恩","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"adventuretime","doc_id":"adventuretime__ice_king","name_zh":"冰霸王","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"adventuretime","doc_id":"adventuretime__jake","name_zh":"杰克","method":"editorial_zh_hans","source_url":"","aliases":[]}
-{"ip_doc_id":"adventuretime","doc_id":"adventuretime__marceline","name_zh":"玛瑟琳","method":"editorial_zh_hans","source_url":"","aliases":[]}
+{"ip_doc_id":"adventuretime","doc_id":"adventuretime__marceline","name_zh":"玛瑟琳","method":"editorial_zh_hans","source_url":"","aliases":["Marceline the Vampire Queen","吸血鬼女王玛瑟琳"]}
 {"ip_doc_id":"amongus","doc_id":"amongus__crewmate","name_zh":"船员","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"amongus","doc_id":"amongus__impostor","name_zh":"内鬼","method":"editorial_zh_hans","source_url":"","aliases":[]}
 {"ip_doc_id":"anpanman","doc_id":"anpanman__anpanman_character","name_zh":"面包超人","method":"editorial_zh_hans","source_url":"","aliases":[]}
@@ -1455,3 +1455,5 @@
 {"ip_doc_id":"pokemon","doc_id":"pokemon__pikachu_shiny","name_zh":"异色皮卡丘","method":"pokemon_dex_legacy","source_url":"","aliases":[]}
 {"ip_doc_id":"pokemon","doc_id":"pokemon__ponyta_galar","name_zh":"小火马（伽勒尔的样子）","method":"pokemon_dex_legacy","source_url":"","aliases":[]}
 {"ip_doc_id":"pokemon","doc_id":"pokemon__sceptile_mega","name_zh":"超级蜥蜴王","method":"pokemon_dex_legacy","source_url":"","aliases":[]}
+{"ip_doc_id":"meitanteikonan","doc_id":"meitanteikonan__ai_haibara","name_zh":"宫野志保/灰原哀","method":"confirmed_character_alias","source_url":"https://www.ytv.co.jp/conan/character/haibara/","aliases":["灰原 哀","Haibara Ai"]}
+{"ip_doc_id":"thesimpsonver2","doc_id":"thesimpsonver2__clancy_wiggum","name_zh":"克兰西·维古姆","method":"confirmed_character_alias","source_url":"https://www.tvmaze.com/characters/16570/the-simpsons-chief-clancy-wiggum","aliases":["Chief Clancy Wiggum","Chief Wiggum"]}

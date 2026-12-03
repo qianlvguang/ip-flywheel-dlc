@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "base_generated_at": "2026-12-03T03:52:43.642892+00:00",
   "entries": [
     {
@@ -411,5 +411,30 @@
       "target_met": true
     }
   ],
-  "verified_gallery_at": "2026-12-03T07:51:07.117631+00:00"
+  "verified_gallery_at": "2026-12-03T08:05:29.295763+00:00",
+  "character_cards": {
+    "new_cards": 24,
+    "portraits_reassigned_to_existing_cards": 6,
+    "portraits_attached_total": 66,
+    "by_ip": {
+      "meitanteikonan": {
+        "new_cards": 5,
+        "portraits_reassigned": 3,
+        "cards_before": 25,
+        "cards_after": 30
+      },
+      "thesimpsonver2": {
+        "new_cards": 19,
+        "portraits_reassigned": 2,
+        "cards_before": 14,
+        "cards_after": 33
+      },
+      "adventuretime": {
+        "new_cards": 0,
+        "portraits_reassigned": 1,
+        "cards_before": 12,
+        "cards_after": 12
+      }
+    }
+  }
 }

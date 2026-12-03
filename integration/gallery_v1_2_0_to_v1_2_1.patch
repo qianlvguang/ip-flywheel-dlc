@@ -1,0 +1,44 @@
+--- a/build_gallery.py
++++ b/build_gallery.py
+@@ -400,12 +400,28 @@
+ def _apply_ip_scope(
+     pack: Path, docs: dict[str, dict[str, Any]], assets: list[dict[str, Any]],
+ ) -> tuple[dict[str, str], list[tuple[dict[str, Any], Path]]]:
+-    """Apply reviewed names and identity aliases, and resolve local reference images."""
++    """Load reviewed character records, names, identity aliases, and reference images."""
+     scope_path = pack / "scope.json"
+     if not scope_path.is_file():
+         return {}, []
+     scope = json.loads(scope_path.read_text(encoding="utf-8"))
+     root_ids = {row["doc_id"] for row in scope["entities"]}
++
++    for row in read_jsonl(pack / "characters.jsonl"):
++        parent_id, doc_id = row["ip_doc_id"], row["doc_id"]
++        parent = docs.get(parent_id)
++        if (parent_id not in root_ids or not parent or parent.get("doc_level") != "macro"
++                or parent.get("category_type") != "media_anime_game"
++                or doc_id in docs or not doc_id.startswith(f"{parent_id}__")
++                or not row["source_url"].startswith("https://")):
++            raise ValueError(f"Invalid or repeated DLC character: {doc_id}")
++        docs[doc_id] = {
++            "doc_id": doc_id, "parent_doc_id": parent_id, "category_type": parent["category_type"],
++            "doc_level": "submodule", "submodule_type": "character", "origin": "dlc_ip_scope",
++            "name_zh": row["name_zh"], "name_en": row["name_en"], "aliases": row["aliases"],
++            "summary_text": row["summary_text"], "source_name_zh": row["source_url"],
++            "has_scoped_name": True, "mounted_asset_ids": [],
++        }
+ 
+     def owner(doc_id: str) -> str:
+         doc = docs.get(doc_id)
+@@ -872,8 +888,9 @@
+             if c.get("has_scoped_name"):
+                 sub_obj["name_source"] = c["source_name_zh"]
+                 sub_obj["al"] = [a for a in c.get("aliases", []) if a not in (sub_obj["zh"], sub_obj["en"])]
+-                if not sub_obj["en"] and c["name_before_scope"] != sub_obj["zh"]:
+-                    sub_obj["en"] = c["name_before_scope"]
++                prior_name = c.get("name_before_scope", "")
++                if not sub_obj["en"] and prior_name != sub_obj["zh"]:
++                    sub_obj["en"] = prior_name
+             if entry := catalog_entries.get(c["doc_id"]):
+                 names = entry["names"]
+                 local_image = str(entry.get("local_image") or "")

@@ -1,6 +1,6 @@
 --- a/build_gallery.py
 +++ b/build_gallery.py
-@@ -395,6 +395,88 @@
+@@ -395,6 +395,104 @@
      except Exception:
          tmp.unlink(missing_ok=True)
          raise
@@ -9,12 +9,28 @@
 +def _apply_ip_scope(
 +    pack: Path, docs: dict[str, dict[str, Any]], assets: list[dict[str, Any]],
 +) -> tuple[dict[str, str], list[tuple[dict[str, Any], Path]]]:
-+    """Apply reviewed names and identity aliases, and resolve local reference images."""
++    """Load reviewed character records, names, identity aliases, and reference images."""
 +    scope_path = pack / "scope.json"
 +    if not scope_path.is_file():
 +        return {}, []
 +    scope = json.loads(scope_path.read_text(encoding="utf-8"))
 +    root_ids = {row["doc_id"] for row in scope["entities"]}
++
++    for row in read_jsonl(pack / "characters.jsonl"):
++        parent_id, doc_id = row["ip_doc_id"], row["doc_id"]
++        parent = docs.get(parent_id)
++        if (parent_id not in root_ids or not parent or parent.get("doc_level") != "macro"
++                or parent.get("category_type") != "media_anime_game"
++                or doc_id in docs or not doc_id.startswith(f"{parent_id}__")
++                or not row["source_url"].startswith("https://")):
++            raise ValueError(f"Invalid or repeated DLC character: {doc_id}")
++        docs[doc_id] = {
++            "doc_id": doc_id, "parent_doc_id": parent_id, "category_type": parent["category_type"],
++            "doc_level": "submodule", "submodule_type": "character", "origin": "dlc_ip_scope",
++            "name_zh": row["name_zh"], "name_en": row["name_en"], "aliases": row["aliases"],
++            "summary_text": row["summary_text"], "source_name_zh": row["source_url"],
++            "has_scoped_name": True, "mounted_asset_ids": [],
++        }
 +
 +    def owner(doc_id: str) -> str:
 +        doc = docs.get(doc_id)
@@ -89,7 +105,7 @@
  
  
  def _ensure_local_thumb(src: Path, thumbs_dir: Path, stem: str, max_dim: int = 280) -> tuple[str, bool]:
-@@ -552,8 +634,17 @@
+@@ -552,8 +650,17 @@
          if did in docs_by_id:
              raise ValueError(f"DLC document ID already exists in L1: {did}")
          docs_by_id[did] = doc
@@ -108,7 +124,7 @@
      children_by_parent: dict[str, list[dict[str, Any]]] = defaultdict(list)
      for d in docs:
          pid = d.get("parent_doc_id")
-@@ -608,6 +699,7 @@
+@@ -608,6 +715,7 @@
          f_subs = {pool.submit(_ensure_local_thumb, src_p, thumbs_dir, s_stem): s_stem for s_stem, src_p in sub_jobs}
          f_sheets = {pool.submit(_ensure_local_sheet, sp, sheets_dir / filename): filename
                      for sp, filename, _, _ in sheet_entries}
@@ -116,7 +132,7 @@
  
          for fut, stem in f_assets.items():
              rel_u, fb = fut.result()
-@@ -621,6 +713,11 @@
+@@ -621,6 +729,11 @@
                  thumb_fallbacks += 1
          for fut, filename in f_sheets.items():
              rendered_sheets[filename] = fut.result()
@@ -128,19 +144,20 @@
  
      # Build compact assets payload (zero `..` URLs)
      asset_best_by_id: dict[str, dict[str, Any]] = {}
-@@ -772,6 +869,11 @@
+@@ -772,6 +885,12 @@
                  "persp": persp_compact[:3],
                  "aids": caids,
              }
 +            if c.get("has_scoped_name"):
 +                sub_obj["name_source"] = c["source_name_zh"]
 +                sub_obj["al"] = [a for a in c.get("aliases", []) if a not in (sub_obj["zh"], sub_obj["en"])]
-+                if not sub_obj["en"] and c["name_before_scope"] != sub_obj["zh"]:
-+                    sub_obj["en"] = c["name_before_scope"]
++                prior_name = c.get("name_before_scope", "")
++                if not sub_obj["en"] and prior_name != sub_obj["zh"]:
++                    sub_obj["en"] = prior_name
              if entry := catalog_entries.get(c["doc_id"]):
                  names = entry["names"]
                  local_image = str(entry.get("local_image") or "")
-@@ -874,7 +976,9 @@
+@@ -874,7 +993,9 @@
              "verified_assets": verified_cnt,
              "has_pending": has_pending,
              "cols": _macro_collections(d, children, media_era_by_id),
@@ -151,7 +168,7 @@
              **({"sdocs": sdocs_by_root[did]} if did in sdocs_by_root else {}),
          }
          macro_lookup[did] = m_obj
-@@ -1063,6 +1167,7 @@
+@@ -1063,6 +1184,7 @@
          "mega_coverage": mega_coverage,
          "macros": macros_core,
          "assets": assets_core,
@@ -159,7 +176,7 @@
          "aux_shards": aux_shards_manifest,
          "_aux_shards_payload": aux_shards_payload,
          "dlc_mount": dlc_meta,
-@@ -1082,7 +1187,7 @@
+@@ -1082,7 +1204,7 @@
          "core_macros_count": len(macros_core),
          "aux_macros_count": aux_macros_total,
          "assets_count": len(assets_compact),
@@ -168,7 +185,7 @@
          "confusable_pairs_count": len(confusable_pairs),
          "contact_sheets_count": len(contact_sheets),
      }
-@@ -1455,6 +1560,7 @@
+@@ -1455,6 +1577,7 @@
    window.IP_FLYWHEEL_SHARDS = window.IP_FLYWHEEL_SHARDS || {};
    const macroMap = Object.create(null);
    const subParentMap = Object.create(null);
@@ -176,7 +193,7 @@
    const assetById = Object.create(null);
    const auxMacrosByPool = Object.create(null);
    const loadedShardPools = Object.create(null);
-@@ -1475,6 +1581,9 @@
+@@ -1475,6 +1598,9 @@
    }
    registerMacros(G.macros);
    registerAssets(G.assets);
@@ -186,7 +203,7 @@
  
    function ensureAuxShard(poolId, onReady) {
      if (loadedShardPools[poolId]) { onReady(); return; }
-@@ -1802,7 +1911,8 @@
+@@ -1802,7 +1928,8 @@
        if (state.hasImg === "partial" && (m.c_tot === 0 || m.c_img >= m.c_tot)) return false;
        if (state.hasImg === "empty" && m.tot_assets > 0) return false;
        if (q) {
@@ -196,7 +213,7 @@
          if (hay.indexOf(q) === -1) return false;
        }
        return true;
-@@ -3021,6 +3131,8 @@
+@@ -3021,6 +3148,8 @@
    }
  
    function openDocDrawer(rawId, focusSubId, workFilter) {
@@ -205,7 +222,7 @@
      const isSub = !!subParentMap[rawId];
      const macroId = macroMap[rawId] ? rawId : (subParentMap[rawId] || rawId);
      const resolvedFocus = focusSubId || (isSub ? rawId : "");
-@@ -3040,12 +3152,12 @@
+@@ -3040,12 +3169,12 @@
        const items = (aids || []).map(id => assetById[id]).filter(Boolean);
        if (!items.length) return "<div style='font-size:12px;color:var(--muted);'>暂无直接挂载图片</div>";
        return `<div class="strip">${items.map(a => `
@@ -222,7 +239,7 @@
              ${a.variant ? `<div>${esc(a.variant)}</div>` : ""}
            </div>
          </div>`).join("")}</div>`;
-@@ -3060,7 +3172,9 @@
+@@ -3060,7 +3189,9 @@
              <span class="tag">${esc(({ faction: "阵营势力", symbol_element: "核心元素/符号", work_reference: "作品参考图", product_design: "收藏编号", character: "角色" })[s.st] || s.st)}</span>
            </div>
          </div>
