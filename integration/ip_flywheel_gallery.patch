@@ -1,5 +1,5 @@
 diff --git a/build_gallery.py b/build_gallery.py
-index 73fbeeb9..bc8a92dd 100644
+index 73fbeeb9..0d2987f7 100644
 --- a/build_gallery.py
 +++ b/build_gallery.py
 @@ -207,6 +207,8 @@ def _macro_collections(doc: dict[str, Any], children: list[dict[str, Any]], medi
@@ -157,7 +157,96 @@ index 73fbeeb9..bc8a92dd 100644
  def _atomic_copy(src: Path, dest: Path) -> None:
      tmp = dest.with_name(f".{dest.name}.tmp.{os.getpid()}")
      try:
-@@ -335,6 +476,13 @@ def build_gallery_payload(
+@@ -256,6 +397,88 @@ def _atomic_copy(src: Path, dest: Path) -> None:
+         raise
+ 
+ 
++def _apply_ip_scope(
++    pack: Path, docs: dict[str, dict[str, Any]], assets: list[dict[str, Any]],
++) -> tuple[dict[str, str], list[tuple[dict[str, Any], Path]]]:
++    """Apply reviewed names and identity aliases, and resolve local reference images."""
++    scope_path = pack / "scope.json"
++    if not scope_path.is_file():
++        return {}, []
++    scope = json.loads(scope_path.read_text(encoding="utf-8"))
++    root_ids = {row["doc_id"] for row in scope["entities"]}
++
++    def owner(doc_id: str) -> str:
++        doc = docs.get(doc_id)
++        return (doc.get("parent_doc_id") or doc_id) if doc else ""
++
++    redirects: dict[str, str] = {}
++    alias_rows = read_jsonl(pack / "identity_aliases.jsonl")
++    for row in alias_rows:
++        previous, canonical = row["doc_id"], row["canonical_doc_id"]
++        if (previous in redirects or previous == canonical or owner(previous) not in root_ids
++                or owner(previous) != owner(canonical) or previous in root_ids or canonical in root_ids
++                or docs[previous].get("submodule_type") != docs[canonical].get("submodule_type")):
++            raise ValueError(f"Invalid DLC identity alias: {previous} -> {canonical}")
++        redirects[previous] = canonical
++    if redirects.keys() & redirects.values():
++        raise ValueError("DLC identity aliases must resolve directly to a canonical ID")
++    for previous, canonical in redirects.items():
++        source, target = docs[previous], docs[canonical]
++        target["aliases"] = list(dict.fromkeys([
++            *target.get("aliases", []), source.get("name_zh", ""), source.get("name_en", ""), previous,
++            *source.get("aliases", []),
++        ]))
++        target["mounted_asset_ids"] = list(dict.fromkeys([
++            *target.get("mounted_asset_ids", []), *source.get("mounted_asset_ids", []),
++        ]))
++    for a in assets:
++        if a.get("mounted_doc_id") in redirects:
++            a["mounted_doc_id"] = redirects[a["mounted_doc_id"]]
++    for previous in redirects:
++        del docs[previous]
++
++    named: set[str] = set()
++    for row in read_jsonl(pack / "names.jsonl"):
++        doc_id = row["doc_id"]
++        if owner(doc_id) not in root_ids or owner(doc_id) != row["ip_doc_id"] or doc_id in named:
++            raise ValueError(f"Invalid or repeated DLC name: {doc_id}")
++        named.add(doc_id)
++        doc = docs[doc_id]
++        doc["name_before_scope"] = doc.get("name_zh", "")
++        doc["aliases"] = list(dict.fromkeys(filter(None, [
++            *doc.get("aliases", []), doc.get("name_zh", ""), *row.get("aliases", []),
++        ])))
++        doc["name_zh"] = row["name_zh"]
++        doc["source_name_zh"] = row.get("source_url", "")
++        doc["has_scoped_name"] = True
++
++    local_refs: list[tuple[dict[str, Any], Path]] = []
++    existing_ids = {a["asset_id"] for a in assets}
++    for row in read_jsonl(pack / "assets.jsonl"):
++        doc_id = redirects.get(row["doc_id"], row["doc_id"])
++        digest = row["sha256"]
++        asset_id = f"ast_scope_{digest[:16]}"
++        source_url = row["source_url"]
++        if (owner(doc_id) not in root_ids or owner(doc_id) != row["ip_doc_id"]
++                or not source_url.startswith("https://") or not row["image_url"].startswith("https://")
++                or asset_id in existing_ids):
++            raise ValueError(f"Invalid or repeated DLC reference: {row['doc_id']} / {asset_id}")
++        existing_ids.add(asset_id)
++        file = (pack / row["pack_rel_path"]).resolve()
++        if not file.is_relative_to(pack.resolve()):
++            raise ValueError(f"DLC reference escapes its pack: {file}")
++        if not file.is_file():
++            continue
++        if file_sha256(file) != digest:
++            raise ValueError(f"DLC reference digest mismatch: {file.name}")
++        local_refs.append(({
++            "id": asset_id, "doc": doc_id, "sha256": digest, "ext": file.suffix.lstrip("."),
++            "repo": "dlc_ip_scope", "st": "match", "src": row["kind"], "hint": row["label"],
++            "variant": row["kind_label"], "page": source_url, "credit": row["source_name"], "rr": "",
++        }, file))
++    return redirects, local_refs
++
++
+ def _ensure_local_thumb(src: Path, thumbs_dir: Path, stem: str, max_dim: int = 280) -> tuple[str, bool]:
+     """Renders cached WebP thumbnail under thumbs_dir (never emits `..`). Returns (rel_url, used_fallback)."""
+     webp_dest = thumbs_dir / f"{stem}.webp"
+@@ -335,6 +558,13 @@ def build_gallery_payload(
  
      docs = read_jsonl(paths.docs)
      assets = read_jsonl(paths.assets)
@@ -171,7 +260,7 @@ index 73fbeeb9..bc8a92dd 100644
      templates_path = paths.templates if paths.templates.is_file() else (RULE_BINDINGS_DIR / "templates_detached.jsonl")
      templates = read_jsonl(templates_path)
      substrates = read_jsonl(paths.substrates)
-@@ -398,6 +546,13 @@ def build_gallery_payload(
+@@ -398,7 +628,23 @@ def build_gallery_payload(
              media_era_by_id[entry["doc_id"]] = entry.get("era_group", "")
  
      docs_by_id: dict[str, dict[str, Any]] = {d["doc_id"]: d for d in docs}
@@ -181,11 +270,41 @@ index 73fbeeb9..bc8a92dd 100644
 +        if did in docs_by_id:
 +            raise ValueError(f"DLC document ID already exists in L1: {did}")
 +        docs_by_id[did] = doc
-+    docs = [*docs, *dlc_docs]
      workbench_batches, asset_batches = _workbench_batches(store_dir, docs_by_id, assets)
++    configured_scope = os.environ.get("IP_FLYWHEEL_SCOPE_PACK")
++    scope_dir = (
++        Path(configured_scope).expanduser().resolve() if configured_scope
++        else coding_root / "IP-Flywheel-DLC" / "packs" / "scoped_ips_v1_2"
++    )
++    if configured_scope or store_dir.resolve() == DEFAULT_STORE_DIR:
++        doc_redirects, scope_refs = _apply_ip_scope(scope_dir, docs_by_id, assets)
++    else:
++        doc_redirects, scope_refs = {}, []
++    docs = list(docs_by_id.values())
      children_by_parent: dict[str, list[dict[str, Any]]] = defaultdict(list)
      for d in docs:
-@@ -473,6 +628,8 @@ def build_gallery_payload(
+         pid = d.get("parent_doc_id")
+@@ -453,6 +699,7 @@ def build_gallery_payload(
+         f_subs = {pool.submit(_ensure_local_thumb, src_p, thumbs_dir, s_stem): s_stem for s_stem, src_p in sub_jobs}
+         f_sheets = {pool.submit(_ensure_local_sheet, sp, sheets_dir / filename): filename
+                     for sp, filename, _, _ in sheet_entries}
++        f_scope = {pool.submit(_ensure_local_thumb, file, thumbs_dir, pic["id"]): pic for pic, file in scope_refs}
+ 
+         for fut, stem in f_assets.items():
+             rel_u, fb = fut.result()
+@@ -466,6 +713,11 @@ def build_gallery_payload(
+                 thumb_fallbacks += 1
+         for fut, filename in f_sheets.items():
+             rendered_sheets[filename] = fut.result()
++        for fut, pic in f_scope.items():
++            url, fallback = fut.result()
++            if not fallback:
++                dlc_gallery_assets.append({**pic, "url": url})
++                docs_by_id[pic["doc"]].setdefault("mounted_asset_ids", []).append(pic["id"])
+ 
+     # Build compact assets payload (zero `..` URLs)
+     asset_best_by_id: dict[str, dict[str, Any]] = {}
+@@ -473,6 +725,8 @@ def build_gallery_payload(
      matched_previews: dict[tuple[str, str], str] = {}
      rank_map = {"match": 3, "rerouted": 2, "pending_visual_review": 1, "discarded": 0}
  
@@ -194,7 +313,7 @@ index 73fbeeb9..bc8a92dd 100644
      for a, exists, stem in asset_records_meta:
          st = a.get("verify_status", "")
          rel_u = rendered_thumbs.get(stem, "") if (exists and st != "discarded" and stem) else ""
-@@ -495,12 +652,22 @@ def build_gallery_payload(
+@@ -495,12 +749,22 @@ def build_gallery_payload(
          }
          assets_compact.append(compact_a)
          aid = a["asset_id"]
@@ -217,7 +336,7 @@ index 73fbeeb9..bc8a92dd 100644
      def _best_preview(aids: list[str]) -> tuple[str, str]:
          best_rank = -1
          best_url = ""
-@@ -524,13 +691,24 @@ def build_gallery_payload(
+@@ -524,13 +788,24 @@ def build_gallery_payload(
      for d in docs:
          if d.get("doc_level") != "macro":
              continue
@@ -244,7 +363,7 @@ index 73fbeeb9..bc8a92dd 100644
          sub_objs: list[dict[str, Any]] = []
          all_aids = list(d.get("mounted_asset_ids", []))
          char_previews: list[dict[str, str]] = []
-@@ -582,20 +760,45 @@ def build_gallery_payload(
+@@ -582,20 +857,50 @@ def build_gallery_payload(
                  }
                  for p in (c.get("perspectives") or [])
              ]
@@ -274,6 +393,11 @@ index 73fbeeb9..bc8a92dd 100644
 +                "persp": persp_compact[:3],
 +                "aids": caids,
 +            }
++            if c.get("has_scoped_name"):
++                sub_obj["name_source"] = c["source_name_zh"]
++                sub_obj["al"] = [a for a in c.get("aliases", []) if a not in (sub_obj["zh"], sub_obj["en"])]
++                if not sub_obj["en"] and c["name_before_scope"] != sub_obj["zh"]:
++                    sub_obj["en"] = c["name_before_scope"]
 +            if entry := catalog_entries.get(c["doc_id"]):
 +                names = entry["names"]
 +                local_image = str(entry.get("local_image") or "")
@@ -304,7 +428,7 @@ index 73fbeeb9..bc8a92dd 100644
  
          # Preserve previews for non-media submodules without a verified preview.
          if not is_media and not char_previews and children:
-@@ -608,9 +811,8 @@ def build_gallery_payload(
+@@ -608,9 +913,8 @@ def build_gallery_payload(
          if preview_url:
              doc_preview_url[did] = preview_url
  
@@ -316,7 +440,7 @@ index 73fbeeb9..bc8a92dd 100644
          has_pending = any(asset_best_by_id.get(aid, {}).get("st") == "pending_visual_review" for aid in all_aids)
          zh = d.get("name_zh", "")
          en = d.get("name_en", "")
-@@ -636,6 +838,11 @@ def build_gallery_payload(
+@@ -636,6 +940,11 @@ def build_gallery_payload(
          arch = str(d.get("ip_archetype") or ("studio_mega_ip" if works_compact else "standard_work"))
          c_tot = char_tot if is_media else len(children)
          c_img = char_with_img if is_media else sub_with_img
@@ -328,7 +452,7 @@ index 73fbeeb9..bc8a92dd 100644
          sec = str(d.get("industry_sector") or "")
          subt = str(d.get("design_subtype") or d.get("motif_subtype") or "")
  
-@@ -651,7 +858,7 @@ def build_gallery_payload(
+@@ -651,7 +960,7 @@ def build_gallery_payload(
              **({"subt": subt} if subt else {}),
              "orig": d.get("origin", ""),
              "sum": d.get("summary_text", ""),
@@ -337,7 +461,7 @@ index 73fbeeb9..bc8a92dd 100644
              "conf": d.get("confusable_doc_ids", []),
              "aids": list(d.get("mounted_asset_ids", [])),
              "works": works_compact,
-@@ -663,10 +870,12 @@ def build_gallery_payload(
+@@ -663,10 +972,14 @@ def build_gallery_payload(
              "c_tot": c_tot,
              "c_img": c_img,
              "c_prev": char_previews,
@@ -346,12 +470,14 @@ index 73fbeeb9..bc8a92dd 100644
              "verified_assets": verified_cnt,
              "has_pending": has_pending,
              "cols": _macro_collections(d, children, media_era_by_id),
-+            **({"catalog": {k: v for k, v in catalog.items() if k not in {"doc_id", "entries"}}} if catalog else {}),
++            **({"catalog": {**{k: v for k, v in catalog.items() if k not in {"doc_id", "entries", "related"}},
++                            "related": [row for row in catalog.get("related", []) if row["doc_id"] not in doc_redirects]}}
++               if catalog else {}),
 +            **({"sdocs": sdocs_by_root[did]} if did in sdocs_by_root else {}),
          }
          macro_lookup[did] = m_obj
          if tier == "auxiliary" and cat in AUXILIARY_POOLS:
-@@ -737,6 +946,8 @@ def build_gallery_payload(
+@@ -737,6 +1050,8 @@ def build_gallery_payload(
                  "macros_count": len(pmacros),
                  "assets_count": len(passets),
              })
@@ -360,15 +486,27 @@ index 73fbeeb9..bc8a92dd 100644
  
      contact_sheets: list[dict[str, str]] = [
          {"name": sp.name, "url": rendered_sheets[filename], "group": group, "batch": bid}
-@@ -854,6 +1065,7 @@ def build_gallery_payload(
+@@ -852,8 +1167,10 @@ def build_gallery_payload(
+         "mega_coverage": mega_coverage,
+         "macros": macros_core,
          "assets": assets_core,
++        "doc_redirects": doc_redirects,
          "aux_shards": aux_shards_manifest,
          "_aux_shards_payload": aux_shards_payload,
 +        "dlc_mount": dlc_meta,
          "workbench_batches": workbench_batches,
          "inventory_audit_available": (gallery_dir / "inventory_audit.html").is_file(),
          "confusable_pairs": confusable_pairs,
-@@ -1086,6 +1298,19 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -870,7 +1187,7 @@ def build_gallery_payload(
+         "core_macros_count": len(macros_core),
+         "aux_macros_count": aux_macros_total,
+         "assets_count": len(assets_compact),
+-        "thumbs_rendered": len(rendered_thumbs),
++        "thumbs_rendered": len(rendered_thumbs) + sum(a["repo"] == "dlc_ip_scope" for a in dlc_gallery_assets),
+         "confusable_pairs_count": len(confusable_pairs),
+         "contact_sheets_count": len(contact_sheets),
+     }
+@@ -1086,6 +1403,19 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
    .asset-tile .stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
    .asset-meta { padding: 6px 8px; font-size: 11px; color: var(--muted); }
    .sub-panel { border: 1px solid var(--border); border-radius: 6px; padding: 12px; background: var(--paper); margin-bottom: 10px; }
@@ -388,7 +526,7 @@ index 73fbeeb9..bc8a92dd 100644
    .work-header { border: 1px solid #C7D7FA; border-radius: 6px; padding: 10px 12px; background: var(--cobalt-soft); margin: 12px 0 8px; }
    .persp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin: 6px 0 8px; }
    .persp-card { border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; background: var(--surface); font-size: 11px; }
-@@ -1166,6 +1391,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1166,6 +1496,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
  
        <div class="rail-section-title" style="margin-top:12px;">知识维护工作台</div>
        <nav class="nav-group">
@@ -396,7 +534,25 @@ index 73fbeeb9..bc8a92dd 100644
          <button class="nav-btn" data-tab="workbench"><span>资产与批次工作台</span><span class="nav-count" id="cnt-wb" title="全库资产记录数">0</span></button>
          <a class="nav-btn" id="inventory-audit-link" href="inventory_audit.html" hidden>清单覆盖核验</a>
        </nav>
-@@ -1285,6 +1511,34 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1229,6 +1560,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+   window.IP_FLYWHEEL_SHARDS = window.IP_FLYWHEEL_SHARDS || {};
+   const macroMap = Object.create(null);
+   const subParentMap = Object.create(null);
++  const docRedirects = Object.assign(Object.create(null), G.doc_redirects);
+   const assetById = Object.create(null);
+   const auxMacrosByPool = Object.create(null);
+   const loadedShardPools = Object.create(null);
+@@ -1249,6 +1581,9 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+   }
+   registerMacros(G.macros);
+   registerAssets(G.assets);
++  Object.entries(docRedirects).forEach(([previous, canonical]) => {
++    if (subParentMap[canonical]) subParentMap[previous] = subParentMap[canonical];
++  });
+ 
+   function ensureAuxShard(poolId, onReady) {
+     if (loadedShardPools[poolId]) { onReady(); return; }
+@@ -1285,6 +1620,34 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      document.head.appendChild(sc);
    }
  
@@ -431,7 +587,7 @@ index 73fbeeb9..bc8a92dd 100644
    function esc(str) {
      return String(str == null ? "" : str)
        .replace(/&/g, "&amp;")
-@@ -1387,6 +1641,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1387,6 +1750,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      aux_tech_software_icons: ["软件 / Web 图标冷池（独立副池）", "冻结在 ~3,200 项不再扩池；保留供跨模态同名消歧防误伤，不混入消费品牌主池"],
      aux_public_visual_primitives: ["公共视觉负样本底池（独立副池）", "无明确版权归属的通用 Emoji 与街头符号；专供下游合成与评测作硬负样本对照"],
      workbench: ["资产与批次工作台", "从入库批次查资产与核验拼图，或检视专题知识树、易混对照与外置下游绑定"],
@@ -439,7 +595,7 @@ index 73fbeeb9..bc8a92dd 100644
      sch_coverage: ["SCH 覆盖进度", "按外部角色或作品名录核对建档、挂图和缺口"],
      game_coverage: ["群像游戏全量名录基准", "按官方 API 与 Wiki 全量角色分母客观评定 S / A / B / C 完成度等级"],
      anime_coverage: ["经典动漫核心名录基准", "按 AniList 核心主角与高收藏 Top-K 分母客观评定 S / A / B / C 完成度等级"],
-@@ -1415,6 +1670,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1415,6 +1779,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      tmplQ: "",
      tmplPage: 1,
      tmplStatus: "all",
@@ -452,7 +608,7 @@ index 73fbeeb9..bc8a92dd 100644
    };
  
    const S = G.summary;
-@@ -1428,6 +1689,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1428,6 +1798,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
    document.getElementById("cnt-design").textContent = G.macros.filter(m => belongsToIsland(m, "island_design")).length.toLocaleString();
    document.getElementById("cnt-culture").textContent = G.macros.filter(m => belongsToIsland(m, "island_culture")).length.toLocaleString();
    document.getElementById("cnt-wb").textContent = S.assets_total.toLocaleString();
@@ -465,7 +621,17 @@ index 73fbeeb9..bc8a92dd 100644
    if (G.pool_plan) {
      document.querySelector('[data-tab="pool_plan"]').hidden = false;
    }
-@@ -1854,11 +2121,11 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1535,7 +1911,8 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+       if (state.hasImg === "partial" && (m.c_tot === 0 || m.c_img >= m.c_tot)) return false;
+       if (state.hasImg === "empty" && m.tot_assets > 0) return false;
+       if (q) {
+-        const hay = [m.id, m.zh, m.en, m.al.join(" "), m.subs.map(s => s.id + " " + s.zh + " " + s.en).join(" ")].join(" ").toLowerCase();
++        const hay = [m.id, m.zh, m.en, m.al.join(" "),
++          m.subs.map(s => [s.id, s.zh, s.en, ...(s.al || [])].join(" ")).join(" ")].join(" ").toLowerCase();
+         if (hay.indexOf(q) === -1) return false;
+       }
+       return true;
+@@ -1854,11 +2231,11 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
                  </div>
                  <div class="card-sum">${esc(m.sum || "以广度优先建档，正文后续迭代补充。")}</div>
                  <div class="card-foot">
@@ -479,7 +645,7 @@ index 73fbeeb9..bc8a92dd 100644
                    ${m.has_pending ? `<span class="tag warn">待复核</span>` : ""}
                  </div>
                </div>
-@@ -2321,9 +2588,285 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2321,9 +2698,285 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      else renderAssets(body);
    }
  
@@ -765,7 +931,7 @@ index 73fbeeb9..bc8a92dd 100644
      else if (state.tab === "workbench") renderWorkbench(root);
      else if (state.tab === "sch_coverage") renderSchCoverage(root);
      else if (state.tab === "game_coverage") renderGameCoverage(root);
-@@ -2356,6 +2899,127 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2356,7 +3009,130 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      lightbox.setAttribute("aria-hidden", "false");
    }
  
@@ -891,9 +1057,12 @@ index 73fbeeb9..bc8a92dd 100644
 +  }
 +
    function openDocDrawer(rawId, focusSubId, workFilter) {
++    rawId = docRedirects[rawId] || rawId;
++    focusSubId = docRedirects[focusSubId] || focusSubId;
      const isSub = !!subParentMap[rawId];
      const macroId = macroMap[rawId] ? rawId : (subParentMap[rawId] || rawId);
-@@ -2368,8 +3032,9 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     const resolvedFocus = focusSubId || (isSub ? rawId : "");
+@@ -2368,19 +3144,20 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
        `<span class="card-id">${esc(m.id)}</span>` +
        `<span class="tag">${esc(G.category_labels[m.cat] || m.cat)}</span>` +
        (m.sec && SECTOR_LABELS[m.sec] ? `<span class="tag ok">${esc(SECTOR_LABELS[m.sec])}</span>` : "") +
@@ -905,7 +1074,33 @@ index 73fbeeb9..bc8a92dd 100644
  
      const renderAssetStrip = (aids) => {
        const items = (aids || []).map(id => assetById[id]).filter(Boolean);
-@@ -2420,7 +3085,9 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+       if (!items.length) return "<div style='font-size:12px;color:var(--muted);'>暂无直接挂载图片</div>";
+       return `<div class="strip">${items.map(a => `
+-        <div class="asset-tile" data-open-lightbox="${esc(a.url)}" data-lb-title="${esc(a.id + " | " + a.doc + " | " + a.hint)}">
+-          <div class="stage">${a.url ? `<img src="${esc(a.url)}" loading="lazy" alt="${esc(a.hint || a.id)}" />` : `<div class="empty-plate">缺图</div>`}</div>
++        <div class="asset-tile">
++          <div class="stage" data-open-lightbox="${esc(a.url)}" data-lb-title="${esc(a.hint || a.id)}">${a.url ? `<img src="${esc(a.url)}" loading="lazy" alt="${esc(a.hint || a.id)}" />` : `<div class="empty-plate">缺图</div>`}</div>
+           <div class="asset-meta">
+             ${statusTag(a.st)}
+-            <div style="margin-top:4px;font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;">${esc(a.id)}</div>
+-            <div>${esc(a.repo)} / ${esc(a.ext)}</div>
++            <div style="margin-top:4px;overflow:hidden;text-overflow:ellipsis;" title="${esc(a.hint || a.id)}">${esc(a.hint || a.id)}</div>
++            <div>${a.page ? `<a href="${esc(a.page)}" target="_blank" rel="noopener noreferrer">${esc(a.credit || "查看来源")}</a>` : esc(a.repo + " / " + a.ext)}</div>
+             ${a.variant ? `<div>${esc(a.variant)}</div>` : ""}
+           </div>
+         </div>`).join("")}</div>`;
+@@ -2395,7 +3172,9 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+             <span class="tag">${esc(({ faction: "阵营势力", symbol_element: "核心元素/符号", work_reference: "作品参考图", product_design: "收藏编号", character: "角色" })[s.st] || s.st)}</span>
+           </div>
+         </div>
+-        <div class="card-id" style="margin:2px 0 6px;">${esc(s.id)} ${s.en ? "(" + esc(s.en) + ")" : ""}</div>
++        <div class="card-id" style="margin:2px 0 6px;">${esc(s.id)} ${s.en && s.en !== s.zh ? "(" + esc(s.en) + ")" : ""}
++          ${s.name_source && s.name_source.startsWith("https://") ? `<a href="${esc(s.name_source)}" target="_blank" rel="noopener noreferrer">名称来源</a>` : ""}
++        </div>
+         ${s.sum ? `<p style="margin:0 0 8px;font-size:13px;color:#334155;">${esc(s.sum)}</p>` : ""}
+         ${(s.persp && s.persp.length) ? `
+           <div class="persp-list">
+@@ -2420,7 +3199,9 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
  
      const activeWork = workFilter || "all";
      let subsSectionHtml = "";
@@ -916,7 +1111,7 @@ index 73fbeeb9..bc8a92dd 100644
        const shownWorks = activeWork === "all" ? m.works : m.works.filter(w => w.id === activeWork);
        const ungrouped = activeWork === "all" ? m.subs.filter(s => !s.wid) : [];
        subsSectionHtml = `
-@@ -2467,18 +3134,20 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2467,18 +3248,20 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      }
  
      document.getElementById("drawer-body").innerHTML = `
@@ -938,7 +1133,7 @@ index 73fbeeb9..bc8a92dd 100644
      `;
  
      const wChips = document.getElementById("drawer-work-chips");
-@@ -2491,6 +3160,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2491,6 +3274,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
  
      backdrop.classList.add("open");
      backdrop.setAttribute("aria-hidden", "false");
@@ -946,7 +1141,7 @@ index 73fbeeb9..bc8a92dd 100644
      if (resolvedFocus) {
        const targetEl = document.getElementById("sub-" + resolvedFocus);
        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-@@ -2561,6 +3231,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2561,6 +3345,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
    else if (location.hash === "#game-coverage" && G.game_coverage) setTab("game_coverage");
    else if (location.hash === "#anime-coverage" && G.anime_coverage) setTab("anime_coverage");
    else if (location.hash === "#mega-coverage" && G.mega_coverage) setTab("mega_coverage");

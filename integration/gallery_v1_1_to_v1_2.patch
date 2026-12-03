@@ -1,0 +1,235 @@
+--- a/build_gallery.py
++++ b/build_gallery.py
+@@ -395,6 +395,88 @@
+     except Exception:
+         tmp.unlink(missing_ok=True)
+         raise
++
++
++def _apply_ip_scope(
++    pack: Path, docs: dict[str, dict[str, Any]], assets: list[dict[str, Any]],
++) -> tuple[dict[str, str], list[tuple[dict[str, Any], Path]]]:
++    """Apply reviewed names and identity aliases, and resolve local reference images."""
++    scope_path = pack / "scope.json"
++    if not scope_path.is_file():
++        return {}, []
++    scope = json.loads(scope_path.read_text(encoding="utf-8"))
++    root_ids = {row["doc_id"] for row in scope["entities"]}
++
++    def owner(doc_id: str) -> str:
++        doc = docs.get(doc_id)
++        return (doc.get("parent_doc_id") or doc_id) if doc else ""
++
++    redirects: dict[str, str] = {}
++    alias_rows = read_jsonl(pack / "identity_aliases.jsonl")
++    for row in alias_rows:
++        previous, canonical = row["doc_id"], row["canonical_doc_id"]
++        if (previous in redirects or previous == canonical or owner(previous) not in root_ids
++                or owner(previous) != owner(canonical) or previous in root_ids or canonical in root_ids
++                or docs[previous].get("submodule_type") != docs[canonical].get("submodule_type")):
++            raise ValueError(f"Invalid DLC identity alias: {previous} -> {canonical}")
++        redirects[previous] = canonical
++    if redirects.keys() & redirects.values():
++        raise ValueError("DLC identity aliases must resolve directly to a canonical ID")
++    for previous, canonical in redirects.items():
++        source, target = docs[previous], docs[canonical]
++        target["aliases"] = list(dict.fromkeys([
++            *target.get("aliases", []), source.get("name_zh", ""), source.get("name_en", ""), previous,
++            *source.get("aliases", []),
++        ]))
++        target["mounted_asset_ids"] = list(dict.fromkeys([
++            *target.get("mounted_asset_ids", []), *source.get("mounted_asset_ids", []),
++        ]))
++    for a in assets:
++        if a.get("mounted_doc_id") in redirects:
++            a["mounted_doc_id"] = redirects[a["mounted_doc_id"]]
++    for previous in redirects:
++        del docs[previous]
++
++    named: set[str] = set()
++    for row in read_jsonl(pack / "names.jsonl"):
++        doc_id = row["doc_id"]
++        if owner(doc_id) not in root_ids or owner(doc_id) != row["ip_doc_id"] or doc_id in named:
++            raise ValueError(f"Invalid or repeated DLC name: {doc_id}")
++        named.add(doc_id)
++        doc = docs[doc_id]
++        doc["name_before_scope"] = doc.get("name_zh", "")
++        doc["aliases"] = list(dict.fromkeys(filter(None, [
++            *doc.get("aliases", []), doc.get("name_zh", ""), *row.get("aliases", []),
++        ])))
++        doc["name_zh"] = row["name_zh"]
++        doc["source_name_zh"] = row.get("source_url", "")
++        doc["has_scoped_name"] = True
++
++    local_refs: list[tuple[dict[str, Any], Path]] = []
++    existing_ids = {a["asset_id"] for a in assets}
++    for row in read_jsonl(pack / "assets.jsonl"):
++        doc_id = redirects.get(row["doc_id"], row["doc_id"])
++        digest = row["sha256"]
++        asset_id = f"ast_scope_{digest[:16]}"
++        source_url = row["source_url"]
++        if (owner(doc_id) not in root_ids or owner(doc_id) != row["ip_doc_id"]
++                or not source_url.startswith("https://") or not row["image_url"].startswith("https://")
++                or asset_id in existing_ids):
++            raise ValueError(f"Invalid or repeated DLC reference: {row['doc_id']} / {asset_id}")
++        existing_ids.add(asset_id)
++        file = (pack / row["pack_rel_path"]).resolve()
++        if not file.is_relative_to(pack.resolve()):
++            raise ValueError(f"DLC reference escapes its pack: {file}")
++        if not file.is_file():
++            continue
++        if file_sha256(file) != digest:
++            raise ValueError(f"DLC reference digest mismatch: {file.name}")
++        local_refs.append(({
++            "id": asset_id, "doc": doc_id, "sha256": digest, "ext": file.suffix.lstrip("."),
++            "repo": "dlc_ip_scope", "st": "match", "src": row["kind"], "hint": row["label"],
++            "variant": row["kind_label"], "page": source_url, "credit": row["source_name"], "rr": "",
++        }, file))
++    return redirects, local_refs
+ 
+ 
+ def _ensure_local_thumb(src: Path, thumbs_dir: Path, stem: str, max_dim: int = 280) -> tuple[str, bool]:
+@@ -552,8 +634,17 @@
+         if did in docs_by_id:
+             raise ValueError(f"DLC document ID already exists in L1: {did}")
+         docs_by_id[did] = doc
+-    docs = [*docs, *dlc_docs]
+     workbench_batches, asset_batches = _workbench_batches(store_dir, docs_by_id, assets)
++    configured_scope = os.environ.get("IP_FLYWHEEL_SCOPE_PACK")
++    scope_dir = (
++        Path(configured_scope).expanduser().resolve() if configured_scope
++        else coding_root / "IP-Flywheel-DLC" / "packs" / "scoped_ips_v1_2"
++    )
++    if configured_scope or store_dir.resolve() == DEFAULT_STORE_DIR:
++        doc_redirects, scope_refs = _apply_ip_scope(scope_dir, docs_by_id, assets)
++    else:
++        doc_redirects, scope_refs = {}, []
++    docs = list(docs_by_id.values())
+     children_by_parent: dict[str, list[dict[str, Any]]] = defaultdict(list)
+     for d in docs:
+         pid = d.get("parent_doc_id")
+@@ -608,6 +699,7 @@
+         f_subs = {pool.submit(_ensure_local_thumb, src_p, thumbs_dir, s_stem): s_stem for s_stem, src_p in sub_jobs}
+         f_sheets = {pool.submit(_ensure_local_sheet, sp, sheets_dir / filename): filename
+                     for sp, filename, _, _ in sheet_entries}
++        f_scope = {pool.submit(_ensure_local_thumb, file, thumbs_dir, pic["id"]): pic for pic, file in scope_refs}
+ 
+         for fut, stem in f_assets.items():
+             rel_u, fb = fut.result()
+@@ -621,6 +713,11 @@
+                 thumb_fallbacks += 1
+         for fut, filename in f_sheets.items():
+             rendered_sheets[filename] = fut.result()
++        for fut, pic in f_scope.items():
++            url, fallback = fut.result()
++            if not fallback:
++                dlc_gallery_assets.append({**pic, "url": url})
++                docs_by_id[pic["doc"]].setdefault("mounted_asset_ids", []).append(pic["id"])
+ 
+     # Build compact assets payload (zero `..` URLs)
+     asset_best_by_id: dict[str, dict[str, Any]] = {}
+@@ -772,6 +869,11 @@
+                 "persp": persp_compact[:3],
+                 "aids": caids,
+             }
++            if c.get("has_scoped_name"):
++                sub_obj["name_source"] = c["source_name_zh"]
++                sub_obj["al"] = [a for a in c.get("aliases", []) if a not in (sub_obj["zh"], sub_obj["en"])]
++                if not sub_obj["en"] and c["name_before_scope"] != sub_obj["zh"]:
++                    sub_obj["en"] = c["name_before_scope"]
+             if entry := catalog_entries.get(c["doc_id"]):
+                 names = entry["names"]
+                 local_image = str(entry.get("local_image") or "")
+@@ -874,7 +976,9 @@
+             "verified_assets": verified_cnt,
+             "has_pending": has_pending,
+             "cols": _macro_collections(d, children, media_era_by_id),
+-            **({"catalog": {k: v for k, v in catalog.items() if k not in {"doc_id", "entries"}}} if catalog else {}),
++            **({"catalog": {**{k: v for k, v in catalog.items() if k not in {"doc_id", "entries", "related"}},
++                            "related": [row for row in catalog.get("related", []) if row["doc_id"] not in doc_redirects]}}
++               if catalog else {}),
+             **({"sdocs": sdocs_by_root[did]} if did in sdocs_by_root else {}),
+         }
+         macro_lookup[did] = m_obj
+@@ -1063,6 +1167,7 @@
+         "mega_coverage": mega_coverage,
+         "macros": macros_core,
+         "assets": assets_core,
++        "doc_redirects": doc_redirects,
+         "aux_shards": aux_shards_manifest,
+         "_aux_shards_payload": aux_shards_payload,
+         "dlc_mount": dlc_meta,
+@@ -1082,7 +1187,7 @@
+         "core_macros_count": len(macros_core),
+         "aux_macros_count": aux_macros_total,
+         "assets_count": len(assets_compact),
+-        "thumbs_rendered": len(rendered_thumbs),
++        "thumbs_rendered": len(rendered_thumbs) + sum(a["repo"] == "dlc_ip_scope" for a in dlc_gallery_assets),
+         "confusable_pairs_count": len(confusable_pairs),
+         "contact_sheets_count": len(contact_sheets),
+     }
+@@ -1455,6 +1560,7 @@
+   window.IP_FLYWHEEL_SHARDS = window.IP_FLYWHEEL_SHARDS || {};
+   const macroMap = Object.create(null);
+   const subParentMap = Object.create(null);
++  const docRedirects = Object.assign(Object.create(null), G.doc_redirects);
+   const assetById = Object.create(null);
+   const auxMacrosByPool = Object.create(null);
+   const loadedShardPools = Object.create(null);
+@@ -1475,6 +1581,9 @@
+   }
+   registerMacros(G.macros);
+   registerAssets(G.assets);
++  Object.entries(docRedirects).forEach(([previous, canonical]) => {
++    if (subParentMap[canonical]) subParentMap[previous] = subParentMap[canonical];
++  });
+ 
+   function ensureAuxShard(poolId, onReady) {
+     if (loadedShardPools[poolId]) { onReady(); return; }
+@@ -1802,7 +1911,8 @@
+       if (state.hasImg === "partial" && (m.c_tot === 0 || m.c_img >= m.c_tot)) return false;
+       if (state.hasImg === "empty" && m.tot_assets > 0) return false;
+       if (q) {
+-        const hay = [m.id, m.zh, m.en, m.al.join(" "), m.subs.map(s => s.id + " " + s.zh + " " + s.en).join(" ")].join(" ").toLowerCase();
++        const hay = [m.id, m.zh, m.en, m.al.join(" "),
++          m.subs.map(s => [s.id, s.zh, s.en, ...(s.al || [])].join(" ")).join(" ")].join(" ").toLowerCase();
+         if (hay.indexOf(q) === -1) return false;
+       }
+       return true;
+@@ -3021,6 +3131,8 @@
+   }
+ 
+   function openDocDrawer(rawId, focusSubId, workFilter) {
++    rawId = docRedirects[rawId] || rawId;
++    focusSubId = docRedirects[focusSubId] || focusSubId;
+     const isSub = !!subParentMap[rawId];
+     const macroId = macroMap[rawId] ? rawId : (subParentMap[rawId] || rawId);
+     const resolvedFocus = focusSubId || (isSub ? rawId : "");
+@@ -3040,12 +3152,12 @@
+       const items = (aids || []).map(id => assetById[id]).filter(Boolean);
+       if (!items.length) return "<div style='font-size:12px;color:var(--muted);'>暂无直接挂载图片</div>";
+       return `<div class="strip">${items.map(a => `
+-        <div class="asset-tile" data-open-lightbox="${esc(a.url)}" data-lb-title="${esc(a.id + " | " + a.doc + " | " + a.hint)}">
+-          <div class="stage">${a.url ? `<img src="${esc(a.url)}" loading="lazy" alt="${esc(a.hint || a.id)}" />` : `<div class="empty-plate">缺图</div>`}</div>
++        <div class="asset-tile">
++          <div class="stage" data-open-lightbox="${esc(a.url)}" data-lb-title="${esc(a.hint || a.id)}">${a.url ? `<img src="${esc(a.url)}" loading="lazy" alt="${esc(a.hint || a.id)}" />` : `<div class="empty-plate">缺图</div>`}</div>
+           <div class="asset-meta">
+             ${statusTag(a.st)}
+-            <div style="margin-top:4px;font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;">${esc(a.id)}</div>
+-            <div>${esc(a.repo)} / ${esc(a.ext)}</div>
++            <div style="margin-top:4px;overflow:hidden;text-overflow:ellipsis;" title="${esc(a.hint || a.id)}">${esc(a.hint || a.id)}</div>
++            <div>${a.page ? `<a href="${esc(a.page)}" target="_blank" rel="noopener noreferrer">${esc(a.credit || "查看来源")}</a>` : esc(a.repo + " / " + a.ext)}</div>
+             ${a.variant ? `<div>${esc(a.variant)}</div>` : ""}
+           </div>
+         </div>`).join("")}</div>`;
+@@ -3060,7 +3172,9 @@
+             <span class="tag">${esc(({ faction: "阵营势力", symbol_element: "核心元素/符号", work_reference: "作品参考图", product_design: "收藏编号", character: "角色" })[s.st] || s.st)}</span>
+           </div>
+         </div>
+-        <div class="card-id" style="margin:2px 0 6px;">${esc(s.id)} ${s.en ? "(" + esc(s.en) + ")" : ""}</div>
++        <div class="card-id" style="margin:2px 0 6px;">${esc(s.id)} ${s.en && s.en !== s.zh ? "(" + esc(s.en) + ")" : ""}
++          ${s.name_source && s.name_source.startsWith("https://") ? `<a href="${esc(s.name_source)}" target="_blank" rel="noopener noreferrer">名称来源</a>` : ""}
++        </div>
+         ${s.sum ? `<p style="margin:0 0 8px;font-size:13px;color:#334155;">${esc(s.sum)}</p>` : ""}
+         ${(s.persp && s.persp.length) ? `
+           <div class="persp-list">

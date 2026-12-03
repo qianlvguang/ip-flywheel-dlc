@@ -1,0 +1,176 @@
+{
+  "version": "1.2.0",
+  "schema": "ip_flywheel_scoped_release_v1",
+  "entities": [
+    {
+      "doc_id": "demon_slayer",
+      "title_zh": "鬼灭之刃",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "dragonball",
+      "title_zh": "龙珠",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "meitanteikonan",
+      "title_zh": "名侦探柯南",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "rezero",
+      "title_zh": "Re：从零开始的异世界生活",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "sevendeadlysins",
+      "title_zh": "七大罪",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "rilakkuma",
+      "title_zh": "轻松小熊",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "naruto",
+      "title_zh": "火影忍者",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "thesimpsonver2",
+      "title_zh": "辛普森一家",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "streetfighter",
+      "title_zh": "街头霸王",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "jujutsukaisen",
+      "title_zh": "咒术回战",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "hatsune_miku",
+      "title_zh": "初音未来",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "brawl_stars",
+      "title_zh": "荒野乱斗",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "my_hero_academia",
+      "title_zh": "我的英雄学院",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "bleach",
+      "title_zh": "死神（BLEACH）",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "strawberryshortcake",
+      "title_zh": "草莓甜心",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "miffyrabbit",
+      "title_zh": "米菲兔",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "oster",
+      "title_zh": "奥斯特（Oster）小家电",
+      "minimum_images": 16
+    },
+    {
+      "doc_id": "chainsawman",
+      "title_zh": "电锯人",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "disney",
+      "title_zh": "迪士尼",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "marvel",
+      "title_zh": "漫威",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "cookie_run",
+      "title_zh": "姜饼人王国 / 跑跑姜饼人",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "dc_comics",
+      "title_zh": "DC漫画",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "adventuretime",
+      "title_zh": "探险活宝",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "amongus",
+      "title_zh": "太空狼人杀",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "anpanman",
+      "title_zh": "面包超人",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "attack_on_titan",
+      "title_zh": "进击的巨人",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "berserk",
+      "title_zh": "剑风传奇",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "coraline",
+      "title_zh": "鬼妈妈",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "dav_pilkey_dogman",
+      "title_zh": "神探狗狗",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "honkai_impact_3rd",
+      "title_zh": "崩坏3",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "honkai_star_rail",
+      "title_zh": "崩坏：星穹铁道",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "genshin_impact",
+      "title_zh": "原神",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "zenless_zone_zero",
+      "title_zh": "绝区零",
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "pokemon",
+      "title_zh": "宝可梦",
+      "minimum_images": null
+    }
+  ]
+}

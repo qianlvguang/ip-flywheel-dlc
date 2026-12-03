@@ -37,3 +37,18 @@ python3 build_gallery.py
 ```
 
 重建名称和世代索引时，按 index.json 的 source.dataset_revision 取得所列 CSV，将 Git SHA 写入同目录的 revision 文件。用 build_pokemon_index.py 的 --source-dir 和 --docs 参数重新对齐服务端清单与本地档案。外部链接参考 [官方全国图鉴](https://www.pokemon.com/pokedex/)。
+
+## DLC 1.2 名单内 IP 补图与简中化
+
+[名单和验收结果](packs/scoped_ips_v1_2/README.md) 覆盖 33 个点名实体和宝可梦。32 个实体达到至少 48 张核验图，Oster 达到 16 张。新增 406 张参考图，统一挂回主图库现有实体详情。[图库接入补丁](integration/ip_flywheel_gallery.patch) 同时加载 34 个实体的简中标题、角色名称对照和同身份别档关系。
+
+公开仓库中的资产清单保存了原图地址、来源页、尺寸和 SHA-256。准备本地素材后，从基础图库目录重建。已应用 1.1 图库补丁的部署可使用 [1.1 至 1.2 增量补丁](integration/gallery_v1_1_to_v1_2.patch)。
+
+```bash
+python3 fetch_scoped_ip_art.py
+python3 fetch_scoped_ip_art.py --check
+cd ../ip_flywheel
+python3 build_gallery.py
+```
+
+独立部署可用 IP_FLYWHEEL_SCOPE_PACK 指向本包目录。已恢复的本地图片可随目录迁移。未缓存的参考图在图库重建时暂不计数。宝可梦图鉴依旧读取已准备的 1,025 条图鉴索引。
