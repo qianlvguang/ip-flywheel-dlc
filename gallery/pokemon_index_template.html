@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宝可梦图鉴 · IP Flywheel</title>
+<style>
+  :root{color-scheme:light;--paper:#f2f5f7;--ink:#161d2b;--muted:#485367;--line:#d3dae4;--accent:#194b94;--light:#e9f1fd;font:15px/1.5 system-ui,sans-serif}
+  *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  main{max-width:1500px;margin:auto;padding:24px clamp(12px,3vw,38px) 38px}header,.filters,.legacy{background:#fff;border:1px solid var(--line);border-radius:8px}
+  header{padding:20px 23px;margin-bottom:14px;border-top:4px solid var(--accent)}h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:7px 0}.muted{color:var(--muted)}p{margin:7px 0}.links{display:flex;gap:8px 14px;flex-wrap:wrap}
+  .filters{padding:12px 16px;margin-bottom:13px}.generation-buttons,.queries{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.queries{align-items:end}.queries label{display:grid;gap:3px}.queries .search{flex:1 1 255px}
+  button,input,select{font:inherit}button,input,select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:5px;padding:7px 10px}input{width:100%}button{cursor:pointer}button[aria-pressed=true]{background:var(--light);border-color:var(--accent);color:#123f7c;font-weight:650}button:disabled{opacity:.48;cursor:default}
+  .range,#result-note,.pager{font-variant-numeric:tabular-nums}.range{font:12px/1.4 ui-monospace,monospace;color:var(--muted);display:block}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .plate{position:relative;aspect-ratio:1.42;display:grid;place-items:center;background-color:#f8fafb;background-image:linear-gradient(#e4e9f0 1px,transparent 1px),linear-gradient(90deg,#e4e9f0 1px,transparent 1px);background-size:18px 18px;border-bottom:1px solid var(--line);padding:12px}.plate img{width:100%;height:100%;min-height:0;max-height:180px;object-fit:contain}.dex-no{position:absolute;inset:8px auto auto 9px;font:600 13px ui-monospace,monospace;color:#29394f;background:#fff;padding:2px 5px;border-radius:3px}
+  .entry{padding:10px 12px}.entry h2{font-size:clamp(14px,1.5vw,19px);line-height:1.35;margin:0;overflow-wrap:anywhere}.primary-names,.additional-names{display:flex;flex-wrap:wrap;gap:2px 8px}.primary-names{margin-top:3px;font-weight:600}.additional-names{color:var(--muted);font-size:12px;margin:5px 0;overflow-wrap:anywhere}.entry .links{margin-top:8px;font-size:12px}.pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px}
+  .pager[hidden]{display:none}.legacy{padding:13px 15px}.legacy summary{font-weight:650;cursor:pointer}.scroll{overflow-x:auto}.legacy table{width:100%;border-collapse:collapse;margin-top:9px}.legacy th,.legacy td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left}.legacy td:first-child{overflow-wrap:anywhere}
+  @media(max-width:650px){main{padding-top:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.entry{padding:7px}.filters,header{padding:11px}.plate{padding:9px}.dex-no{font-size:11px}.entry .links{gap:3px 8px}}
+  @media(max-width:330px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="links"><a href="index.html">返回 IP 图库</a><a href="index.html#pokemon">原始档案</a></div>
+    <h1>宝可梦图鉴</h1>
+    <p id="totals" class="muted"></p>
+    <div id="sources" class="links"></div>
+  </header>
+  <section class="filters" aria-label="图鉴筛选">
+    <div id="generation-buttons" class="generation-buttons" role="group" aria-label="首次登场世代"></div>
+    <div class="queries">
+      <label class="search">名称或全国图鉴编号<input id="dex-search" type="search" placeholder="皮卡丘、Pikachu、ピカチュウ、0025"></label>
+      <label>参考图<select id="art-filter"><option value="all">全部</option><option value="local">有本地图</option><option value="missing">待补本地图</option></select></label>
+    </div>
+    <p id="result-note" class="muted" aria-live="polite"></p>
+  </section>
+  <section id="cards" class="cards" aria-label="当前筛选的宝可梦"></section>
+  <div class="pager" id="pager" aria-label="图鉴分页"></div>
+  <details class="legacy"><summary id="legacy-title"></summary><div class="scroll" id="legacy-rows"></div></details>
+</main>
+<script id="pokemon-data" type="application/json">__POKEMON_INDEX_JSON__</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById("pokemon-data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const dex = (n) => String(n).padStart(4, "0");
+  const urlFor = (id) => "index.html#pokemon?doc=" + encodeURIComponent(id);
+  const normal = (s) => s.normalize("NFKC").trim().toLocaleLowerCase();
+  const labels = {form:"形态",image_variant:"图像表现方式",alias:"名称别档",collection:"集合档案",human:"人类角色"};
+  const generationNames = new Map(data.generations.map((g) => [g.id,g.label]));
+  const list = data.entries.map((x) => ({...x, hay: [x.doc_id,x.server_name,...Object.values(x.names)].map(normal)}));
+  const byNumber = new Map(list.map((x) => [x.dex_number,x]));
+  const state = {generation:1, page:1};
+  const pageSize = 36;
+  const localCount = list.filter((x) => x.local_image).length;
+  $("totals").textContent = "全国图鉴 " + list.length + " 个物种 · 第一至第九世代 · " + localCount + " 张本地标准参考图";
+  $("sources").innerHTML = '<a href="' + esc(data.source.official_pokedex) + '">官方全国图鉴</a><a href="' + esc(data.source.dataset_url) + '">世代与多语言名称版本</a>';
+  $("generation-buttons").innerHTML = [{id:0,label:"全部世代"},...data.generations].map((g) => {
+    const entries = g.id ? list.filter((r) => r.generation === g.id) : list;
+    const range = "#" + dex(entries[0].dex_number) + "–" + dex(entries.at(-1).dex_number);
+    return '<button type="button" data-generation="' + g.id + '" aria-pressed="' + (g.id === state.generation) + '">' +
+      esc(g.label) + '<span class="range">' + range + " · " + entries.length + "</span></button>";
+  }).join("");
+  const uniqueNames = (names, used) => names.filter(([lang,value]) => {
+    if (used.has(value)) return false;
+    used.add(value);
+    return true;
+  }).map(([lang,value]) => '<span lang="' + esc(lang) + '">' + esc(value) + "</span>").join("");
+  function card(row) {
+    const name = row.names["zh-Hans"];
+    const titleNames = ["en","ja","zh-Hant"];
+    const used = new Set([name]);
+    const mainNames = uniqueNames(titleNames.map((k) => [k,row.names[k]]),used);
+    const other = uniqueNames(Object.entries(row.names),used);
+    const image = row.local_image || row.art_url;
+    return '<article class="card" data-dex="' + row.dex_number + '"><div class="plate"><span class="dex-no">#' + dex(row.dex_number) +
+      '</span><img src="' + esc(image) + '" alt="' + esc(name + " · " + row.names.en) + '" loading="lazy" referrerpolicy="no-referrer"></div>' +
+      '<div class="entry"><h2>' + esc(name) + '<span class="primary-names">' + mainNames + '</span></h2>' +
+      (other ? '<div class="additional-names">' + other + '</div>' : "") +
+      '<div class="links"><a href="' + urlFor(row.doc_id) + '">库内档案</a><a href="' + esc(row.official_page) + '">官方图鉴</a></div>' +
+      (!row.local_image ? '<p class="muted">在线参考图</p>' : "") + '</div></article>';
+  }
+  function render() {
+    const q = normal($("dex-search").value);
+    const art = $("art-filter").value;
+    const digits = /^#?\d{1,4}$/.test(q) ? Number(q.replace("#","")) : null;
+    const generationRows = state.generation ? list.filter((r) => r.generation === state.generation) : list;
+    const matches = generationRows.filter((r) => {
+      if ((art === "local" && !r.local_image) || (art === "missing" && r.local_image)) return false;
+      return digits !== null ? r.dex_number === digits : !q || r.hay.some((v) => v.includes(q));
+    });
+    const pages = Math.max(1,Math.ceil(matches.length / pageSize));
+    state.page = Math.min(state.page,pages);
+    const label = generationNames.get(state.generation) || "全部世代";
+    const local = generationRows.filter((r) => r.local_image).length;
+    $("result-note").textContent = label + " · " + generationRows.length + " 个物种 · " + local + " 张本地图 · 匹配 " + matches.length + " 项";
+    $("cards").innerHTML = matches.length
+      ? matches.slice((state.page - 1) * pageSize,state.page * pageSize).map(card).join("")
+      : '<p class="muted">当前世代和筛选条件下没有匹配项。</p>';
+    $("pager").hidden = pages <= 1;
+    $("pager").innerHTML = '<button type="button" data-step="-1" ' + (state.page <= 1 ? "disabled" : "") + '>上一页</button><span>' + state.page + " / " + pages + '</span><button type="button" data-step="1" ' + (state.page >= pages ? "disabled" : "") + '>下一页</button>';
+  }
+  $("generation-buttons").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-generation]");
+    if (!btn) return;
+    state.generation = Number(btn.dataset.generation);
+    state.page = 1;
+    $("generation-buttons").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+  for (const [id,event] of [["dex-search","input"],["art-filter","change"]]) {
+    $(id).addEventListener(event, () => { state.page = 1; render(); });
+  }
+  $("pager").addEventListener("click", (e) => {
+    const button = e.target.closest("[data-step]");
+    if (!button) return;
+    state.page += Number(button.dataset.step);
+    render();
+    $("cards").scrollIntoView({block:"start"});
+  });
+  $("legacy-title").textContent = "另列的旧档案（" + data.legacy.length + " 条）";
+  $("legacy-rows").innerHTML = '<table><thead><tr><th>旧档</th><th>归类</th><th>对应物种</th></tr></thead><tbody>' + data.legacy.map((row) => {
+    const base = byNumber.get(row.dex_number);
+    return '<tr><td><a href="' + urlFor(row.doc_id) + '">' + esc(row.title) + '</a></td><td>' + esc(labels[row.kind]) +
+      '</td><td>' + (base ? '<a href="' + urlFor(base.doc_id) + '">#' + dex(base.dex_number) + ' ' + esc(base.names["zh-Hans"]) + '</a>' : '—') + '</td></tr>';
+  }).join("") + "</tbody></table>";
+  render();
+})();
+</script>
+</body>
+</html>

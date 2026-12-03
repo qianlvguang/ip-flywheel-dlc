@@ -1,5 +1,5 @@
 diff --git a/build_gallery.py b/build_gallery.py
-index 73fbeeb9..76ef0959 100644
+index 73fbeeb9..bf21cf3e 100644
 --- a/build_gallery.py
 +++ b/build_gallery.py
 @@ -207,6 +207,8 @@ def _macro_collections(doc: dict[str, Any], children: list[dict[str, Any]], medi
@@ -182,15 +182,26 @@ index 73fbeeb9..76ef0959 100644
  
      contact_sheets: list[dict[str, str]] = [
          {"name": sp.name, "url": rendered_sheets[filename], "group": group, "batch": bid}
-@@ -854,6 +987,7 @@ def build_gallery_payload(
+@@ -854,8 +987,10 @@ def build_gallery_payload(
          "assets": assets_core,
          "aux_shards": aux_shards_manifest,
          "_aux_shards_payload": aux_shards_payload,
 +        "dlc_mount": dlc_meta,
          "workbench_batches": workbench_batches,
          "inventory_audit_available": (gallery_dir / "inventory_audit.html").is_file(),
++        "pokemon_index_available": (gallery_dir / "pokemon_index.html").is_file(),
          "confusable_pairs": confusable_pairs,
-@@ -1166,6 +1300,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+         "contact_sheets": contact_sheets,
+         "templates": tmpls_compact,
+@@ -1154,6 +1289,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+         <button class="nav-btn" data-tab="game_coverage" hidden><span>游戏名录基准</span><span class="nav-count" id="cnt-games"></span></button>
+         <button class="nav-btn" data-tab="anime_coverage" hidden><span>动漫名录基准</span><span class="nav-count" id="cnt-anime"></span></button>
+         <button class="nav-btn" data-tab="mega_coverage" hidden><span>厂牌大IP基准</span><span class="nav-count" id="cnt-mega"></span></button>
++        <a class="nav-btn" id="pokemon-index-link" href="pokemon_index.html" hidden>宝可梦图鉴 · 按世代</a>
+       </nav>
+ 
+       <div id="aux-nav-group" hidden>
+@@ -1166,6 +1302,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
  
        <div class="rail-section-title" style="margin-top:12px;">知识维护工作台</div>
        <nav class="nav-group">
@@ -198,7 +209,7 @@ index 73fbeeb9..76ef0959 100644
          <button class="nav-btn" data-tab="workbench"><span>资产与批次工作台</span><span class="nav-count" id="cnt-wb" title="全库资产记录数">0</span></button>
          <a class="nav-btn" id="inventory-audit-link" href="inventory_audit.html" hidden>清单覆盖核验</a>
        </nav>
-@@ -1285,6 +1420,34 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1285,6 +1422,34 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      document.head.appendChild(sc);
    }
  
@@ -233,7 +244,7 @@ index 73fbeeb9..76ef0959 100644
    function esc(str) {
      return String(str == null ? "" : str)
        .replace(/&/g, "&amp;")
-@@ -1387,6 +1550,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1387,6 +1552,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      aux_tech_software_icons: ["软件 / Web 图标冷池（独立副池）", "冻结在 ~3,200 项不再扩池；保留供跨模态同名消歧防误伤，不混入消费品牌主池"],
      aux_public_visual_primitives: ["公共视觉负样本底池（独立副池）", "无明确版权归属的通用 Emoji 与街头符号；专供下游合成与评测作硬负样本对照"],
      workbench: ["资产与批次工作台", "从入库批次查资产与核验拼图，或检视专题知识树、易混对照与外置下游绑定"],
@@ -241,7 +252,7 @@ index 73fbeeb9..76ef0959 100644
      sch_coverage: ["SCH 覆盖进度", "按外部角色或作品名录核对建档、挂图和缺口"],
      game_coverage: ["群像游戏全量名录基准", "按官方 API 与 Wiki 全量角色分母客观评定 S / A / B / C 完成度等级"],
      anime_coverage: ["经典动漫核心名录基准", "按 AniList 核心主角与高收藏 Top-K 分母客观评定 S / A / B / C 完成度等级"],
-@@ -1415,6 +1579,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1415,6 +1581,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      tmplQ: "",
      tmplPage: 1,
      tmplStatus: "all",
@@ -254,7 +265,7 @@ index 73fbeeb9..76ef0959 100644
    };
  
    const S = G.summary;
-@@ -1428,6 +1598,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1428,6 +1600,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
    document.getElementById("cnt-design").textContent = G.macros.filter(m => belongsToIsland(m, "island_design")).length.toLocaleString();
    document.getElementById("cnt-culture").textContent = G.macros.filter(m => belongsToIsland(m, "island_culture")).length.toLocaleString();
    document.getElementById("cnt-wb").textContent = S.assets_total.toLocaleString();
@@ -267,7 +278,15 @@ index 73fbeeb9..76ef0959 100644
    if (G.pool_plan) {
      document.querySelector('[data-tab="pool_plan"]').hidden = false;
    }
-@@ -2321,9 +2497,285 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1462,6 +1640,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+   const stCounts = S.assets_by_verify_status || {};
+   const wbBatches = G.workbench_batches || [];
+   document.getElementById("inventory-audit-link").hidden = !G.inventory_audit_available;
++  document.getElementById("pokemon-index-link").hidden = !G.pokemon_index_available;
+   const wbBatchLabels = new Map(wbBatches.map(b => [b.id, b.name]));
+   const workbenchTime = new Intl.DateTimeFormat("zh-CN", {
+     timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+@@ -2321,9 +2500,285 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      else renderAssets(body);
    }
  
@@ -553,7 +572,12 @@ index 73fbeeb9..76ef0959 100644
      else if (state.tab === "workbench") renderWorkbench(root);
      else if (state.tab === "sch_coverage") renderSchCoverage(root);
      else if (state.tab === "game_coverage") renderGameCoverage(root);
-@@ -2473,6 +2925,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2469,10 +2924,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     document.getElementById("drawer-body").innerHTML = `
+       <div>
+         <h4 class="section-h">实体综述</h4>
++        ${m.id === "pokemon" && G.pokemon_index_available ? '<a class="btn" href="pokemon_index.html">按世代浏览宝可梦图鉴</a>' : ""}
+         <p style="margin:0;white-space:pre-line;color:#1F2937;">${esc(m.sum || "以广度优先建档，正文说明将在后续迭代继续丰满。")}</p>
        </div>
        ${m.anc.length ? `<div><h4 class="section-h">核心视觉辨识锚点</h4><ul class="anchors-list">${m.anc.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
        ${m.al.length ? `<div><h4 class="section-h">别名与检索词</h4><div class="chips">${m.al.map(a => `<span class="tag">${esc(a)}</span>`).join("")}</div></div>` : ""}
@@ -561,14 +585,15 @@ index 73fbeeb9..76ef0959 100644
        ${confButtons ? `<div><h4 class="section-h">易混对照对象</h4><div class="chips">${confButtons}</div></div>` : ""}
        <div>
          <h4 class="section-h">主对象直接挂载图片 (${m.aids.length})</h4>
-@@ -2561,6 +3014,11 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2561,6 +3018,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
    else if (location.hash === "#game-coverage" && G.game_coverage) setTab("game_coverage");
    else if (location.hash === "#anime-coverage" && G.anime_coverage) setTab("anime_coverage");
    else if (location.hash === "#mega-coverage" && G.mega_coverage) setTab("mega_coverage");
 +  else if (location.hash === "#dlc-mount" && G.dlc_mount) setTab("dlc_mount");
-+  else if (location.hash === "#pokemon" && macroMap.pokemon) {
++  else if ((location.hash === "#pokemon" || location.hash.startsWith("#pokemon?")) && macroMap.pokemon) {
++    const doc = new URLSearchParams(location.hash.slice("#pokemon?".length)).get("doc");
 +    setTab("island_media");
-+    openDocDrawer("pokemon");
++    openDocDrawer(subParentMap[doc] === "pokemon" ? doc : "pokemon");
 +  }
    else if (location.hash === "#workbench") setTab("workbench");
    else render();
