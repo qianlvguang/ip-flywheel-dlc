@@ -1,0 +1,9 @@
+__pycache__/
+.DS_Store
+.env
+.env.*
+source_unmounted_docs.jsonl
+unmounted_docs.jsonl
+candidates.jsonl
+verified_candidates.jsonl
+fetch_summary.json

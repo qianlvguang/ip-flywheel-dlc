@@ -1,0 +1,575 @@
+diff --git a/build_gallery.py b/build_gallery.py
+index 73fbeeb9..76ef0959 100644
+--- a/build_gallery.py
++++ b/build_gallery.py
+@@ -207,6 +207,8 @@ def _macro_collections(doc: dict[str, Any], children: list[dict[str, Any]], medi
+ 
+ 
+ def _sheet_group(filename: str) -> str:
++    if filename.startswith("dlc_v1_batch_"):
++        return "DLC v1.0 服务端缺失实体补图核验"
+     if filename.startswith("wave_e1_brands_batch_"):
+         return "Wave E1 实体消费与工业品牌 9 行业扩池核验"
+     if filename.startswith("wave_e2_islands_batch_") or filename.startswith("wave_e2b_islands_batch_"):
+@@ -246,6 +248,131 @@ def _sheet_group(filename: str) -> str:
+     return "早期模板与补全批次"
+ 
+ 
++def _load_dlc_pack(
++    store_dir: Path,
++    coding_root: Path,
++    thumbs_dir: Path,
++    docs_by_id: dict[str, dict[str, Any]],
++) -> tuple[dict[str, Any] | None, dict[str, Any] | None, dict[str, list[dict[str, str]]]]:
++    """Load the configured DLC, the sibling checkout, or the legacy local pack."""
++    configured = os.environ.get("IP_FLYWHEEL_DLC_PACK")
++    legacy_dir = store_dir.parent / "dlc_packs" / "server_docs_v1"
++    checkout_dir = coding_root / "IP-Flywheel-DLC" / "packs" / "server_docs_v1"
++    dlc_dir = Path(configured).expanduser().resolve() if configured else legacy_dir
++    if not configured and store_dir.resolve() == DEFAULT_STORE_DIR and (checkout_dir / "mount_summary.json").is_file():
++        dlc_dir = checkout_dir
++    summary_path = dlc_dir / "mount_summary.json"
++    if not summary_path.is_file():
++        return None, None, {}
++
++    mount_summary = json.loads(summary_path.read_text(encoding="utf-8"))
++    dlc_docs = read_jsonl(dlc_dir / "dlc_docs.jsonl")
++    dlc_assets = read_jsonl(dlc_dir / "dlc_assets.jsonl")
++    manifest = read_jsonl(dlc_dir / "mount_manifest.jsonl")
++    tpl_map_rows = read_jsonl(dlc_dir / "tpl_to_ip_map.jsonl")
++    backlog_raw = json.loads((dlc_dir / "dlc_backlog.json").read_text(encoding="utf-8")) if (dlc_dir / "dlc_backlog.json").is_file() else {}
++
++    thumb_jobs: dict[str, Path] = {}
++    asset_by_doc: dict[str, dict[str, Any]] = {}
++    for a in dlc_assets:
++        if a.get("verify_status") != "match":
++            continue
++        rel_path = a.get("pack_rel_path")
++        abs_p = (dlc_dir / rel_path).resolve() if rel_path else resolve_coding_path(a["rel_path"], coding_root)
++        if rel_path and not abs_p.is_relative_to(dlc_dir.resolve()):
++            raise ValueError(f"DLC asset path escapes its pack: {rel_path}")
++        if not abs_p.is_file():
++            continue
++        sha = str(a.get("sha256") or "")[:14]
++        stem = f"dlc_{sha or a['asset_id']}"
++        thumb_jobs[stem] = abs_p
++        asset_by_doc[a.get("mounted_doc_id", "")] = {"asset": a, "stem": stem}
++
++    rendered_dlc_thumbs: dict[str, str] = {}
++    if thumb_jobs:
++        with ThreadPoolExecutor(max_workers=8) as pool:
++            futs = {pool.submit(_ensure_local_thumb, src_p, thumbs_dir, stem): stem for stem, src_p in thumb_jobs.items()}
++            for fut, stem in futs.items():
++                rendered_dlc_thumbs[stem], _ = fut.result()
++
++    dlc_docs_compact: list[dict[str, Any]] = []
++    for d in dlc_docs:
++        did = d["doc_id"]
++        ainfo = asset_by_doc.get(did)
++        url = rendered_dlc_thumbs.get(ainfo["stem"], "") if ainfo else ""
++        dlc_docs_compact.append({
++            "id": did,
++            "zh": d.get("name_zh", ""),
++            "en": d.get("name_en", ""),
++            "cat": d.get("category_type", ""),
++            "sec": d.get("industry_sector", ""),
++            "pack": d.get("dlc_subpack", ""),
++            "lvl": d.get("doc_level", "macro"),
++            "parent": d.get("parent_doc_id") or "",
++            "stype": d.get("submodule_type", ""),
++            "sid": d.get("server_doc_id", ""),
++            "sum": d.get("summary_text", ""),
++            "url": url,
++        })
++
++    sdocs_by_root: dict[str, list[dict[str, str]]] = defaultdict(list)
++    mount_index: list[dict[str, str]] = []
++    for row in manifest:
++        st = row.get("mount_status", "")
++        tgt = row.get("target_doc_id", "")
++        if st in ("mounted_l1", "dlc_created"):
++            mount_index.append({
++                "sid": row.get("server_doc_id", ""),
++                "pref": row.get("source_prefix", ""),
++                "name": row.get("name", ""),
++                "st": st,
++                "tgt": tgt,
++                "via": row.get("match_via", ""),
++                "p": str(row.get("preview_text") or "")[:80],
++            })
++        if st == "mounted_l1" and tgt in docs_by_id:
++            root_id = docs_by_id[tgt].get("parent_doc_id") or tgt
++            bucket = sdocs_by_root[root_id]
++            if len(bucket) < 3:
++                bucket.append({"id": row.get("server_doc_id", ""), "n": str(row.get("name") or "")[:40]})
++
++    tpl_compact = [
++        {
++            "tid": t.get("tpl_doc_id", ""),
++            "name": t.get("tpl_name", ""),
++            "pref": t.get("source_prefix", ""),
++            "tgt": t.get("target_doc_id", ""),
++            "tzh": t.get("target_name_zh", ""),
++            "cat": t.get("target_category", ""),
++            "via": t.get("match_method", ""),
++        }
++        for t in tpl_map_rows
++    ]
++
++    backlog_compact = {
++        k: {
++            "count": int(v.get("count", 0)),
++            "samples": list(v.get("items") or [])[:40],
++        }
++        for k, v in backlog_raw.items()
++    }
++
++    dlc_shard = {
++        "summary": mount_summary,
++        "dlc_docs": dlc_docs_compact,
++        "mount_index": mount_index,
++        "tpl_map": tpl_compact,
++        "backlog": backlog_compact,
++    }
++    dlc_meta = {
++        "available": True,
++        "pack_id": "server_docs_v1",
++        "url": "shards/dlc_server_docs_v1.js",
++        "summary": mount_summary,
++    }
++    return dlc_meta, dlc_shard, sdocs_by_root
++
++
+ def _atomic_copy(src: Path, dest: Path) -> None:
+     tmp = dest.with_name(f".{dest.name}.tmp.{os.getpid()}")
+     try:
+@@ -398,6 +525,7 @@ def build_gallery_payload(
+             media_era_by_id[entry["doc_id"]] = entry.get("era_group", "")
+ 
+     docs_by_id: dict[str, dict[str, Any]] = {d["doc_id"]: d for d in docs}
++    dlc_meta, dlc_shard, sdocs_by_root = _load_dlc_pack(store_dir, coding_root, thumbs_dir, docs_by_id)
+     workbench_batches, asset_batches = _workbench_batches(store_dir, docs_by_id, assets)
+     children_by_parent: dict[str, list[dict[str, Any]]] = defaultdict(list)
+     for d in docs:
+@@ -524,9 +652,11 @@ def build_gallery_payload(
+     for d in docs:
+         if d.get("doc_level") != "macro":
+             continue
+-        if d.get("hidden_online_complete"):
+-            continue
+         did = d["doc_id"]
++        # Pokémon is visible after the server merge. Preserve the historical
++        # completion flag used by the roster and pool builders.
++        if d.get("hidden_online_complete") and did != "pokemon":
++            continue
+         cat = str(d.get("category_type") or "")
+         is_media = cat == "media_anime_game"
+         tier = str(d.get("pool_tier") or ("auxiliary" if cat in AUXILIARY_POOLS else "core"))
+@@ -667,6 +797,7 @@ def build_gallery_payload(
+             "verified_assets": verified_cnt,
+             "has_pending": has_pending,
+             "cols": _macro_collections(d, children, media_era_by_id),
++            **({"sdocs": sdocs_by_root[did]} if did in sdocs_by_root else {}),
+         }
+         macro_lookup[did] = m_obj
+         if tier == "auxiliary" and cat in AUXILIARY_POOLS:
+@@ -737,6 +868,8 @@ def build_gallery_payload(
+                 "macros_count": len(pmacros),
+                 "assets_count": len(passets),
+             })
++    if dlc_shard is not None:
++        aux_shards_payload["dlc_server_docs_v1"] = dlc_shard
+ 
+     contact_sheets: list[dict[str, str]] = [
+         {"name": sp.name, "url": rendered_sheets[filename], "group": group, "batch": bid}
+@@ -854,6 +987,7 @@ def build_gallery_payload(
+         "assets": assets_core,
+         "aux_shards": aux_shards_manifest,
+         "_aux_shards_payload": aux_shards_payload,
++        "dlc_mount": dlc_meta,
+         "workbench_batches": workbench_batches,
+         "inventory_audit_available": (gallery_dir / "inventory_audit.html").is_file(),
+         "confusable_pairs": confusable_pairs,
+@@ -1166,6 +1300,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+ 
+       <div class="rail-section-title" style="margin-top:12px;">知识维护工作台</div>
+       <nav class="nav-group">
++        <button class="nav-btn" data-tab="dlc_mount" hidden><span>DLC 挂载（服务端）</span><span class="nav-count" id="cnt-dlc">0</span></button>
+         <button class="nav-btn" data-tab="workbench"><span>资产与批次工作台</span><span class="nav-count" id="cnt-wb" title="全库资产记录数">0</span></button>
+         <a class="nav-btn" id="inventory-audit-link" href="inventory_audit.html" hidden>清单覆盖核验</a>
+       </nav>
+@@ -1285,6 +1420,34 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     document.head.appendChild(sc);
+   }
+ 
++  let dlcShardData = null;
++  let dlcCallbacks = [];
++  let dlcLoading = false;
++  function ensureDlcShard(onReady) {
++    if (dlcShardData) { onReady(); return; }
++    const pre = window.IP_FLYWHEEL_SHARDS && window.IP_FLYWHEEL_SHARDS.dlc_server_docs_v1;
++    if (pre) { dlcShardData = pre; onReady(); return; }
++    const meta = G.dlc_mount;
++    if (!meta || !meta.url) { onReady(new Error("未启用 DLC 分片")); return; }
++    dlcCallbacks.push(onReady);
++    if (dlcLoading) return;
++    dlcLoading = true;
++    const sc = document.createElement("script");
++    sc.src = meta.url;
++    sc.onload = () => {
++      dlcShardData = (window.IP_FLYWHEEL_SHARDS && window.IP_FLYWHEEL_SHARDS.dlc_server_docs_v1) || null;
++      dlcLoading = false;
++      const cbs = dlcCallbacks; dlcCallbacks = [];
++      cbs.forEach(fn => fn(dlcShardData ? null : new Error("DLC 分片数据为空")));
++    };
++    sc.onerror = () => {
++      dlcLoading = false;
++      const cbs = dlcCallbacks; dlcCallbacks = [];
++      cbs.forEach(fn => fn(new Error("DLC 分片加载失败: " + meta.url)));
++    };
++    document.head.appendChild(sc);
++  }
++
+   function esc(str) {
+     return String(str == null ? "" : str)
+       .replace(/&/g, "&amp;")
+@@ -1387,6 +1550,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     aux_tech_software_icons: ["软件 / Web 图标冷池（独立副池）", "冻结在 ~3,200 项不再扩池；保留供跨模态同名消歧防误伤，不混入消费品牌主池"],
+     aux_public_visual_primitives: ["公共视觉负样本底池（独立副池）", "无明确版权归属的通用 Emoji 与街头符号；专供下游合成与评测作硬负样本对照"],
+     workbench: ["资产与批次工作台", "从入库批次查资产与核验拼图，或检视专题知识树、易混对照与外置下游绑定"],
++    dlc_mount: ["服务端文档 DLC 挂载（server_docs_v1）", "服务端文档追踪、新增实体图库与 TPL → IP 关系映射表"],
+     sch_coverage: ["SCH 覆盖进度", "按外部角色或作品名录核对建档、挂图和缺口"],
+     game_coverage: ["群像游戏全量名录基准", "按官方 API 与 Wiki 全量角色分母客观评定 S / A / B / C 完成度等级"],
+     anime_coverage: ["经典动漫核心名录基准", "按 AniList 核心主角与高收藏 Top-K 分母客观评定 S / A / B / C 完成度等级"],
+@@ -1415,6 +1579,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     tmplQ: "",
+     tmplPage: 1,
+     tmplStatus: "all",
++    dlcSubTab: "docs",
++    dlcPack: "all",
++    dlcPref: "all",
++    dlcTplFilter: "all",
++    dlcQ: "",
++    dlcPage: 1,
+   };
+ 
+   const S = G.summary;
+@@ -1428,6 +1598,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+   document.getElementById("cnt-design").textContent = G.macros.filter(m => belongsToIsland(m, "island_design")).length.toLocaleString();
+   document.getElementById("cnt-culture").textContent = G.macros.filter(m => belongsToIsland(m, "island_culture")).length.toLocaleString();
+   document.getElementById("cnt-wb").textContent = S.assets_total.toLocaleString();
++  if (G.dlc_mount && G.dlc_mount.available) {
++    const dlcBtn = document.querySelector('[data-tab="dlc_mount"]');
++    if (dlcBtn) dlcBtn.hidden = false;
++    const ds = G.dlc_mount.summary || {};
++    document.getElementById("cnt-dlc").textContent = ((ds.dlc_v1_0 && ds.dlc_v1_0.created_docs) || 0).toLocaleString();
++  }
+   if (G.pool_plan) {
+     document.querySelector('[data-tab="pool_plan"]').hidden = false;
+   }
+@@ -2321,9 +2497,285 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     else renderAssets(body);
+   }
+ 
++  function renderDlcMount(root, selection) {
++    if (!dlcShardData) {
++      root.innerHTML = "<div class='controls'>DLC 数据尚未就绪。</div>";
++      return;
++    }
++    const ds = dlcShardData.summary || {};
++    const stc = ds.mount_status_counts || {};
++    const tplMeta = ds.tpl_relation_map || {};
++    const dv = ds.dlc_v1_0 || {};
++    const subTabs = [
++      ["docs", "DLC v1.0 新增实体与配图 (" + (dlcShardData.dlc_docs || []).length + ")"],
++      ["tpl", "TPL → IP 关系映射表 (" + (dlcShardData.tpl_map || []).length + ")"],
++      ["mount", "L1 挂载追踪 (" + (dlcShardData.mount_index || []).length + ")"],
++      ["backlog", "DLC v1.1/v1.2 待补队列"],
++    ];
++    const q = state.dlcQ.trim().toLowerCase();
++    const perPage = state.dlcSubTab === "docs" ? 48 : 60;
++    let bodyHtml = "";
++    let totalCount = 0;
++
++    if (state.dlcSubTab === "docs") {
++      const packLbl = { pack_a_brands: "Pack A 消费品牌", pack_b_media_works: "Pack B 影视与吉祥物", pack_b_anchors: "Pack B 阵营/符号锚点" };
++      const list = (dlcShardData.dlc_docs || []).filter(d => {
++        if (state.dlcPack !== "all" && d.pack !== state.dlcPack) return false;
++        if (q) {
++          const hay = [d.id, d.zh, d.en, d.sid, d.parent, d.sec, d.sum].join(" ").toLowerCase();
++          if (hay.indexOf(q) === -1) return false;
++        }
++        return true;
++      });
++      totalCount = list.length;
++      const totalPages = Math.max(1, Math.ceil(totalCount / perPage));
++      if (state.dlcPage > totalPages) state.dlcPage = totalPages;
++      const slice = list.slice((state.dlcPage - 1) * perPage, state.dlcPage * perPage);
++      bodyHtml = `
++        <div class="controls">
++          <div class="control-row">
++            <input class="search-input" id="dlc-search" type="search" value="${esc(state.dlcQ)}" placeholder="搜索 DLC 实体中文名、英文名、doc_id 或服务端原 ID..." />
++          </div>
++          <div class="chips" id="dlc-pack-chips">
++            <button class="chip ${state.dlcPack === "all" ? "active" : ""}" data-dpack="all">全部 (${(dlcShardData.dlc_docs || []).length})</button>
++            <button class="chip ${state.dlcPack === "pack_a_brands" ? "active" : ""}" data-dpack="pack_a_brands">Pack A 品牌 (${dv.pack_a_brands || 0})</button>
++            <button class="chip ${state.dlcPack === "pack_b_media_works" ? "active" : ""}" data-dpack="pack_b_media_works">Pack B 影视与吉祥物 (${dv.pack_b_media_works || 0})</button>
++            <button class="chip ${state.dlcPack === "pack_b_anchors" ? "active" : ""}" data-dpack="pack_b_anchors">Pack B 阵营/符号锚点 (${dv.pack_b_anchors || 0})</button>
++          </div>
++        </div>
++        <p class="wb-note">当前共 ${totalCount} 项（第 ${state.dlcPage} / ${totalPages} 页） · 已通过棋盘格目检配图 ${dv.pictured_docs || 0} 项</p>
++        <div class="grid">
++          ${slice.map(d => `
++            <article class="card" ${d.url ? `data-open-lightbox="${esc(d.url)}" data-lb-title="${esc((d.zh || d.en) + " | " + d.id + " | 原服务端 ID: " + d.sid)}"` : ""}>
++              <div class="stage card-stage">
++                ${d.url ? `<img src="${esc(d.url)}" loading="lazy" alt="${esc(d.zh || d.en)}" />` : `<div class="empty-plate">待补参考图</div>`}
++              </div>
++              <div class="card-body">
++                <div class="card-zh">${esc(d.zh || d.en || d.id)}</div>
++                <div class="card-en">${esc(d.en)}</div>
++                <div class="card-id">${esc(d.id)} · ${esc(d.sid)}</div>
++                <div class="card-sum">${esc(d.sum)}</div>
++                <div class="card-foot">
++                  <span class="tag blue">${esc(packLbl[d.pack] || d.pack)}</span>
++                  ${d.sec && SECTOR_LABELS[d.sec] ? `<span class="tag ok">${esc(SECTOR_LABELS[d.sec])}</span>` : ""}
++                  ${d.parent ? `<button class="btn" data-open-doc-stop="${esc(d.parent)}">主档 ${esc(d.parent)}</button>` : ""}
++                </div>
++              </div>
++            </article>
++          `).join("")}
++        </div>
++        <div class="pager">
++          <span>第 ${state.dlcPage} / ${totalPages} 页（共 ${totalCount} 项）</span>
++          <div class="pager-btns">
++            <button class="btn" id="dlc-prev" ${state.dlcPage <= 1 ? "disabled" : ""}>上一页</button>
++            <button class="btn" id="dlc-next" ${state.dlcPage >= totalPages ? "disabled" : ""}>下一页</button>
++          </div>
++        </div>
++      `;
++    } else if (state.dlcSubTab === "tpl") {
++      const list = (dlcShardData.tpl_map || []).filter(t => {
++        if (state.dlcTplFilter === "mapped" && !t.tgt) return false;
++        if (state.dlcTplFilter === "unmapped" && t.tgt) return false;
++        if (q) {
++          const hay = [t.tid, t.name, t.tgt, t.tzh, t.cat, t.via].join(" ").toLowerCase();
++          if (hay.indexOf(q) === -1) return false;
++        }
++        return true;
++      });
++      totalCount = list.length;
++      const totalPages = Math.max(1, Math.ceil(totalCount / perPage));
++      if (state.dlcPage > totalPages) state.dlcPage = totalPages;
++      const slice = list.slice((state.dlcPage - 1) * perPage, state.dlcPage * perPage);
++      bodyHtml = `
++        <div class="controls">
++          <div class="control-row">
++            <input class="search-input" id="dlc-search" type="search" value="${esc(state.dlcQ)}" placeholder="按模板 doc_id、模板名或目标 IP doc_id 检索关系映射（不含规则正文）..." />
++            <select class="sel" id="dlc-tpl-filter">
++              <option value="all" ${state.dlcTplFilter === "all" ? "selected" : ""}>全部模板 (${(dlcShardData.tpl_map || []).length})</option>
++              <option value="mapped" ${state.dlcTplFilter === "mapped" ? "selected" : ""}>已确认 IP (${tplMeta.mapped_to_ip || 0})</option>
++              <option value="unmapped" ${state.dlcTplFilter === "unmapped" ? "selected" : ""}>通用/未匹配 (${tplMeta.unmapped || 0})</option>
++            </select>
++          </div>
++        </div>
++        <p class="wb-note">纯关系映射表（不含任何模板规则正文）：共 ${totalCount} 条，点击目标 IP 可直接查看实体档案。</p>
++        <div class="tbl-wrap">
++          <table>
++            <thead><tr><th>服务端模板 ID</th><th>模板名</th><th>对应 IP doc_id</th><th>实体中文名</th><th>所属岛屿</th><th>解析路径</th></tr></thead>
++            <tbody>
++              ${slice.map(t => `
++                <tr>
++                  <td style="font-family:var(--mono);font-size:12px;">${esc(t.tid)}</td>
++                  <td>${esc(t.name)}</td>
++                  <td>${t.tgt ? `<button class="btn" data-dlc-open="${esc(t.tgt)}">${esc(t.tgt)}</button>` : `<span class="tag">通用/未绑定</span>`}</td>
++                  <td>${esc(t.tzh || "-")}</td>
++                  <td>${esc(G.category_labels[t.cat] || t.cat || "-")}</td>
++                  <td><span class="tag">${esc(t.via)}</span></td>
++                </tr>
++              `).join("")}
++            </tbody>
++          </table>
++        </div>
++        <div class="pager">
++          <span>第 ${state.dlcPage} / ${totalPages} 页（共 ${totalCount} 条）</span>
++          <div class="pager-btns">
++            <button class="btn" id="dlc-prev" ${state.dlcPage <= 1 ? "disabled" : ""}>上一页</button>
++            <button class="btn" id="dlc-next" ${state.dlcPage >= totalPages ? "disabled" : ""}>下一页</button>
++          </div>
++        </div>
++      `;
++    } else if (state.dlcSubTab === "mount") {
++      const list = (dlcShardData.mount_index || []).filter(m => {
++        if (state.dlcPref !== "all" && m.pref !== state.dlcPref) return false;
++        if (q) {
++          const hay = [m.sid, m.name, m.tgt, m.via, m.p].join(" ").toLowerCase();
++          if (hay.indexOf(q) === -1) return false;
++        }
++        return true;
++      });
++      totalCount = list.length;
++      const totalPages = Math.max(1, Math.ceil(totalCount / perPage));
++      if (state.dlcPage > totalPages) state.dlcPage = totalPages;
++      const slice = list.slice((state.dlcPage - 1) * perPage, state.dlcPage * perPage);
++      bodyHtml = `
++        <div class="controls">
++          <div class="control-row">
++            <input class="search-input" id="dlc-search" type="search" value="${esc(state.dlcQ)}" placeholder="按 server doc_id (logo_*/kb_*/sport_*)、名称或目标 doc_id 检索..." />
++            <select class="sel" id="dlc-pref-filter">
++              <option value="all" ${state.dlcPref === "all" ? "selected" : ""}>全部前缀</option>
++              <option value="logo" ${state.dlcPref === "logo" ? "selected" : ""}>logo_*</option>
++              <option value="kb" ${state.dlcPref === "kb" ? "selected" : ""}>kb_*</option>
++              <option value="sport" ${state.dlcPref === "sport" ? "selected" : ""}>sport_*</option>
++            </select>
++          </div>
++        </div>
++        <p class="wb-note">共 ${totalCount.toLocaleString()} 条实体挂载流水（不含规则与空壳）。</p>
++        <div class="tbl-wrap">
++          <table>
++            <thead><tr><th>服务端 Doc ID</th><th>名称</th><th>状态</th><th>目标实体 doc_id</th><th>前 80 字摘要</th></tr></thead>
++            <tbody>
++              ${slice.map(m => `
++                <tr>
++                  <td style="font-family:var(--mono);font-size:12px;">${esc(m.sid)}</td>
++                  <td>${esc(m.name)}</td>
++                  <td><span class="tag ${m.st === "dlc_created" ? "blue" : "ok"}">${esc(m.st)}</span></td>
++                  <td>${m.tgt ? `<button class="btn" data-dlc-open="${esc(m.tgt)}">${esc(m.tgt)}</button>` : "-"}</td>
++                  <td style="font-size:12px;color:#334155;">${esc(m.p)}</td>
++                </tr>
++              `).join("")}
++            </tbody>
++          </table>
++        </div>
++        <div class="pager">
++          <span>第 ${state.dlcPage} / ${totalPages} 页（共 ${totalCount} 条）</span>
++          <div class="pager-btns">
++            <button class="btn" id="dlc-prev" ${state.dlcPage <= 1 ? "disabled" : ""}>上一页</button>
++            <button class="btn" id="dlc-next" ${state.dlcPage >= totalPages ? "disabled" : ""}>下一页</button>
++          </div>
++        </div>
++      `;
++    } else {
++      const bk = dlcShardData.backlog || {};
++      const secs = [
++        ["dlc_v1_1_motifs", "DLC v1.1 待补：品牌视觉母题与材质工艺", "建议下一步按所属奢侈/服饰品牌挂载为 symbol_element 子模块"],
++        ["dlc_v1_2_characters", "DLC v1.2 待补：细分影视与动漫角色简介", "按作品主档分批补充角色参考立绘后落入对应作品名录"],
++        ["dlc_other", "其他待核实实体（学校系统/代理商/杂项）", "按需人工复核后并入高校或品牌岛"],
++      ];
++      bodyHtml = `
++        <div class="sch-list">
++          ${secs.map(([k, title, note]) => {
++            const grp = bk[k] || { count: 0, samples: [] };
++            return `
++              <section class="tree-card">
++                <div class="tree-head">
++                  <div>
++                    <h4 class="tree-title">${esc(title)}</h4>
++                    <p class="wb-note" style="margin:4px 0 0;">${esc(note)}</p>
++                  </div>
++                  <span class="tag blue">共 ${Number(grp.count || 0).toLocaleString()} 项</span>
++                </div>
++                <div class="tbl-wrap" style="margin-top:10px;">
++                  <table>
++                    <thead><tr><th>服务端 Doc ID</th><th>名称</th><th>摘要预览（展示前 40 项）</th></tr></thead>
++                    <tbody>
++                      ${(grp.samples || []).map(it => `<tr><td style="font-family:var(--mono);font-size:12px;">${esc(it.server_doc_id)}</td><td>${esc(it.name)}</td><td style="font-size:12px;">${esc(it.preview_text)}</td></tr>`).join("")}
++                    </tbody>
++                  </table>
++                </div>
++              </section>
++            `;
++          }).join("")}
++        </div>
++      `;
++    }
++
++    root.innerHTML = `
++      <section class="kpi-grid">
++        <div class="kpi-card"><div class="kpi-lbl">服务端导出总量</div><div class="kpi-val">${Number(ds.source_total_rows || 0).toLocaleString()}</div><div class="kpi-sub">全部非破坏式追踪分流</div></div>
++        <div class="kpi-card"><div class="kpi-lbl">高精度命中 L1 主库</div><div class="kpi-val">${Number(stc.mounted_l1 || 0).toLocaleString()}</div><div class="kpi-sub">已关联已有档案</div></div>
++        <div class="kpi-card"><div class="kpi-lbl">DLC v1.0 新增实体</div><div class="kpi-val">${Number(dv.created_docs || 0)} (${Number(dv.pictured_docs || 0)} 图)</div><div class="kpi-sub">品牌 ${dv.pack_a_brands || 0} · 影视/吉祥物 ${dv.pack_b_media_works || 0} · 锚点 ${dv.pack_b_anchors || 0}</div></div>
++        <div class="kpi-card"><div class="kpi-lbl">纯 TPL → IP 关系表</div><div class="kpi-val">${Number(tplMeta.mapped_to_ip || 0)} / ${Number(tplMeta.total_tpl_entries || 0)}</div><div class="kpi-sub">仅映射 ID 关系，零规则正文补充</div></div>
++        <div class="kpi-card"><div class="kpi-lbl">待补 DLC / 已过滤空壳</div><div class="kpi-val">${Number((stc.dlc_backlog_motif || 0) + (stc.dlc_backlog_character || 0) + (stc.dlc_backlog_other || 0)).toLocaleString()}</div><div class="kpi-sub">另跳过空文本 ${(stc.skipped_empty_existing || 0) + (stc.skipped_empty_unmatched || 0)} · 非视觉指南 ${stc.skipped_non_visual_guide || 0}</div></div>
++      </section>
++      <nav class="wb-bar" id="dlc-switcher" aria-label="DLC 功能子页">
++        ${subTabs.map(([k, l]) => `<button class="chip ${state.dlcSubTab === k ? "active" : ""}" data-dlct="${esc(k)}">${esc(l)}</button>`).join("")}
++      </nav>
++      ${bodyHtml}
++    `;
++
++    root.querySelector("#dlc-switcher")?.addEventListener("click", e => {
++      const btn = e.target.closest("[data-dlct]");
++      if (!btn) return;
++      state.dlcSubTab = btn.getAttribute("data-dlct");
++      state.dlcPage = 1;
++      state.dlcQ = "";
++      renderDlcMount(root);
++    });
++    const searchEl = root.querySelector("#dlc-search");
++    if (searchEl) {
++      bindWorkbenchSearch(searchEl, selection, (nq, cursor) => {
++        state.dlcQ = nq;
++        state.dlcPage = 1;
++        renderDlcMount(root, cursor);
++      });
++    }
++    root.querySelector("#dlc-pack-chips")?.addEventListener("click", e => {
++      const btn = e.target.closest("[data-dpack]");
++      if (btn) { state.dlcPack = btn.getAttribute("data-dpack"); state.dlcPage = 1; renderDlcMount(root); }
++    });
++    root.querySelector("#dlc-tpl-filter")?.addEventListener("change", e => { state.dlcTplFilter = e.target.value; state.dlcPage = 1; renderDlcMount(root); });
++    root.querySelector("#dlc-pref-filter")?.addEventListener("change", e => { state.dlcPref = e.target.value; state.dlcPage = 1; renderDlcMount(root); });
++    root.querySelector("#dlc-prev")?.addEventListener("click", () => { if (state.dlcPage > 1) { state.dlcPage--; renderDlcMount(root); window.scrollTo(0, 0); } });
++    root.querySelector("#dlc-next")?.addEventListener("click", () => { state.dlcPage++; renderDlcMount(root); window.scrollTo(0, 0); });
++    root.querySelectorAll("[data-dlc-open]").forEach(btn => {
++      btn.addEventListener("click", () => {
++        const tgt = btn.getAttribute("data-dlc-open");
++        if (!tgt) return;
++        if (macroMap[tgt] || subParentMap[tgt]) {
++          openDocDrawer(tgt);
++        } else if (shardById.tech_software_icons && !loadedShardPools.tech_software_icons) {
++          ensureAuxShard("tech_software_icons", () => {
++            if (macroMap[tgt] || subParentMap[tgt]) openDocDrawer(tgt);
++          });
++        }
++      });
++    });
++  }
++
+   function render() {
+     const root = document.getElementById("view-root");
+     if (state.tab === "pool_plan") renderPoolPlan(root);
++    else if (state.tab === "dlc_mount") {
++      if (!dlcShardData) {
++        root.innerHTML = "<div class='controls'>正在按需加载服务端 DLC 分片 server_docs_v1...</div>";
++        ensureDlcShard(err => {
++          if (state.tab !== "dlc_mount") return;
++          if (err) root.innerHTML = "<div class='controls'>" + esc(err.message) + "</div>";
++          else renderDlcMount(root);
++        });
++      } else {
++        renderDlcMount(root);
++      }
++    }
+     else if (state.tab === "workbench") renderWorkbench(root);
+     else if (state.tab === "sch_coverage") renderSchCoverage(root);
+     else if (state.tab === "game_coverage") renderGameCoverage(root);
+@@ -2473,6 +2925,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+       </div>
+       ${m.anc.length ? `<div><h4 class="section-h">核心视觉辨识锚点</h4><ul class="anchors-list">${m.anc.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+       ${m.al.length ? `<div><h4 class="section-h">别名与检索词</h4><div class="chips">${m.al.map(a => `<span class="tag">${esc(a)}</span>`).join("")}</div></div>` : ""}
++      ${(m.sdocs && m.sdocs.length) ? `<div><h4 class="section-h">已挂载服务端文档 ID (DLC v1)</h4><div class="chips">${m.sdocs.map(sd => `<span class="tag blue" title="${esc(sd.n)}">${esc(sd.id)}</span>`).join("")}</div></div>` : ""}
+       ${confButtons ? `<div><h4 class="section-h">易混对照对象</h4><div class="chips">${confButtons}</div></div>` : ""}
+       <div>
+         <h4 class="section-h">主对象直接挂载图片 (${m.aids.length})</h4>
+@@ -2561,6 +3014,11 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+   else if (location.hash === "#game-coverage" && G.game_coverage) setTab("game_coverage");
+   else if (location.hash === "#anime-coverage" && G.anime_coverage) setTab("anime_coverage");
+   else if (location.hash === "#mega-coverage" && G.mega_coverage) setTab("mega_coverage");
++  else if (location.hash === "#dlc-mount" && G.dlc_mount) setTab("dlc_mount");
++  else if (location.hash === "#pokemon" && macroMap.pokemon) {
++    setTab("island_media");
++    openDocDrawer("pokemon");
++  }
+   else if (location.hash === "#workbench") setTab("workbench");
+   else render();
+ })();

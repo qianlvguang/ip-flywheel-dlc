@@ -1,0 +1,59 @@
+{
+  "schema": "ip_flywheel_dlc_mount_v1",
+  "pack_id": "server_docs_v1",
+  "audited_at": "2026-12-03T02:21:53.596253+00:00",
+  "source_total_rows": 7240,
+  "mount_status_counts": {
+    "mounted_l1": 5058,
+    "skipped_empty_existing": 339,
+    "mapped_tpl_relation_only": 585,
+    "skipped_empty_unmatched": 96,
+    "dlc_backlog_other": 59,
+    "dlc_created": 87,
+    "skipped_non_visual_guide": 11,
+    "dlc_backlog_character": 671,
+    "dlc_backlog_motif": 334
+  },
+  "match_via_counts": {
+    "exact_icon": 2673,
+    "exact_rest": 409,
+    "bilingual_norm_macro": 322,
+    "bilingual_compact_macro": 7,
+    "explicit_override": 26,
+    "rule_tpl_binding": 116,
+    "exact_rest_no_num": 25,
+    "bilingual_norm_sub": 152,
+    "work_scoped_child": 291,
+    "pokemon_dex_no": 1025,
+    "sport_strip": 2,
+    "logo_iso_flag": 419,
+    "logo_emblem_flag": 88,
+    "explicit_tpl_map": 22
+  },
+  "tpl_relation_map": {
+    "total_tpl_entries": 585,
+    "mapped_to_ip": 519,
+    "unmapped": 66,
+    "rule_text_included": false
+  },
+  "dlc_v1_0": {
+    "targets_total": 87,
+    "created_docs": 87,
+    "verified_assets": 66,
+    "pictured_docs": 66,
+    "pack_a_brands": 44,
+    "pack_b_media_works": 34,
+    "pack_b_anchors": 9
+  },
+  "backlog_counts": {
+    "dlc_v1_1_motifs": 334,
+    "dlc_v1_2_characters": 671,
+    "dlc_other": 59
+  },
+  "apply_result": {
+    "applied_at": "2026-12-03T02:21:51.983085+00:00",
+    "dlc_docs_total": 87,
+    "assets_mounted": 0,
+    "discarded_after_visual_audit": 7
+  }
+}
