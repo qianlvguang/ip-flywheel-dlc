@@ -141,7 +141,7 @@ def build_index(source: Path, docs_path: Path, pack: Path) -> dict:
     return payload
 
 
-def render_index(pack: Path, gallery: Path) -> tuple[int, int]:
+def prepare_gallery(pack: Path, gallery: Path) -> tuple[int, int]:
     from PIL import Image
 
     payload = json.loads((pack / "index.json").read_text(encoding="utf-8"))
@@ -170,11 +170,36 @@ def render_index(pack: Path, gallery: Path) -> tuple[int, int]:
     with ThreadPoolExecutor(max_workers=8) as pool:
         for row, thumb in zip(payload["entries"], pool.map(thumbnail, payload["entries"]), strict=True):
             row["local_image"] = thumb
-    template = (ROOT / "gallery" / "pokemon_index_template.html").read_text(encoding="utf-8")
-    embedded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    catalogs = gallery / "entity_catalogs"
+    catalogs.mkdir(exist_ok=True)
+    write_json(catalogs / "pokemon.json", {
+        "doc_id": payload["ip_doc_id"],
+        "group_label": "世代",
+        "entry_label": "物种",
+        "number_label": "全国图鉴编号",
+        "groups": payload["generations"],
+        "entries": [{
+            "doc_id": row["doc_id"],
+            "number": row["dex_number"],
+            "group_id": row["generation"],
+            "names": row["names"],
+            "aliases": [row["server_name"]],
+            "local_image": row["local_image"],
+            "sha256": art[row["dex_number"]]["sha256"] if row["local_image"] else "",
+            "remote_image": row["art_url"],
+            "source_url": row["official_page"],
+        } for row in payload["entries"]],
+        "related": payload["legacy"],
+    })
+    # Preserve bookmarked links to the former secondary page.
     index_page = gallery / "pokemon_index.html"
     staging = gallery / f".{index_page.name}.{os.getpid()}.tmp"
-    staging.write_text(template.replace("__POKEMON_INDEX_JSON__", embedded), encoding="utf-8")
+    staging.write_text(
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+        '<meta http-equiv="refresh" content="0; url=index.html#pokemon">'
+        '<title>宝可梦档案</title><a href="index.html#pokemon">打开宝可梦档案</a></html>\n',
+        encoding="utf-8",
+    )
     staging.replace(index_page)
     return len(payload["entries"]), sum(bool(row["local_image"]) for row in payload["entries"])
 
@@ -187,12 +212,12 @@ def main() -> None:
     parser.add_argument("--gallery-dir", type=Path)
     args = parser.parse_args()
     if bool(args.source_dir) != bool(args.docs) or not (args.source_dir or args.gallery_dir):
-        parser.error("构建索引需同时指定 --source-dir 与 --docs；渲染可单独指定 --gallery-dir")
+        parser.error("构建索引需同时指定 --source-dir 与 --docs；准备图库可单独指定 --gallery-dir")
     if args.source_dir:
         print(f"已对齐全国图鉴 {len(build_index(args.source_dir, args.docs, args.pack)['entries'])} 个物种")
     if args.gallery_dir:
-        total, local = render_index(args.pack, args.gallery_dir)
-        print(f"离线索引包含 {total} 个物种，已渲染 {local} 张本地参考图")
+        total, local = prepare_gallery(args.pack, args.gallery_dir)
+        print(f"主图库档案已准备 {total} 个物种和 {local} 张本地参考图")
 
 
 if __name__ == "__main__":

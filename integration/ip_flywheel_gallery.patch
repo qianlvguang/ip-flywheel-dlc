@@ -1,5 +1,5 @@
 diff --git a/build_gallery.py b/build_gallery.py
-index 73fbeeb9..bf21cf3e 100644
+index 73fbeeb9..bc8a92dd 100644
 --- a/build_gallery.py
 +++ b/build_gallery.py
 @@ -207,6 +207,8 @@ def _macro_collections(doc: dict[str, Any], children: list[dict[str, Any]], medi
@@ -11,7 +11,7 @@ index 73fbeeb9..bf21cf3e 100644
      if filename.startswith("wave_e1_brands_batch_"):
          return "Wave E1 实体消费与工业品牌 9 行业扩池核验"
      if filename.startswith("wave_e2_islands_batch_") or filename.startswith("wave_e2b_islands_batch_"):
-@@ -246,6 +248,131 @@ def _sheet_group(filename: str) -> str:
+@@ -246,6 +248,145 @@ def _sheet_group(filename: str) -> str:
      return "早期模板与补全批次"
  
  
@@ -20,7 +20,7 @@ index 73fbeeb9..bf21cf3e 100644
 +    coding_root: Path,
 +    thumbs_dir: Path,
 +    docs_by_id: dict[str, dict[str, Any]],
-+) -> tuple[dict[str, Any] | None, dict[str, Any] | None, dict[str, list[dict[str, str]]]]:
++) -> tuple[dict[str, Any] | None, dict[str, Any] | None, dict[str, list[dict[str, str]]], list[dict[str, Any]], list[dict[str, Any]]]:
 +    """Load the configured DLC, the sibling checkout, or the legacy local pack."""
 +    configured = os.environ.get("IP_FLYWHEEL_DLC_PACK")
 +    legacy_dir = store_dir.parent / "dlc_packs" / "server_docs_v1"
@@ -30,7 +30,7 @@ index 73fbeeb9..bf21cf3e 100644
 +        dlc_dir = checkout_dir
 +    summary_path = dlc_dir / "mount_summary.json"
 +    if not summary_path.is_file():
-+        return None, None, {}
++        return None, None, {}, [], []
 +
 +    mount_summary = json.loads(summary_path.read_text(encoding="utf-8"))
 +    dlc_docs = read_jsonl(dlc_dir / "dlc_docs.jsonl")
@@ -40,9 +40,11 @@ index 73fbeeb9..bf21cf3e 100644
 +    backlog_raw = json.loads((dlc_dir / "dlc_backlog.json").read_text(encoding="utf-8")) if (dlc_dir / "dlc_backlog.json").is_file() else {}
 +
 +    thumb_jobs: dict[str, Path] = {}
-+    asset_by_doc: dict[str, dict[str, Any]] = {}
++    dlc_doc_by_id = {d["doc_id"]: d for d in dlc_docs}
++    asset_stems: list[tuple[dict[str, Any], str]] = []
 +    for a in dlc_assets:
-+        if a.get("verify_status") != "match":
++        owner = dlc_doc_by_id.get(a.get("mounted_doc_id"))
++        if a.get("verify_status") != "match" or not owner or a["asset_id"] not in owner.get("mounted_asset_ids", []):
 +            continue
 +        rel_path = a.get("pack_rel_path")
 +        abs_p = (dlc_dir / rel_path).resolve() if rel_path else resolve_coding_path(a["rel_path"], coding_root)
@@ -53,7 +55,7 @@ index 73fbeeb9..bf21cf3e 100644
 +        sha = str(a.get("sha256") or "")[:14]
 +        stem = f"dlc_{sha or a['asset_id']}"
 +        thumb_jobs[stem] = abs_p
-+        asset_by_doc[a.get("mounted_doc_id", "")] = {"asset": a, "stem": stem}
++        asset_stems.append((a, stem))
 +
 +    rendered_dlc_thumbs: dict[str, str] = {}
 +    if thumb_jobs:
@@ -62,11 +64,23 @@ index 73fbeeb9..bf21cf3e 100644
 +            for fut, stem in futs.items():
 +                rendered_dlc_thumbs[stem], _ = fut.result()
 +
++    asset_by_doc: dict[str, str] = {}
++    gallery_assets: list[dict[str, Any]] = []
++    for asset, stem in asset_stems:
++        url = rendered_dlc_thumbs.get(stem, "")
++        if not url:
++            continue
++        asset_by_doc.setdefault(asset["mounted_doc_id"], url)
++        gallery_assets.append({
++            "id": asset["asset_id"], "doc": asset["mounted_doc_id"], "url": url,
++            "sha256": asset["sha256"], "ext": asset.get("ext", ""), "repo": asset.get("source_repo", ""),
++            "st": "match", "src": asset.get("source_type", ""), "hint": asset.get("name_hint", ""), "rr": "",
++        })
++
 +    dlc_docs_compact: list[dict[str, Any]] = []
 +    for d in dlc_docs:
 +        did = d["doc_id"]
-+        ainfo = asset_by_doc.get(did)
-+        url = rendered_dlc_thumbs.get(ainfo["stem"], "") if ainfo else ""
++        url = asset_by_doc.get(did, "")
 +        dlc_docs_compact.append({
 +            "id": did,
 +            "zh": d.get("name_zh", ""),
@@ -137,21 +151,73 @@ index 73fbeeb9..bf21cf3e 100644
 +        "url": "shards/dlc_server_docs_v1.js",
 +        "summary": mount_summary,
 +    }
-+    return dlc_meta, dlc_shard, sdocs_by_root
++    return dlc_meta, dlc_shard, sdocs_by_root, dlc_docs, gallery_assets
 +
 +
  def _atomic_copy(src: Path, dest: Path) -> None:
      tmp = dest.with_name(f".{dest.name}.tmp.{os.getpid()}")
      try:
-@@ -398,6 +525,7 @@ def build_gallery_payload(
+@@ -335,6 +476,13 @@ def build_gallery_payload(
+ 
+     docs = read_jsonl(paths.docs)
+     assets = read_jsonl(paths.assets)
++    entity_catalogs: dict[str, dict[str, Any]] = {}
++    for catalog_path in (gallery_dir / "entity_catalogs").glob("*.json"):
++        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
++        doc_id = catalog["doc_id"]
++        if doc_id in entity_catalogs:
++            raise ValueError(f"Duplicate entity catalog: {doc_id}")
++        entity_catalogs[doc_id] = catalog
+     templates_path = paths.templates if paths.templates.is_file() else (RULE_BINDINGS_DIR / "templates_detached.jsonl")
+     templates = read_jsonl(templates_path)
+     substrates = read_jsonl(paths.substrates)
+@@ -398,6 +546,13 @@ def build_gallery_payload(
              media_era_by_id[entry["doc_id"]] = entry.get("era_group", "")
  
      docs_by_id: dict[str, dict[str, Any]] = {d["doc_id"]: d for d in docs}
-+    dlc_meta, dlc_shard, sdocs_by_root = _load_dlc_pack(store_dir, coding_root, thumbs_dir, docs_by_id)
++    dlc_meta, dlc_shard, sdocs_by_root, dlc_docs, dlc_gallery_assets = _load_dlc_pack(store_dir, coding_root, thumbs_dir, docs_by_id)
++    for doc in dlc_docs:
++        did = doc["doc_id"]
++        if did in docs_by_id:
++            raise ValueError(f"DLC document ID already exists in L1: {did}")
++        docs_by_id[did] = doc
++    docs = [*docs, *dlc_docs]
      workbench_batches, asset_batches = _workbench_batches(store_dir, docs_by_id, assets)
      children_by_parent: dict[str, list[dict[str, Any]]] = defaultdict(list)
      for d in docs:
-@@ -524,9 +652,11 @@ def build_gallery_payload(
+@@ -473,6 +628,8 @@ def build_gallery_payload(
+     matched_previews: dict[tuple[str, str], str] = {}
+     rank_map = {"match": 3, "rerouted": 2, "pending_visual_review": 1, "discarded": 0}
+ 
++    verified_hashes_by_doc: dict[str, set[str]] = defaultdict(set)
++    attached_ids = {did: set(d.get("mounted_asset_ids", [])) for did, d in docs_by_id.items()}
+     for a, exists, stem in asset_records_meta:
+         st = a.get("verify_status", "")
+         rel_u = rendered_thumbs.get(stem, "") if (exists and st != "discarded" and stem) else ""
+@@ -495,12 +652,22 @@ def build_gallery_payload(
+         }
+         assets_compact.append(compact_a)
+         aid = a["asset_id"]
++        owner = compact_a["doc"]
++        if st in ("match", "rerouted") and rel_u and aid in attached_ids.get(owner, ()):
++            verified_hashes_by_doc[owner].add(str(a.get("sha256") or aid))
+         if st == "match" and rel_u and compact_a["doc"]:
+             matched_previews.setdefault((compact_a["doc"], aid), rel_u)
+         prev = asset_best_by_id.get(aid)
+         if prev is None or rank_map.get(st, 0) > rank_map.get(prev["st"], 0):
+             asset_best_by_id[aid] = compact_a
+ 
++    for pic in dlc_gallery_assets:
++        verified_hashes_by_doc[pic["doc"]].add(pic["sha256"])
++        compact = {k: v for k, v in pic.items() if k != "sha256"}
++        asset_best_by_id[pic["id"]] = compact
++        matched_previews[(pic["doc"], pic["id"])] = pic["url"]
++        assets_compact.append(compact)
++
+     def _best_preview(aids: list[str]) -> tuple[str, str]:
+         best_rank = -1
+         best_url = ""
+@@ -524,13 +691,24 @@ def build_gallery_payload(
      for d in docs:
          if d.get("doc_level") != "macro":
              continue
@@ -165,15 +231,127 @@ index 73fbeeb9..bf21cf3e 100644
          cat = str(d.get("category_type") or "")
          is_media = cat == "media_anime_game"
          tier = str(d.get("pool_tier") or ("auxiliary" if cat in AUXILIARY_POOLS else "core"))
-@@ -667,6 +797,7 @@ def build_gallery_payload(
+         children = children_by_parent.get(did, [])
++        catalog = entity_catalogs.get(did)
++        catalog_entries = {entry["doc_id"]: entry for entry in catalog["entries"]} if catalog else {}
++        if catalog and not catalog_entries.keys() <= {c["doc_id"] for c in children}:
++            raise ValueError(f"Entity catalog references another IP or missing child: {did}")
++        catalog_previews: list[tuple[int, dict[str, str]]] = []
++        catalog_img_count = 0
++        anchors = d.get("visual_anchors", [])
++        if catalog and did == "pokemon":
++            anchors = [anchor.replace("与 1,027 只全图鉴个体立绘特征", "") for anchor in anchors]
+         sub_objs: list[dict[str, Any]] = []
+         all_aids = list(d.get("mounted_asset_ids", []))
+         char_previews: list[dict[str, str]] = []
+@@ -582,20 +760,45 @@ def build_gallery_payload(
+                 }
+                 for p in (c.get("perspectives") or [])
+             ]
+-            sub_objs.append(
+-                {
+-                    "id": c["doc_id"],
+-                    "zh": c.get("name_zh", ""),
+-                    "en": c.get("name_en", ""),
+-                    "st": stype,
+-                    "wid": wid,
+-                    "wzh": str(c.get("work_zh") or ""),
+-                    "sum": str(c.get("summary_text") or "")[:90],
+-                    "conf": c.get("confusable_doc_ids", []),
+-                    "persp": persp_compact[:3],
+-                    "aids": caids,
+-                }
+-            )
++            sub_obj = {
++                "id": c["doc_id"],
++                "zh": c.get("name_zh", ""),
++                "en": c.get("name_en", ""),
++                "st": stype,
++                "wid": wid,
++                "wzh": str(c.get("work_zh") or ""),
++                "sum": str(c.get("summary_text") or "")[:90],
++                "conf": c.get("confusable_doc_ids", []),
++                "persp": persp_compact[:3],
++                "aids": caids,
++            }
++            if entry := catalog_entries.get(c["doc_id"]):
++                names = entry["names"]
++                local_image = str(entry.get("local_image") or "")
++                if local_image:
++                    image_path = (gallery_dir / local_image).resolve()
++                    if not image_path.is_relative_to(gallery_dir.resolve()):
++                        raise ValueError(f"Entity catalog image escapes gallery: {local_image}")
++                    if not image_path.is_file():
++                        local_image = ""
++                local_image = local_image or char_preview
++                title = names.get("zh-Hans") or names.get("en") or sub_obj["zh"]
++                sub_obj.update(zh=title, en=names.get("en") or sub_obj["en"],
++                               catalog={**entry, "local_image": local_image})
++                if entry.get("sha256") and local_image == entry.get("local_image"):
++                    digest = entry["sha256"]
++                    asset_id = f"ast_catalog_{digest[:16]}"
++                    pic = {"id": asset_id, "doc": c["doc_id"], "url": local_image, "ext": "webp",
++                           "repo": "dlc_reference_catalog", "st": "match", "src": "official_pokedex",
++                           "hint": title, "rr": ""}
++                    assets_compact.append(pic)
++                    asset_best_by_id[asset_id] = pic
++                    verified_hashes_by_doc[c["doc_id"]].add(digest)
++                    all_aids.append(asset_id)
++                if local_image:
++                    catalog_img_count += 1
++                    catalog_previews.append((entry["number"], {"url": local_image, "zh": title}))
++            sub_objs.append(sub_obj)
+ 
+         # Preserve previews for non-media submodules without a verified preview.
+         if not is_media and not char_previews and children:
+@@ -608,9 +811,8 @@ def build_gallery_payload(
+         if preview_url:
+             doc_preview_url[did] = preview_url
+ 
+-        verified_cnt = sum(
+-            1 for aid in all_aids if asset_best_by_id.get(aid, {}).get("st") in ("match", "rerouted") and asset_best_by_id.get(aid, {}).get("url")
+-        )
++        verified_hashes = verified_hashes_by_doc[did].union(*(verified_hashes_by_doc[c["doc_id"]] for c in children))
++        verified_cnt = len(verified_hashes)
+         has_pending = any(asset_best_by_id.get(aid, {}).get("st") == "pending_visual_review" for aid in all_aids)
+         zh = d.get("name_zh", "")
+         en = d.get("name_en", "")
+@@ -636,6 +838,11 @@ def build_gallery_payload(
+         arch = str(d.get("ip_archetype") or ("studio_mega_ip" if works_compact else "standard_work"))
+         c_tot = char_tot if is_media else len(children)
+         c_img = char_with_img if is_media else sub_with_img
++        if catalog:
++            c_tot = len(catalog_entries)
++            c_img = catalog_img_count
++            if catalog_previews:
++                char_previews = [preview for _, preview in sorted(catalog_previews, key=lambda item: item[0])[:4]]
+         sec = str(d.get("industry_sector") or "")
+         subt = str(d.get("design_subtype") or d.get("motif_subtype") or "")
+ 
+@@ -651,7 +858,7 @@ def build_gallery_payload(
+             **({"subt": subt} if subt else {}),
+             "orig": d.get("origin", ""),
+             "sum": d.get("summary_text", ""),
+-            "anc": d.get("visual_anchors", []),
++            "anc": anchors,
+             "conf": d.get("confusable_doc_ids", []),
+             "aids": list(d.get("mounted_asset_ids", [])),
+             "works": works_compact,
+@@ -663,10 +870,12 @@ def build_gallery_payload(
+             "c_tot": c_tot,
+             "c_img": c_img,
+             "c_prev": char_previews,
+-            "tot_assets": len(all_aids),
++            "tot_assets": len(set(all_aids)),
              "verified_assets": verified_cnt,
              "has_pending": has_pending,
              "cols": _macro_collections(d, children, media_era_by_id),
++            **({"catalog": {k: v for k, v in catalog.items() if k not in {"doc_id", "entries"}}} if catalog else {}),
 +            **({"sdocs": sdocs_by_root[did]} if did in sdocs_by_root else {}),
          }
          macro_lookup[did] = m_obj
          if tier == "auxiliary" and cat in AUXILIARY_POOLS:
-@@ -737,6 +868,8 @@ def build_gallery_payload(
+@@ -737,6 +946,8 @@ def build_gallery_payload(
                  "macros_count": len(pmacros),
                  "assets_count": len(passets),
              })
@@ -182,26 +360,35 @@ index 73fbeeb9..bf21cf3e 100644
  
      contact_sheets: list[dict[str, str]] = [
          {"name": sp.name, "url": rendered_sheets[filename], "group": group, "batch": bid}
-@@ -854,8 +987,10 @@ def build_gallery_payload(
+@@ -854,6 +1065,7 @@ def build_gallery_payload(
          "assets": assets_core,
          "aux_shards": aux_shards_manifest,
          "_aux_shards_payload": aux_shards_payload,
 +        "dlc_mount": dlc_meta,
          "workbench_batches": workbench_batches,
          "inventory_audit_available": (gallery_dir / "inventory_audit.html").is_file(),
-+        "pokemon_index_available": (gallery_dir / "pokemon_index.html").is_file(),
          "confusable_pairs": confusable_pairs,
-         "contact_sheets": contact_sheets,
-         "templates": tmpls_compact,
-@@ -1154,6 +1289,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
-         <button class="nav-btn" data-tab="game_coverage" hidden><span>游戏名录基准</span><span class="nav-count" id="cnt-games"></span></button>
-         <button class="nav-btn" data-tab="anime_coverage" hidden><span>动漫名录基准</span><span class="nav-count" id="cnt-anime"></span></button>
-         <button class="nav-btn" data-tab="mega_coverage" hidden><span>厂牌大IP基准</span><span class="nav-count" id="cnt-mega"></span></button>
-+        <a class="nav-btn" id="pokemon-index-link" href="pokemon_index.html" hidden>宝可梦图鉴 · 按世代</a>
-       </nav>
- 
-       <div id="aux-nav-group" hidden>
-@@ -1166,6 +1302,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1086,6 +1298,19 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+   .asset-tile .stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+   .asset-meta { padding: 6px 8px; font-size: 11px; color: var(--muted); }
+   .sub-panel { border: 1px solid var(--border); border-radius: 6px; padding: 12px; background: var(--paper); margin-bottom: 10px; }
++  .catalog-panel { border-bottom: 1px solid var(--border); margin-bottom: 16px; padding-bottom: 14px; }
++  .catalog-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
++  .catalog-controls .search-input { flex: 1 1 185px; min-width: 0; }
++  .catalog-note { color: var(--muted); margin: 8px 0; font-size: 12px; }
++  .catalog-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
++  .catalog-card { min-width: 0; border-radius: 6px; border: 1px solid var(--border); overflow: hidden; }
++  .catalog-card[data-focused] { border-color: var(--cobalt); }
++  .catalog-card .stage { width: 100%; border: 0; border-bottom: 1px solid var(--border); padding: 5px; aspect-ratio: 1.55; cursor: zoom-in; }
++  .catalog-card .stage img { width: 100%; height: 100%; object-fit: contain; }
++  .catalog-names { display: flex; flex-wrap: wrap; gap: 2px 6px; margin: 4px 0; overflow-wrap: anywhere; }
++  .catalog-names small { color: var(--muted); font-size: 11px; }
++  .catalog-related { margin-top: 12px; }
++  .catalog-related summary { cursor: pointer; margin-bottom: 9px; }
+   .work-header { border: 1px solid #C7D7FA; border-radius: 6px; padding: 10px 12px; background: var(--cobalt-soft); margin: 12px 0 8px; }
+   .persp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin: 6px 0 8px; }
+   .persp-card { border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; background: var(--surface); font-size: 11px; }
+@@ -1166,6 +1391,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
  
        <div class="rail-section-title" style="margin-top:12px;">知识维护工作台</div>
        <nav class="nav-group">
@@ -209,7 +396,7 @@ index 73fbeeb9..bf21cf3e 100644
          <button class="nav-btn" data-tab="workbench"><span>资产与批次工作台</span><span class="nav-count" id="cnt-wb" title="全库资产记录数">0</span></button>
          <a class="nav-btn" id="inventory-audit-link" href="inventory_audit.html" hidden>清单覆盖核验</a>
        </nav>
-@@ -1285,6 +1422,34 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1285,6 +1511,34 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      document.head.appendChild(sc);
    }
  
@@ -244,7 +431,7 @@ index 73fbeeb9..bf21cf3e 100644
    function esc(str) {
      return String(str == null ? "" : str)
        .replace(/&/g, "&amp;")
-@@ -1387,6 +1552,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1387,6 +1641,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      aux_tech_software_icons: ["软件 / Web 图标冷池（独立副池）", "冻结在 ~3,200 项不再扩池；保留供跨模态同名消歧防误伤，不混入消费品牌主池"],
      aux_public_visual_primitives: ["公共视觉负样本底池（独立副池）", "无明确版权归属的通用 Emoji 与街头符号；专供下游合成与评测作硬负样本对照"],
      workbench: ["资产与批次工作台", "从入库批次查资产与核验拼图，或检视专题知识树、易混对照与外置下游绑定"],
@@ -252,7 +439,7 @@ index 73fbeeb9..bf21cf3e 100644
      sch_coverage: ["SCH 覆盖进度", "按外部角色或作品名录核对建档、挂图和缺口"],
      game_coverage: ["群像游戏全量名录基准", "按官方 API 与 Wiki 全量角色分母客观评定 S / A / B / C 完成度等级"],
      anime_coverage: ["经典动漫核心名录基准", "按 AniList 核心主角与高收藏 Top-K 分母客观评定 S / A / B / C 完成度等级"],
-@@ -1415,6 +1581,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1415,6 +1670,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      tmplQ: "",
      tmplPage: 1,
      tmplStatus: "all",
@@ -265,7 +452,7 @@ index 73fbeeb9..bf21cf3e 100644
    };
  
    const S = G.summary;
-@@ -1428,6 +1600,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1428,6 +1689,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
    document.getElementById("cnt-design").textContent = G.macros.filter(m => belongsToIsland(m, "island_design")).length.toLocaleString();
    document.getElementById("cnt-culture").textContent = G.macros.filter(m => belongsToIsland(m, "island_culture")).length.toLocaleString();
    document.getElementById("cnt-wb").textContent = S.assets_total.toLocaleString();
@@ -278,15 +465,21 @@ index 73fbeeb9..bf21cf3e 100644
    if (G.pool_plan) {
      document.querySelector('[data-tab="pool_plan"]').hidden = false;
    }
-@@ -1462,6 +1640,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
-   const stCounts = S.assets_by_verify_status || {};
-   const wbBatches = G.workbench_batches || [];
-   document.getElementById("inventory-audit-link").hidden = !G.inventory_audit_available;
-+  document.getElementById("pokemon-index-link").hidden = !G.pokemon_index_available;
-   const wbBatchLabels = new Map(wbBatches.map(b => [b.id, b.name]));
-   const workbenchTime = new Intl.DateTimeFormat("zh-CN", {
-     timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-@@ -2321,9 +2500,285 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -1854,11 +2121,11 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+                 </div>
+                 <div class="card-sum">${esc(m.sum || "以广度优先建档，正文后续迭代补充。")}</div>
+                 <div class="card-foot">
+-                  ${m.arch === "studio_mega_ip" ? `<span class="tag route">厂牌大IP</span>` : (m.arch === "long_running_series" ? `<span class="tag blue">长篇连载</span>` : (m.cat === "media_anime_game" ? `<span class="tag">普通单作</span>` : `<span class="tag">${esc(G.category_labels[m.cat] || m.cat)}</span>`))}
++                  ${m.catalog ? `<span class="tag route">${m.catalog.groups.length} ${esc(m.catalog.group_label)}</span>` : (m.arch === "studio_mega_ip" ? `<span class="tag route">厂牌大IP</span>` : (m.arch === "long_running_series" ? `<span class="tag blue">长篇连载</span>` : (m.cat === "media_anime_game" ? `<span class="tag">普通单作</span>` : `<span class="tag">${esc(G.category_labels[m.cat] || m.cat)}</span>`)))}
+                   ${m.sec && SECTOR_LABELS[m.sec] ? `<span class="tag ok">${esc(SECTOR_LABELS[m.sec])}</span>` : ""}
+                   ${(m.works && m.works.length) ? `<span class="tag blue">${m.works.length} 部作品</span>` : ""}
+                   ${(m.f_cnt + m.s_cnt > 0) ? `<span class="tag">${m.f_cnt + m.s_cnt} 阵营/符号</span>` : ""}
+-                  ${m.c_tot ? `<span class="tag blue">库内挂图 ${m.c_img}/${m.c_tot}</span>` : ""}
++                  ${m.c_tot ? `<span class="tag blue">${m.catalog ? esc(m.catalog.entry_label) + "有图" : "库内挂图"} ${m.c_img}/${m.c_tot}</span>` : ""}
+                   ${m.has_pending ? `<span class="tag warn">待复核</span>` : ""}
+                 </div>
+               </div>
+@@ -2321,9 +2588,285 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
      else renderAssets(body);
    }
  
@@ -572,11 +765,164 @@ index 73fbeeb9..bf21cf3e 100644
      else if (state.tab === "workbench") renderWorkbench(root);
      else if (state.tab === "sch_coverage") renderSchCoverage(root);
      else if (state.tab === "game_coverage") renderGameCoverage(root);
-@@ -2469,10 +2924,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+@@ -2356,6 +2899,127 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     lightbox.setAttribute("aria-hidden", "false");
+   }
+ 
++  function renderDrawerCatalog(root, m, focus, renderAssets, renderSubPanel) {
++    const spec = m.catalog;
++    const entries = m.subs.filter(s => s.catalog).sort((a, b) => a.catalog.number - b.catalog.number);
++    const initial = entries.find(s => s.id === focus);
++    const firstGroup = String(initial?.catalog.group_id ?? spec.groups[0]?.id ?? "all");
++    let group = firstGroup;
++    let q = "";
++    let art = "all";
++    let page = 1;
++    const perPage = 24;
++    if (initial) {
++      const inGroup = entries.filter(s => String(s.catalog.group_id) === group);
++      page = Math.floor(inGroup.indexOf(initial) / perPage) + 1;
++    }
++    const groupSizes = new Map();
++    for (const s of entries) {
++      const id = String(s.catalog.group_id);
++      groupSizes.set(id, (groupSizes.get(id) || 0) + 1);
++    }
++    const groupChoices = [{id: "all", label: "全部"}, ...spec.groups];
++    const normalize = text => String(text || "").normalize("NFKC").trim().toLowerCase();
++    const number = n => "#" + String(n).padStart(4, "0");
++    const relatedLabels = {form: "形态", image_variant: "图像版本", alias: "名称别档", collection: "集合", human: "人类角色"};
++    const related = new Map((spec.related || []).map(r => [r.doc_id, r]));
++    const entryByNumber = new Map(entries.map(s => [s.catalog.number, s]));
++    const legacy = m.subs.filter(s => !s.catalog);
++
++    root.innerHTML = `
++      <h4 class="section-h">${esc(spec.entry_label)}图鉴</h4>
++      <div class="chips" role="group" aria-label="按${esc(spec.group_label)}筛选">
++        ${groupChoices.map(g => `<button class="chip" type="button" data-catalog-group="${esc(g.id)}" aria-pressed="false">${esc(g.label)} (${g.id === "all" ? entries.length : (groupSizes.get(String(g.id)) || 0)})</button>`).join("")}
++      </div>
++      <div class="catalog-controls">
++        <input id="drawer-catalog-search" class="search-input" type="search" aria-label="按名称或${esc(spec.number_label)}搜索" placeholder="按多语言名称或${esc(spec.number_label)}搜索">
++        <select id="drawer-catalog-art" class="sel" aria-label="按参考图状态筛选">
++          <option value="all">全部参考图状态</option><option value="local">有本地图</option><option value="missing">待补本地图</option>
++        </select>
++      </div>
++      <p id="drawer-catalog-count" class="catalog-note" aria-live="polite"></p>
++      <div id="drawer-catalog-results"></div>
++      ${legacy.length ? `<details class="catalog-related" ${related.has(focus) ? "open" : ""}>
++        <summary>关联旧档 (${legacy.length})</summary>
++        ${legacy.map(s => {
++          const record = related.get(s.id);
++          const target = entryByNumber.get(record?.dex_number);
++          return `<div>
++            ${record ? `<p class="catalog-note">${esc(relatedLabels[record.kind] || record.kind)}${target ? ` · ${number(target.catalog.number)} ${esc(target.zh)}` : ""}</p>` : ""}
++            ${renderSubPanel(s)}</div>`;
++        }).join("")}</details>` : ""}`;
++
++    const results = root.querySelector("#drawer-catalog-results");
++    const renderCard = s => {
++      const entry = s.catalog;
++      const preview = entry.local_image || entry.remote_image;
++      const texts = new Set([s.zh]);
++      const nameLines = Object.entries(entry.names).filter(([lang, text]) => {
++        if (texts.has(text)) return false;
++        texts.add(text);
++        return true;
++      }).map(([lang, text]) => `<small lang="${esc(lang)}">${esc(text)}</small>`);
++      return `<article class="catalog-card" id="sub-${esc(s.id)}" ${s.id === focus ? "data-focused" : ""}>
++        ${preview ? `<button type="button" class="stage" data-open-lightbox="${esc(preview)}" data-lb-title="${number(entry.number)} ${esc(s.zh)}" aria-label="查看 ${esc(s.zh)} 参考图"><img src="${esc(preview)}" loading="lazy" alt="${esc(s.zh)}"></button>` : '<div class="stage empty-plate">待补参考图</div>'}
++        <div class="card-body">
++          <div class="card-id">${number(entry.number)}</div>
++          <strong>${esc(s.zh)}</strong>
++          <div class="catalog-names">${nameLines.join("")}</div>
++          ${entry.source_url ? `<a href="${esc(entry.source_url)}" target="_blank" rel="noopener noreferrer">官方参考</a>` : ""}
++          ${s.aids.length ? `<details><summary>已有库内图片 (${s.aids.length})</summary>${renderAssets(s.aids)}</details>` : ""}
++        </div></article>`;
++    };
++    function update() {
++      const inGroup = group === "all" ? entries : entries.filter(s => String(s.catalog.group_id) === group);
++      const query = normalize(q);
++      const dex = /^#?[0-9]{1,4}$/.test(query) ? Number(query.replace("#", "")) : null;
++      const matches = inGroup.filter(s => {
++        const entry = s.catalog;
++        if ((art === "local" && !entry.local_image) || (art === "missing" && entry.local_image)) return false;
++        return dex !== null ? entry.number === dex : !query
++          || [s.id, ...Object.values(entry.names), ...(entry.aliases || [])].some(name => normalize(name).includes(query));
++      });
++      const pages = Math.max(1, Math.ceil(matches.length / perPage));
++      page = Math.min(page, pages);
++      const local = inGroup.filter(s => s.catalog.local_image).length;
++      root.querySelector("#drawer-catalog-count").textContent = `${local}/${inGroup.length} ${spec.entry_label}有图 · 匹配 ${matches.length} 项`;
++      root.querySelectorAll("[data-catalog-group]").forEach(button => {
++        const selected = button.dataset.catalogGroup === group;
++        button.classList.toggle("active", selected);
++        button.setAttribute("aria-pressed", String(selected));
++      });
++      results.innerHTML = matches.length
++        ? `<div class="catalog-grid">${matches.slice((page - 1) * perPage, page * perPage).map(renderCard).join("")}</div>${workbenchPager(page, pages, matches.length, "项")}`
++        : '<p class="catalog-note">当前筛选条件下没有匹配项。</p>';
++    }
++    root.addEventListener("click", event => {
++      const groupButton = event.target.closest("[data-catalog-group]");
++      const pageButton = event.target.closest("[data-wb-page]");
++      if (groupButton) {
++        group = groupButton.dataset.catalogGroup;
++        page = 1;
++        update();
++      } else if (pageButton) {
++        page += Number(pageButton.dataset.wbPage);
++        update();
++        root.querySelector("#drawer-catalog-count").scrollIntoView({block: "nearest"});
++      }
++    });
++    bindWorkbenchSearch(root.querySelector("#drawer-catalog-search"), null, value => {
++      if (!q && value.trim()) group = "all";
++      if (!value.trim()) group = firstGroup;
++      q = value;
++      page = 1;
++      update();
++    });
++    root.querySelector("#drawer-catalog-art").addEventListener("change", event => {
++      art = event.target.value;
++      page = 1;
++      update();
++    });
++    update();
++  }
++
+   function openDocDrawer(rawId, focusSubId, workFilter) {
+     const isSub = !!subParentMap[rawId];
+     const macroId = macroMap[rawId] ? rawId : (subParentMap[rawId] || rawId);
+@@ -2368,8 +3032,9 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+       `<span class="card-id">${esc(m.id)}</span>` +
+       `<span class="tag">${esc(G.category_labels[m.cat] || m.cat)}</span>` +
+       (m.sec && SECTOR_LABELS[m.sec] ? `<span class="tag ok">${esc(SECTOR_LABELS[m.sec])}</span>` : "") +
+-      (m.cat === "media_anime_game" ? `<span class="tag route">${esc(archLbl)}</span>` : "") +
+-      (m.c_tot ? `<span class="tag blue">库内挂图 ${m.c_img}/${m.c_tot}</span>` : "");
++      (m.catalog ? `<span class="tag route">${m.catalog.groups.length} ${esc(m.catalog.group_label)}</span>` : (m.cat === "media_anime_game" ? `<span class="tag route">${esc(archLbl)}</span>` : "")) +
++      `<span class="tag blue">核验图片 ${m.verified_assets}</span>` +
++      (m.c_tot ? `<span class="tag blue">${m.catalog ? esc(m.catalog.entry_label) + "有图" : "库内挂图"} ${m.c_img}/${m.c_tot}</span>` : "");
+ 
+     const renderAssetStrip = (aids) => {
+       const items = (aids || []).map(id => assetById[id]).filter(Boolean);
+@@ -2420,7 +3085,9 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+ 
+     const activeWork = workFilter || "all";
+     let subsSectionHtml = "";
+-    if (m.works && m.works.length) {
++    if (m.catalog) {
++      subsSectionHtml = '<section class="catalog-panel" id="drawer-catalog"></section>';
++    } else if (m.works && m.works.length) {
+       const shownWorks = activeWork === "all" ? m.works : m.works.filter(w => w.id === activeWork);
+       const ungrouped = activeWork === "all" ? m.subs.filter(s => !s.wid) : [];
+       subsSectionHtml = `
+@@ -2467,18 +3134,20 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+     }
+ 
      document.getElementById("drawer-body").innerHTML = `
++      ${m.catalog ? subsSectionHtml : ""}
        <div>
          <h4 class="section-h">实体综述</h4>
-+        ${m.id === "pokemon" && G.pokemon_index_available ? '<a class="btn" href="pokemon_index.html">按世代浏览宝可梦图鉴</a>' : ""}
          <p style="margin:0;white-space:pre-line;color:#1F2937;">${esc(m.sum || "以广度优先建档，正文说明将在后续迭代继续丰满。")}</p>
        </div>
        ${m.anc.length ? `<div><h4 class="section-h">核心视觉辨识锚点</h4><ul class="anchors-list">${m.anc.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
@@ -585,7 +931,22 @@ index 73fbeeb9..bf21cf3e 100644
        ${confButtons ? `<div><h4 class="section-h">易混对照对象</h4><div class="chips">${confButtons}</div></div>` : ""}
        <div>
          <h4 class="section-h">主对象直接挂载图片 (${m.aids.length})</h4>
-@@ -2561,6 +3018,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+         ${renderAssetStrip(m.aids)}
+       </div>
+-      ${subsSectionHtml}
++      ${m.catalog ? "" : subsSectionHtml}
+     `;
+ 
+     const wChips = document.getElementById("drawer-work-chips");
+@@ -2491,6 +3160,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
+ 
+     backdrop.classList.add("open");
+     backdrop.setAttribute("aria-hidden", "false");
++    if (m.catalog) renderDrawerCatalog(document.getElementById("drawer-catalog"), m, resolvedFocus, renderAssetStrip, renderSubPanel);
+     if (resolvedFocus) {
+       const targetEl = document.getElementById("sub-" + resolvedFocus);
+       if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+@@ -2561,6 +3231,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
    else if (location.hash === "#game-coverage" && G.game_coverage) setTab("game_coverage");
    else if (location.hash === "#anime-coverage" && G.anime_coverage) setTab("anime_coverage");
    else if (location.hash === "#mega-coverage" && G.mega_coverage) setTab("mega_coverage");
