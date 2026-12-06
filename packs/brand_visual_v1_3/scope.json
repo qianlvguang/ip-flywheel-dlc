@@ -1,0 +1,86 @@
+{
+  "version": "1.3.0",
+  "schema": "ip_flywheel_scoped_release_v1",
+  "entities": [
+    {
+      "doc_id": "braun",
+      "title_zh": "博朗 Braun",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "coca_cola",
+      "title_zh": "可口可乐",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "dyson",
+      "title_zh": "戴森 Dyson",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "fujifilm",
+      "title_zh": "富士胶片",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "ikea",
+      "title_zh": "宜家 IKEA",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "marshall",
+      "title_zh": "马歇尔音响 Marshall",
+      "baseline_images": 2
+    },
+    {
+      "doc_id": "oreo",
+      "title_zh": "奥利奥 Oreo",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "porsche",
+      "title_zh": "保时捷",
+      "baseline_images": 2
+    },
+    {
+      "doc_id": "adidas",
+      "title_zh": "阿迪达斯",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "casio",
+      "title_zh": "卡西欧 Casio",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "nikon",
+      "title_zh": "尼康",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "seiko",
+      "title_zh": "精工",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "grand_seiko",
+      "title_zh": "冠蓝狮 Grand Seiko",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "nike",
+      "title_zh": "耐克",
+      "baseline_images": 3
+    },
+    {
+      "doc_id": "crocs",
+      "title_zh": "卡骆驰 Crocs",
+      "baseline_images": 1
+    },
+    {
+      "doc_id": "pepsi",
+      "title_zh": "百事可乐",
+      "baseline_images": 2
+    }
+  ]
+}

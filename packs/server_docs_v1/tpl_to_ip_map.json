@@ -1650,8 +1650,8 @@
     "tpl_doc_id": "tpl_ucl_wenzi",
     "tpl_name": "IP_UCL_WENZI",
     "source_prefix": "tpl",
-    "target_doc_id": "uefa_champions_league",
-    "target_name_zh": "欧洲冠军联赛（欧冠 / UEFA Champions League）",
+    "target_doc_id": "ucl_wenzi",
+    "target_name_zh": "加州大学系统",
     "target_category": "sports_university",
     "match_method": "rule_tpl_binding"
   },

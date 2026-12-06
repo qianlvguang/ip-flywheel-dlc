@@ -1,0 +1,230 @@
+{
+  "version": "1.3.0",
+  "date": "2026-12-04",
+  "brand_count": 16,
+  "added_images": 238,
+  "rows": [
+    {
+      "doc_id": "braun",
+      "title_zh": "博朗 Braun",
+      "baseline_images": 1,
+      "added_images": 7,
+      "verified_images": 8,
+      "covered_axes": "现代电动剃须系统、包装与工业设计档案（SK 4/10、T3）",
+      "by_kind": {
+        "packaging": 1,
+        "detail": 2,
+        "silhouette": 1,
+        "product_use": 1,
+        "archive": 2
+      }
+    },
+    {
+      "doc_id": "coca_cola",
+      "title_zh": "可口可乐",
+      "baseline_images": 1,
+      "added_images": 8,
+      "verified_images": 9,
+      "covered_axes": "可读包装、曲线瓶、瓶身字标及演变",
+      "by_kind": {
+        "archive": 2,
+        "packaging": 6
+      }
+    },
+    {
+      "doc_id": "dyson",
+      "title_zh": "戴森 Dyson",
+      "baseline_images": 1,
+      "added_images": 10,
+      "verified_images": 11,
+      "covered_axes": "环形风口、磁吸配件、直发器剖面、吸尘器与商用干手机",
+      "by_kind": {
+        "silhouette": 3,
+        "detail": 5,
+        "product_use": 2
+      }
+    },
+    {
+      "doc_id": "fujifilm",
+      "title_zh": "富士胶片",
+      "baseline_images": 1,
+      "added_images": 8,
+      "verified_images": 9,
+      "covered_axes": "机身轮廓、取景与翻转屏，对照 X100VI、X-T5、X-Pro3、X-S20 与 GFX100 II",
+      "by_kind": {
+        "silhouette": 3,
+        "detail": 4,
+        "archive": 1
+      }
+    },
+    {
+      "doc_id": "ikea",
+      "title_zh": "宜家 IKEA",
+      "baseline_images": 1,
+      "added_images": 15,
+      "verified_images": 16,
+      "covered_axes": "不同设计与材质的经典产品、展陈与细节",
+      "by_kind": {
+        "silhouette": 12,
+        "detail": 1,
+        "archive": 2
+      }
+    },
+    {
+      "doc_id": "marshall",
+      "title_zh": "马歇尔音响 Marshall",
+      "baseline_images": 2,
+      "added_images": 7,
+      "verified_images": 9,
+      "covered_axes": "音箱网面、字标、旋钮与接口，加 Major V 耳机",
+      "by_kind": {
+        "silhouette": 5,
+        "detail": 2
+      }
+    },
+    {
+      "doc_id": "oreo",
+      "title_zh": "奥利奥 Oreo",
+      "baseline_images": 1,
+      "added_images": 13,
+      "verified_images": 14,
+      "covered_axes": "包装演变、市场版本、饼干外形与压纹",
+      "by_kind": {
+        "packaging": 9,
+        "archive": 2,
+        "product_use": 1,
+        "detail": 1
+      }
+    },
+    {
+      "doc_id": "porsche",
+      "title_zh": "保时捷",
+      "baseline_images": 2,
+      "added_images": 15,
+      "verified_images": 17,
+      "covered_axes": "911 世代轮廓、圆形灯组、贯穿尾灯及盾徽演进",
+      "by_kind": {
+        "archive": 11,
+        "detail": 2,
+        "mark": 2
+      }
+    },
+    {
+      "doc_id": "adidas",
+      "title_zh": "阿迪达斯",
+      "baseline_images": 1,
+      "round": 2,
+      "added_images": 27,
+      "verified_images": 28,
+      "covered_axes": "Samba 与 Superstar 鞋型、三条纹运动夹克、比赛用球、Predator 鞋面和 4D 格栅中底",
+      "by_kind": {
+        "archive": 27
+      }
+    },
+    {
+      "doc_id": "casio",
+      "title_zh": "卡西欧 Casio",
+      "baseline_images": 1,
+      "round": 2,
+      "added_images": 20,
+      "verified_images": 21,
+      "covered_axes": "G-SHOCK 方壳至八角表圈、Casiotron、便携计算器、键盘与早期便携液晶电视",
+      "by_kind": {
+        "archive": 20
+      }
+    },
+    {
+      "doc_id": "nikon",
+      "title_zh": "尼康",
+      "baseline_images": 1,
+      "round": 2,
+      "added_images": 22,
+      "verified_images": 23,
+      "covered_axes": "早期旁轴、F 系列胶片单反、水下相机、D 系列数码单反和 Z 系列无反",
+      "by_kind": {
+        "archive": 18,
+        "silhouette": 4
+      }
+    },
+    {
+      "doc_id": "seiko",
+      "title_zh": "精工",
+      "baseline_images": 1,
+      "round": 2,
+      "added_images": 25,
+      "verified_images": 26,
+      "covered_axes": "Laurel、石英 Astron、不同世代潜水表、液晶计时与 Spring Drive 表款",
+      "by_kind": {
+        "archive": 24,
+        "detail": 1
+      }
+    },
+    {
+      "doc_id": "grand_seiko",
+      "title_zh": "冠蓝狮 Grand Seiko",
+      "baseline_images": 1,
+      "round": 2,
+      "added_images": 14,
+      "verified_images": 15,
+      "covered_axes": "初代腕表、Self-Dater、44GS 表壳、机械机芯与不同表盘设计",
+      "by_kind": {
+        "archive": 11,
+        "detail": 3
+      }
+    },
+    {
+      "doc_id": "nike",
+      "title_zh": "耐克",
+      "baseline_images": 3,
+      "round": 2,
+      "added_images": 26,
+      "verified_images": 29,
+      "covered_axes": "Air Force 1 鞋型、圆形旋转纹外底、零售外盒与广告档案、Pegasus 中底和 Air Max 气垫窗",
+      "by_kind": {
+        "product_use": 2,
+        "archive": 5,
+        "mark": 1,
+        "detail": 6,
+        "packaging": 1,
+        "silhouette": 11
+      }
+    },
+    {
+      "doc_id": "crocs",
+      "title_zh": "卡骆驰 Crocs",
+      "baseline_images": 1,
+      "round": 2,
+      "added_images": 9,
+      "verified_images": 10,
+      "covered_axes": "Classic 和 Echo 洞洞鞋、Mega Crush 厚底、孔位与翻跟带",
+      "by_kind": {
+        "silhouette": 3,
+        "detail": 6
+      }
+    },
+    {
+      "doc_id": "pepsi",
+      "title_zh": "百事可乐",
+      "baseline_images": 2,
+      "round": 2,
+      "added_images": 12,
+      "verified_images": 14,
+      "covered_axes": "原味、零糖、无咖啡因和调味版的罐与瓶，另含 Soda Shop 复古字标",
+      "by_kind": {
+        "packaging": 12
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "brand_count": 8,
+      "added_images": 83
+    },
+    {
+      "round": 2,
+      "brand_count": 8,
+      "added_images": 155
+    }
+  ]
+}

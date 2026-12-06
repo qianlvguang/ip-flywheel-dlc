@@ -1,0 +1,566 @@
+{
+  "version": "1.3.0",
+  "schema": "ip_flywheel_scoped_release_v1",
+  "entities": [
+    {
+      "doc_id": "akira",
+      "title_zh": "阿基拉",
+      "title_en": "Akira",
+      "baseline_images": 18,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "angry_birds",
+      "title_zh": "愤怒的小鸟",
+      "title_en": "Angry Birds",
+      "baseline_images": 22,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "astro_boy",
+      "title_zh": "铁臂阿童木",
+      "title_en": "Astro Boy",
+      "baseline_images": 17,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "blue_lock",
+      "title_zh": "蓝色监狱",
+      "title_en": "Blue Lock",
+      "baseline_images": 28,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "bocchi_the_rock",
+      "title_zh": "孤独摇滚！",
+      "title_en": "Bocchi the Rock!",
+      "baseline_images": 26,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "cardcaptor_sakura",
+      "title_zh": "魔卡少女樱",
+      "title_en": "Cardcaptor Sakura",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "cowboybebop",
+      "title_zh": "星际牛仔",
+      "title_en": "Cowboy Bebop",
+      "baseline_images": 22,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "crayonshinchan",
+      "title_zh": "蜡笔小新",
+      "title_en": "Crayon Shin-chan",
+      "baseline_images": 24,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "dandadan",
+      "title_zh": "胆大党",
+      "title_en": "Dandadan",
+      "baseline_images": 25,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "dandys_world",
+      "title_zh": "丹迪的世界",
+      "title_en": "Dandy's World",
+      "baseline_images": 47,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "death_note",
+      "title_zh": "死亡笔记",
+      "title_en": "Death Note",
+      "baseline_images": 23,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "digimon",
+      "title_zh": "数码宝贝",
+      "title_en": "Digimon",
+      "baseline_images": 28,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "doraemon",
+      "title_zh": "哆啦A梦",
+      "title_en": "Doraemon",
+      "baseline_images": 16,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "dungeon_meshi",
+      "title_zh": "迷宫饭",
+      "title_en": "Delicious in Dungeon",
+      "baseline_images": 26,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "evangelion",
+      "title_zh": "新世纪福音战士",
+      "title_en": "Neon Genesis Evangelion",
+      "baseline_images": 25,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "fallout",
+      "title_zh": "辐射",
+      "title_en": "Fallout",
+      "baseline_images": 17,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "fate_series",
+      "title_zh": "Fate 系列",
+      "title_en": "Fate/stay night & Fate/Grand Order",
+      "baseline_images": 28,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "frieren",
+      "title_zh": "葬送的芙莉莲",
+      "title_en": "Frieren: Beyond Journey's End",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "fullmetal_alchemist",
+      "title_zh": "钢之炼金术师",
+      "title_en": "Fullmetal Alchemist",
+      "baseline_images": 26,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "gintama",
+      "title_zh": "银魂",
+      "title_en": "Gintama",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "gundam",
+      "title_zh": "机动战士高达",
+      "title_en": "Mobile Suit Gundam",
+      "baseline_images": 34,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "hunter_x_hunter",
+      "title_zh": "全职猎人",
+      "title_en": "Hunter x Hunter",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "inuyasha",
+      "title_zh": "犬夜叉",
+      "title_en": "Inuyasha",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "jojos_bizarre_adventure",
+      "title_zh": "JOJO的奇妙冒险",
+      "title_en": "JoJo's Bizarre Adventure",
+      "baseline_images": 42,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "kaiju_no_8",
+      "title_zh": "怪兽8号",
+      "title_en": "Kaiju No. 8",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "kusuriya_no_hitorigoto",
+      "title_zh": "药屋少女的呢喃",
+      "title_en": "The Apothecary Diaries",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "lupinthethird",
+      "title_zh": "鲁邦三世",
+      "title_en": "Lupin the Third",
+      "baseline_images": 23,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "oshi_no_ko",
+      "title_zh": "我推的孩子",
+      "title_en": "Oshi no Ko",
+      "baseline_images": 26,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "paw_patrol",
+      "title_zh": "汪汪队立大功",
+      "title_en": "PAW Patrol",
+      "baseline_images": 13,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "peanuts",
+      "title_zh": "花生漫画 / 史努比",
+      "title_en": "Peanuts",
+      "baseline_images": 14,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "sailor_moon",
+      "title_zh": "美少女战士",
+      "title_en": "Sailor Moon",
+      "baseline_images": 29,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "saint_seiya",
+      "title_zh": "圣斗士星矢",
+      "title_en": "Saint Seiya",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "slamdunk",
+      "title_zh": "灌篮高手",
+      "title_en": "Slam Dunk",
+      "baseline_images": 26,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "solo_leveling",
+      "title_zh": "我独自升级",
+      "title_en": "Solo Leveling",
+      "baseline_images": 26,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "spy_x_family",
+      "title_zh": "间谍过家家",
+      "title_en": "Spy x Family",
+      "baseline_images": 26,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "startrek",
+      "title_zh": "星际迷航",
+      "title_en": "Star Trek",
+      "baseline_images": 17,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "thesecretlifeofpets",
+      "title_zh": "爱宠大机密",
+      "title_en": "The Secret Life of Pets",
+      "baseline_images": 19,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "trolls",
+      "title_zh": "魔发精灵",
+      "title_en": "Trolls",
+      "baseline_images": 41,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "undertale",
+      "title_zh": "传说之下（Undertale）",
+      "title_en": "Undertale",
+      "baseline_images": 25,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "valorant",
+      "title_zh": "无畏契约（VALORANT）",
+      "title_en": "VALORANT",
+      "baseline_images": 31,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "warhammer",
+      "title_zh": "战锤",
+      "title_en": "Warhammer",
+      "baseline_images": 35,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "yu_gi_oh",
+      "title_zh": "游戏王",
+      "title_en": "Yu-Gi-Oh!",
+      "baseline_images": 27,
+      "minimum_images": 48
+    },
+    {
+      "doc_id": "breaking_bad",
+      "title_zh": "绝命毒师",
+      "title_en": "Breaking Bad",
+      "baseline_images": 3,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "doctor_who",
+      "title_zh": "神秘博士",
+      "title_en": "Doctor Who",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "family_guy",
+      "title_zh": "恶搞之家",
+      "title_en": "Family Guy",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "friends",
+      "title_zh": "老友记",
+      "title_en": "Friends",
+      "baseline_images": 10,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "game_of_thrones",
+      "title_zh": "权力的游戏",
+      "title_en": "Game of Thrones",
+      "baseline_images": 3,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "haikyu",
+      "title_zh": "排球少年！！",
+      "title_en": "Haikyu!!",
+      "baseline_images": 1,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "harrypotter",
+      "title_zh": "哈利·波特",
+      "title_en": "Harry Potter",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "kirby",
+      "title_zh": "星之卡比",
+      "title_en": "Kirby",
+      "baseline_images": 7,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "lord_of_the_rings",
+      "title_zh": "指环王 / 魔戒",
+      "title_en": "The Lord of the Rings",
+      "baseline_images": 3,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "minions",
+      "title_zh": "小黄人 / 神偷奶爸",
+      "title_en": "Minions",
+      "baseline_images": 5,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "money_heist_la_casa_de_papel",
+      "title_zh": "纸钞屋",
+      "title_en": "Money Heist",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "one_punch_man",
+      "title_zh": "一拳超人",
+      "title_en": "One-Punch Man",
+      "baseline_images": 1,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "rickandmorty",
+      "title_zh": "瑞克和莫蒂",
+      "title_en": "Rick and Morty",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "sonic",
+      "title_zh": "刺猬索尼克",
+      "title_en": "Sonic the Hedgehog",
+      "baseline_images": 1,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "south_park",
+      "title_zh": "南方公园",
+      "title_en": "South Park",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "spongebobsquarepants",
+      "title_zh": "海绵宝宝",
+      "title_en": "SpongeBob SquarePants",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "star_wars",
+      "title_zh": "星球大战",
+      "title_en": "Star Wars",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "stranger_things",
+      "title_zh": "怪奇物语",
+      "title_en": "Stranger Things",
+      "baseline_images": 1,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "tekken",
+      "title_zh": "铁拳",
+      "title_en": "Tekken",
+      "baseline_images": 1,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "the_office",
+      "title_zh": "办公室",
+      "title_en": "The Office (US)",
+      "baseline_images": 2,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "thomasandfriends",
+      "title_zh": "托马斯和他的朋友们",
+      "title_en": "Thomas & Friends",
+      "baseline_images": 5,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "tokyo_revengers",
+      "title_zh": "东京复仇者",
+      "title_en": "Tokyo Revengers",
+      "baseline_images": 1,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "tomandjerry",
+      "title_zh": "猫和老鼠",
+      "title_en": "Tom and Jerry",
+      "baseline_images": 8,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "transformers",
+      "title_zh": "变形金刚",
+      "title_en": "Transformers",
+      "baseline_images": 4,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "yu_yu_hakusho",
+      "title_zh": "幽游白书",
+      "title_en": "Yu Yu Hakusho",
+      "baseline_images": 1,
+      "minimum_images": 48,
+      "batch": 2
+    },
+    {
+      "doc_id": "zelda",
+      "title_zh": "塞尔达传说",
+      "title_en": "The Legend of Zelda",
+      "baseline_images": 6,
+      "minimum_images": 48,
+      "batch": 2
+    }
+  ],
+  "role_name_scope": [
+    "adventuretime",
+    "amongus",
+    "animal_crossing",
+    "anpanman",
+    "arknights",
+    "attack_on_titan",
+    "berserk",
+    "bleach",
+    "blue_archive",
+    "brawl_stars",
+    "chainsawman",
+    "clash_royale",
+    "cookie_run",
+    "coraline",
+    "dav_pilkey_dogman",
+    "dc_comics",
+    "demon_slayer",
+    "disney",
+    "dragonball",
+    "five_nights_at_freddys",
+    "genshin_impact",
+    "godzilla",
+    "hatsune_miku",
+    "honkai_impact_3rd",
+    "honkai_star_rail",
+    "identity_v",
+    "jujutsukaisen",
+    "league_of_legends",
+    "marvel",
+    "meitanteikonan",
+    "miffyrabbit",
+    "minecraft",
+    "my_dress",
+    "my_hero_academia",
+    "naruto",
+    "nikke",
+    "one_piece",
+    "oster",
+    "overwatch",
+    "plants_vs_zombies",
+    "pokemon",
+    "poppy_playtime",
+    "rezero",
+    "rilakkuma",
+    "sanrio",
+    "sevendeadlysins",
+    "squishmallows",
+    "strawberryshortcake",
+    "streetfighter",
+    "studio_ghibli",
+    "super_mario",
+    "thesimpsonver2",
+    "tintin",
+    "tokyoghoul",
+    "wuthering_waves",
+    "zenless_zone_zero"
+  ]
+}

@@ -54,3 +54,20 @@ python3 build_gallery.py
 ```
 
 独立部署可用 IP_FLYWHEEL_SCOPE_PACK 指向本包目录。已恢复的本地图片可随目录迁移。未缓存的参考图在图库重建时暂不计数。宝可梦图鉴依旧读取已准备的 1,025 条图鉴索引。
+
+## DLC 1.3 影视、动漫与游戏补图（本地）
+
+[1.3 验收清单](packs/media_depth_v1_3/README.md)覆盖 68 个已补到至少 48 张图的实体。本地新增 2,097 张可溯源参考图与 377 张角色卡。主图库影视、动漫与游戏岛的 48 图覆盖达到 123 / 265（46.4%）。完成原图缓存校验后重建主图库，实体卡与详情显示补图结果。
+
+欧冠与 UCLA 校印的归属修正已纳入 1.3。发布时先同步私有主库中的档案和资产归属，再更新 DLC 模板映射并重建主图库。[1.3 发布记录](packs/media_depth_v1_3/README.md#随-13-发布的归属修正)
+
+1.3 复核主图库达到 48 张核验图的 123 个影视、动漫和游戏模板，以及 Oster。角色名牌沿用主图库实体详情，展示主标题、英文、原文及可考别名。[角色名牌核验](packs/media_depth_v1_3/README.md#角色名牌核验)
+
+[品牌参考图](packs/brand_visual_v1_3/README.md)分两批为 16 个品牌新增 238 张图，涵盖包装、产品外形、标志性细节与历史设计。独立部署可用 `IP_FLYWHEEL_BRAND_VISUAL_PACK` 指定该包。
+
+```bash
+python3 fetch_scoped_ip_art.py --pack packs/media_depth_v1_3 --check
+python3 fetch_scoped_ip_art.py --pack packs/brand_visual_v1_3 --check
+cd ../ip_flywheel
+python3 build_gallery.py
+```
