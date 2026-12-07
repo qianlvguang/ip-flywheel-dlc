@@ -1,0 +1,271 @@
+{
+  "pack_id": "media_expand_v1_6",
+  "version": "1.6.0",
+  "description": "Priority thin template expansion (12 user-requested IPs) + 45+ thin media_anime_game macros, offline-bundled.",
+  "entities": [
+    {
+      "doc_id": "kirby"
+    },
+    {
+      "doc_id": "thomasandfriends"
+    },
+    {
+      "doc_id": "megaman"
+    },
+    {
+      "doc_id": "spirit"
+    },
+    {
+      "doc_id": "scoobydoo"
+    },
+    {
+      "doc_id": "thebadguys"
+    },
+    {
+      "doc_id": "pinkpanther"
+    },
+    {
+      "doc_id": "monsterhigh"
+    },
+    {
+      "doc_id": "junjiito"
+    },
+    {
+      "doc_id": "monchhichi"
+    },
+    {
+      "doc_id": "toy_story"
+    },
+    {
+      "doc_id": "frozen"
+    },
+    {
+      "doc_id": "zootopia"
+    },
+    {
+      "doc_id": "ice_age"
+    },
+    {
+      "doc_id": "spider_man"
+    },
+    {
+      "doc_id": "barbie"
+    },
+    {
+      "doc_id": "ghostbusters"
+    },
+    {
+      "doc_id": "jurassic_park"
+    },
+    {
+      "doc_id": "back_to_the_future"
+    },
+    {
+      "doc_id": "dune"
+    },
+    {
+      "doc_id": "alien_franchise"
+    },
+    {
+      "doc_id": "predator_franchise"
+    },
+    {
+      "doc_id": "terminator_franchise"
+    },
+    {
+      "doc_id": "indiana_jones"
+    },
+    {
+      "doc_id": "pirates_of_the_caribbean"
+    },
+    {
+      "doc_id": "the_hobbit"
+    },
+    {
+      "doc_id": "fast_and_furious"
+    },
+    {
+      "doc_id": "the_matrix"
+    },
+    {
+      "doc_id": "itmovie"
+    },
+    {
+      "doc_id": "underdog"
+    },
+    {
+      "doc_id": "pac_man"
+    },
+    {
+      "doc_id": "forza"
+    },
+    {
+      "doc_id": "donkey_kong"
+    },
+    {
+      "doc_id": "hello_kitty"
+    },
+    {
+      "doc_id": "moomin"
+    },
+    {
+      "doc_id": "paddington_bear"
+    },
+    {
+      "doc_id": "peter_rabbit"
+    },
+    {
+      "doc_id": "line_friends"
+    },
+    {
+      "doc_id": "mr_men_little_miss"
+    },
+    {
+      "doc_id": "hot_wheels"
+    },
+    {
+      "doc_id": "monopoly"
+    },
+    {
+      "doc_id": "legorelated"
+    },
+    {
+      "doc_id": "cobra"
+    },
+    {
+      "doc_id": "ohayou_spank"
+    },
+    {
+      "doc_id": "haikyuu"
+    },
+    {
+      "doc_id": "fate_zero"
+    },
+    {
+      "doc_id": "code_geass"
+    },
+    {
+      "doc_id": "madoka_magica"
+    },
+    {
+      "doc_id": "violet_evergarden"
+    },
+    {
+      "doc_id": "overlord"
+    },
+    {
+      "doc_id": "slime_tensura"
+    },
+    {
+      "doc_id": "ghost_in_the_shell"
+    },
+    {
+      "doc_id": "devil_may_cry"
+    },
+    {
+      "doc_id": "monster_hunter"
+    },
+    {
+      "doc_id": "persona_5"
+    },
+    {
+      "doc_id": "final_fantasy"
+    },
+    {
+      "doc_id": "assassins_creed"
+    },
+    {
+      "doc_id": "grand_theft_auto"
+    },
+    {
+      "doc_id": "cyberpunk_edgerunners"
+    },
+    {
+      "doc_id": "the_witcher"
+    },
+    {
+      "doc_id": "dark_souls"
+    },
+    {
+      "doc_id": "resident_evil"
+    },
+    {
+      "doc_id": "god_of_war"
+    },
+    {
+      "doc_id": "red_dead_redemption"
+    },
+    {
+      "doc_id": "elder_scrolls"
+    },
+    {
+      "doc_id": "half_life"
+    },
+    {
+      "doc_id": "doom_eternal"
+    },
+    {
+      "doc_id": "ori_blind_forest"
+    },
+    {
+      "doc_id": "hades"
+    },
+    {
+      "doc_id": "subnautica"
+    },
+    {
+      "doc_id": "hollow_knight"
+    },
+    {
+      "doc_id": "elden_ring"
+    },
+    {
+      "doc_id": "naruto"
+    },
+    {
+      "doc_id": "demon_slayer"
+    },
+    {
+      "doc_id": "attack_on_titan"
+    },
+    {
+      "doc_id": "hunter_x_hunter"
+    },
+    {
+      "doc_id": "jojos_bizarre_adventure"
+    },
+    {
+      "doc_id": "gintama"
+    },
+    {
+      "doc_id": "fullmetal_alchemist"
+    },
+    {
+      "doc_id": "chainsawman"
+    },
+    {
+      "doc_id": "jujutsukaisen"
+    },
+    {
+      "doc_id": "my_hero_academia"
+    },
+    {
+      "doc_id": "digimon"
+    },
+    {
+      "doc_id": "inuyasha"
+    },
+    {
+      "doc_id": "sailor_moon"
+    },
+    {
+      "doc_id": "frieren"
+    },
+    {
+      "doc_id": "spy_x_family"
+    },
+    {
+      "doc_id": "evangelion"
+    }
+  ]
+}

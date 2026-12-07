@@ -100,3 +100,18 @@ python3 fetch_scoped_ip_art.py --pack packs/media_expand_v1_5 --check
 cd ../ip_flywheel
 python3 build_gallery.py
 ```
+
+## DLC 1.6 重点模板补厚、头部大动漫深度扩容与扩池（知识与视觉侧）
+
+- **离线随包原图**：[媒体扩池包 v1.6](packs/media_expand_v1_6/README.md) 共 **2,185 张（约 192 MB，单文件 `< 1.5 MB`）**视觉审计通过的参考图已随仓库直接附带在 `packs/media_expand_v1_6/images/` 中，离线可用。
+- **重点补厚与扩池范围**：
+  - 重点补厚点名未满 48 图的重点模板（`megaman` +49、`junjiito` +42、`scoobydoo` +26、`kirby` +15、`spirit` +7、`pinkpanther` +11、`monsterhigh` +11、`monchhichi` +10、`thebadguys` +9、`thomasandfriends` +1）；
+  - **16 个头部大动漫深度扩容**：`naruto`（+189）、`jojos_bizarre_adventure`（+110）、`demon_slayer`（+98）、`digimon`（+98）、`attack_on_titan`（+97）、`jujutsukaisen`（+91）、`hunter_x_hunter`（+77）、`my_hero_academia`（+76）、`gintama`（+75）、`fullmetal_alchemist`（+52）、`sailor_moon`（+50）、`frieren`（+49）、`inuyasha`（+45）、`chainsawman`（+39）、`spy_x_family`（+16）、`evangelion`（+4）；
+  - 同步拉升全库薄弱影视/动漫/游戏模板，并新增 **1,256 个**角色子条目。
+- **增量补丁**：[1.5 至 1.6 增量补丁](integration/gallery_v1_5_to_v1_6.patch)（结构说明见 [integration/README.md](integration/README.md)）。
+
+```bash
+python3 fetch_scoped_ip_art.py --pack packs/media_expand_v1_6 --check
+cd ../ip_flywheel
+python3 build_gallery.py
+```
