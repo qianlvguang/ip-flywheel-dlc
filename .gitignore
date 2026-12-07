@@ -11,3 +11,5 @@ fetch_summary.json
 /packs/scoped_ips_v1_2/images/
 /packs/media_depth_v1_3/images/
 /packs/brand_visual_v1_3/images/
+/.staging_brand_v1_4.json
+/.staging_media_v1_4.json

@@ -1,0 +1,136 @@
+{
+  "version": "1.4.0",
+  "schema": "ip_flywheel_scoped_release_v1",
+  "entities": [
+    {
+      "doc_id": "line_friends",
+      "title_zh": "Line Friends（布朗熊）",
+      "title_en": "Line Friends"
+    },
+    {
+      "doc_id": "gloomy_bear",
+      "title_zh": "暴力熊 Gloomy Bear",
+      "title_en": "Gloomy Bear"
+    },
+    {
+      "doc_id": "badcutebunny",
+      "title_zh": "Bad Cute Bunny（兔耳/Bad Bunny 心形标识）",
+      "title_en": "Bad Cute Bunny"
+    },
+    {
+      "doc_id": "pandorobo",
+      "title_zh": "面包小偷 Pan Dorobo",
+      "title_en": "Pan Dorobo"
+    },
+    {
+      "doc_id": "tears_of_themis",
+      "title_zh": "未定事件簿",
+      "title_en": "Tears of Themis"
+    },
+    {
+      "doc_id": "spirit",
+      "title_zh": "小马王",
+      "title_en": "Spirit: Stallion of the Cimarron"
+    },
+    {
+      "doc_id": "legorelated",
+      "title_zh": "乐高 LEGO",
+      "title_en": "LEGO"
+    },
+    {
+      "doc_id": "naruto",
+      "title_zh": "火影忍者",
+      "title_en": "Naruto"
+    },
+    {
+      "doc_id": "one_piece",
+      "title_zh": "海贼王 / 航海王",
+      "title_en": "One Piece"
+    },
+    {
+      "doc_id": "attack_on_titan",
+      "title_zh": "进击的巨人",
+      "title_en": "Attack on Titan"
+    },
+    {
+      "doc_id": "harrypotter",
+      "title_zh": "哈利·波特",
+      "title_en": "Harry Potter"
+    },
+    {
+      "doc_id": "star_wars",
+      "title_zh": "星球大战",
+      "title_en": "Star Wars"
+    },
+    {
+      "doc_id": "zelda",
+      "title_zh": "塞尔达传说",
+      "title_en": "The Legend of Zelda"
+    },
+    {
+      "doc_id": "evangelion",
+      "title_zh": "新世纪福音战士",
+      "title_en": "Neon Genesis Evangelion"
+    },
+    {
+      "doc_id": "dragonball",
+      "title_zh": "七龙珠",
+      "title_en": "Dragon Ball"
+    },
+    {
+      "doc_id": "pokemon",
+      "title_zh": "宝可梦",
+      "title_en": "Pokemon"
+    },
+    {
+      "doc_id": "super_mario",
+      "title_zh": "超级马力欧",
+      "title_en": "Super Mario"
+    },
+    {
+      "doc_id": "batman",
+      "title_zh": "蝙蝠侠",
+      "title_en": "Batman"
+    },
+    {
+      "doc_id": "superman",
+      "title_zh": "超人",
+      "title_en": "Superman"
+    },
+    {
+      "doc_id": "avengers",
+      "title_zh": "复仇者联盟",
+      "title_en": "Avengers"
+    },
+    {
+      "doc_id": "marvel",
+      "title_zh": "漫威",
+      "title_en": "Marvel"
+    },
+    {
+      "doc_id": "gundam",
+      "title_zh": "机动战士高达",
+      "title_en": "Mobile Suit Gundam"
+    },
+    {
+      "doc_id": "genshin_impact",
+      "title_zh": "原神",
+      "title_en": "Genshin Impact"
+    },
+    {
+      "doc_id": "lord_of_the_rings",
+      "title_zh": "指环王 / 魔戒",
+      "title_en": "The Lord of the Rings"
+    },
+    {
+      "doc_id": "game_of_thrones",
+      "title_zh": "权力的游戏",
+      "title_en": "Game of Thrones"
+    },
+    {
+      "doc_id": "warhammer",
+      "title_zh": "战锤",
+      "title_en": "Warhammer"
+    }
+  ]
+}

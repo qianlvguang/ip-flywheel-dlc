@@ -1,0 +1,33 @@
+{
+  "version": "1.4.0",
+  "parent_ips": 26,
+  "submodules_added": 28,
+  "assets_by_ip": {
+    "legorelated": 8,
+    "naruto": 4,
+    "one_piece": 5,
+    "attack_on_titan": 6,
+    "harrypotter": 6,
+    "star_wars": 4,
+    "zelda": 5,
+    "evangelion": 6,
+    "pokemon": 1,
+    "super_mario": 2,
+    "batman": 3,
+    "superman": 2,
+    "avengers": 3,
+    "gundam": 2,
+    "genshin_impact": 1,
+    "lord_of_the_rings": 3,
+    "game_of_thrones": 3,
+    "warhammer": 3,
+    "line_friends": 2,
+    "gloomy_bear": 8,
+    "spirit": 8,
+    "badcutebunny": 8,
+    "pandorobo": 8,
+    "tears_of_themis": 8,
+    "dragonball": 1
+  },
+  "total_assets": 110
+}

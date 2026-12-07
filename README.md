@@ -71,3 +71,18 @@ python3 fetch_scoped_ip_art.py --pack packs/brand_visual_v1_3 --check
 cd ../ip_flywheel
 python3 build_gallery.py
 ```
+
+## DLC 1.4 品牌实体视觉、零图清理与媒体阵营/符号锚点（知识与视觉侧）
+
+- **离线随包原图（v1.4 起）**：为避免服务器外网访问受限，1.4 两套数据包共 **385 张（约 63 MB）** 审计通过的原图已随仓库直接附带在 `packs/*/images/` 中，检出即可离线校验并构建图库（1.2 / 1.3 保持 URL 清单不变）。
+- **结构修正补丁详述**：完整代码改动说明（`data.js` 资产分片、`submodule_type` 泛化、多包挂载顺序、拼图分组）见 [集成补丁与结构说明](integration/README.md)。
+  - [品牌实体视觉包 v1.4](packs/brand_visual_v1_4/README.md)：18 个旗舰奢侈品/时尚/腕表品牌 **275 张**实物/馆藏参考图（44 MB，环境变量 `IP_FLYWHEEL_BRAND_VISUAL_V14_PACK`）。
+  - [媒体视觉锚点包 v1.4](packs/media_anchors_v1_4/README.md)：7 个长尾/零图 IP 清理 + **28 个** `faction` / `symbol_element` 子条目，共 **110 张**参考图（19 MB，环境变量 `IP_FLYWHEEL_MEDIA_ANCHORS_V14_PACK`）。
+  - [1.3 至 1.4 增量补丁](integration/gallery_v1_3_to_v1_4.patch)：将 `assets`（> 2,000 条时）分片写入 `shards/gallery_assets.js`，使 `data.js` 从 `9.98 MB` 降至 `6.66 MB`；并在 `_apply_ip_scope` 中保留 `faction` / `symbol_element` 子类型。
+
+```bash
+python3 fetch_scoped_ip_art.py --pack packs/brand_visual_v1_4 --check
+python3 fetch_scoped_ip_art.py --pack packs/media_anchors_v1_4 --check
+cd ../ip_flywheel
+python3 build_gallery.py
+```

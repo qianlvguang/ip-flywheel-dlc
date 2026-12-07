@@ -1,0 +1,96 @@
+{
+  "version": "1.4.0",
+  "schema": "ip_flywheel_scoped_release_v1",
+  "entities": [
+    {
+      "doc_id": "louisvuitton",
+      "title_zh": "路易威登 Louis Vuitton",
+      "title_en": "Louis Vuitton"
+    },
+    {
+      "doc_id": "gucci",
+      "title_zh": "古驰 Gucci",
+      "title_en": "Gucci"
+    },
+    {
+      "doc_id": "chanel",
+      "title_zh": "香奈儿 Chanel",
+      "title_en": "Chanel"
+    },
+    {
+      "doc_id": "hermes",
+      "title_zh": "爱马仕 Hermès",
+      "title_en": "Hermès"
+    },
+    {
+      "doc_id": "prada",
+      "title_zh": "普拉达 Prada",
+      "title_en": "Prada"
+    },
+    {
+      "doc_id": "dior",
+      "title_zh": "迪奥 Dior",
+      "title_en": "Dior"
+    },
+    {
+      "doc_id": "goyard",
+      "title_zh": "高雅德 Goyard",
+      "title_en": "Goyard"
+    },
+    {
+      "doc_id": "balenciaga",
+      "title_zh": "巴黎世家 Balenciaga",
+      "title_en": "Balenciaga"
+    },
+    {
+      "doc_id": "burberry",
+      "title_zh": "博柏利 Burberry",
+      "title_en": "Burberry"
+    },
+    {
+      "doc_id": "bottega_veneta",
+      "title_zh": "葆蝶家 Bottega Veneta",
+      "title_en": "Bottega Veneta"
+    },
+    {
+      "doc_id": "celine",
+      "title_zh": "思琳 Celine",
+      "title_en": "Celine"
+    },
+    {
+      "doc_id": "fendi",
+      "title_zh": "芬迪 Fendi",
+      "title_en": "Fendi"
+    },
+    {
+      "doc_id": "rolex",
+      "title_zh": "劳力士 Rolex",
+      "title_en": "Rolex"
+    },
+    {
+      "doc_id": "omega",
+      "title_zh": "欧米茄 Omega",
+      "title_en": "Omega"
+    },
+    {
+      "doc_id": "patek_philippe",
+      "title_zh": "百达翡丽 Patek Philippe",
+      "title_en": "Patek Philippe"
+    },
+    {
+      "doc_id": "audemars_piguet",
+      "title_zh": "爱彼 Audemars Piguet",
+      "title_en": "Audemars Piguet"
+    },
+    {
+      "doc_id": "cartier",
+      "title_zh": "卡地亚 Cartier",
+      "title_en": "Cartier"
+    },
+    {
+      "doc_id": "tiffany_co",
+      "title_zh": "蒂芙尼 Tiffany & Co.",
+      "title_en": "Tiffany & Co."
+    }
+  ]
+}
