@@ -86,3 +86,17 @@ python3 fetch_scoped_ip_art.py --pack packs/media_anchors_v1_4 --check
 cd ../ip_flywheel
 python3 build_gallery.py
 ```
+
+## DLC 1.5 影视动漫游戏扩池与新增项目（知识与视觉侧）
+
+- **离线随包原图**：[媒体扩池包 v1.5](packs/media_expand_v1_5/README.md) 共 **1,067 张（约 102 MB，单文件 `< 1.5 MB`）**视觉审计通过的参考图已随仓库直接附带在 `packs/media_expand_v1_5/images/` 中，离线可用。
+- **新增与补厚范围**：
+  - 新增 **58 个** `media_anime_game` 主条目（涵盖动漫、游戏、特摄与潮玩）及 **427 个**角色子条目；
+  - 补厚 **33 个**既有薄弱媒体 IP 与 `marvel__shield_hydra` 尾项。
+- **增量补丁**：[1.4 至 1.5 增量补丁](integration/gallery_v1_4_to_v1_5.patch)（结构说明见 [integration/README.md](integration/README.md)）。
+
+```bash
+python3 fetch_scoped_ip_art.py --pack packs/media_expand_v1_5 --check
+cd ../ip_flywheel
+python3 build_gallery.py
+```

@@ -1,0 +1,101 @@
+# Media Expand Pack v1.5 (`media_expand_v1_5`)
+
+> **离线随包原图**：本包所有参考图均已随仓库直接附带在 `images/` 目录中（单文件 `< 1.5 MB`），无需联网下载。
+
+聚焦 `media_anime_game`，新增 **58 个**旗舰动漫/游戏/特摄/潮玩主条目、**427 个**角色子条目，并补厚 **33 个**既有薄弱 IP 与 1.4 尾项，共挂载 **1,067 张（约 102 MB）**经 `6×8` 拼图视觉审计的参考图。
+
+| `ip_doc_id` | 名称 | 新增参考图 |
+|---|---|---:|
+| `code_geass` | 反叛的鲁路修 | 8 |
+| `madoka_magica` | 魔法少女小圆 | 8 |
+| `violet_evergarden` | 紫罗兰永恒花园 | 8 |
+| `cyberpunk_edgerunners` | 赛博朋克：边缘行者 | 8 |
+| `overlord` | 不死者之王 | 8 |
+| `slime_tensura` | 关于我转生变成史莱姆这档事 | 8 |
+| `black_myth_wukong` | 黑神话：悟空 | 7 |
+| `hollow_knight` | 空洞骑士 | 9 |
+| `monster_hunter` | 怪物猎人 | 9 |
+| `persona_5` | 女神异闻录5 | 9 |
+| `nier_automata` | 尼尔：机械纪元 | 9 |
+| `baldurs_gate_3` | 博德之门3 | 9 |
+| `stardew_valley` | 星露谷物语 | 9 |
+| `splatoon` | 斯普拉遁 | 7 |
+| `kamen_rider` | 假面骑士 | 9 |
+| `tamagotchi` | 拓麻歌子 | 8 |
+| `sylvanian_families` | 森林家族 | 6 |
+| `mofusand` | 猫福珊迪 | 12 |
+| `steins_gate` | 命运石之门 | 15 |
+| `mob_psycho_100` | 灵能百分百 | 18 |
+| `vinland_saga` | 冰海战记 | 18 |
+| `dr_stone` | 石纪元 | 18 |
+| `kill_la_kill` | 斩服少女 | 18 |
+| `gurren_lagann` | 天元突破红莲螺岩 | 17 |
+| `kaguya_sama` | 辉夜大小姐想让我告白 | 17 |
+| `made_in_abyss` | 来自深渊 | 18 |
+| `mushoku_tensei` | 无职转生 | 18 |
+| `elden_ring` | 艾尔登法环 | 11 |
+| `sekiro` | 只狼：影逝二度 | 6 |
+| `dark_souls` | 黑暗之魂 | 14 |
+| `the_witcher` | 巫师 | 14 |
+| `red_dead_redemption` | 荒野大镖客 | 14 |
+| `god_of_war` | 战神 | 14 |
+| `resident_evil` | 生化危机 | 14 |
+| `devil_may_cry` | 鬼泣 | 6 |
+| `hades` | 哈迪斯 | 14 |
+| `cuphead` | 茶杯头 | 11 |
+| `celeste` | 蔚蓝 | 13 |
+| `terraria` | 泰拉瑞亚 | 14 |
+| `palworld` | 幻兽帕鲁 | 14 |
+| `helldivers_2` | 绝地潜兵2 | 14 |
+| `elder_scrolls` | 上古卷轴 | 14 |
+| `your_lie_in_april` | 四月是你的谎言 | 14 |
+| `angel_beats` | Angel Beats! | 18 |
+| `toradora` | 龙与虎 | 18 |
+| `psycho_pass` | 心理测量者 | 18 |
+| `fate_zero` | Fate/Zero | 9 |
+| `assassination_classroom` | 暗杀教室 | 18 |
+| `haikyuu` | 排球少年！！ | 4 |
+| `parasyte` | 寄生兽 | 18 |
+| `doom_eternal` | 毁灭战士：永恒 | 10 |
+| `ori_blind_forest` | 奥日与黑暗森林 | 14 |
+| `dead_cells` | 死亡细胞 | 14 |
+| `slay_the_spire` | 杀戮尖塔 | 7 |
+| `disco_elysium` | 极乐迪斯科 | 14 |
+| `subnautica` | 深海迷航 | 11 |
+| `outer_wilds` | 星际拓荒 | 6 |
+| `risk_of_rain_2` | 雨中冒险2 | 7 |
+| `your_name` | 你的名字。 | 8 |
+| `suzume` | 铃芽之旅 | 8 |
+| `weathering_with_you` | 天气之子 | 6 |
+| `a_silent_voice` | 声之形 | 8 |
+| `ghost_in_the_shell` | 攻壳机动队 | 8 |
+| `ultraman` | 奥特曼 | 8 |
+| `final_fantasy` | 最终幻想 | 9 |
+| `assassins_creed` | 刺客信条 | 9 |
+| `grand_theft_auto` | 侠盗猎车手 | 9 |
+| `halo` | 光环 | 10 |
+| `metal_gear` | 合金装备 | 9 |
+| `portal` | 传送门 | 9 |
+| `peppa_pig` | 小猪佩奇 | 7 |
+| `kung_fu_panda` | 功夫熊猫 | 8 |
+| `house_of_the_dragon` | 龙之家族 | 8 |
+| `sherlock_bbc` | 神探夏洛克 | 7 |
+| `chiikawa` | 吉伊卡哇 | 15 |
+| `half_life` | 半条命 | 14 |
+| `team_fortress` | 军团要塞 | 14 |
+| `diablo` | 暗黑破坏神 | 11 |
+| `megaman` | 洛克人 | 14 |
+| `arcane` | 双城之战 | 18 |
+| `hazbin_hotel` | 地狱客栈 | 13 |
+| `squid_game` | 鱿鱼游戏 | 18 |
+| `wednesday` | 星期三 / 亚当斯一家 | 18 |
+| `the_big_bang_theory` | 生活大爆炸 | 16 |
+| `scoobydoo` | 史酷比 | 1 |
+| `sesame_street` | 芝麻街 | 10 |
+| `x_men` | X战警 | 18 |
+| `batman` | 蝙蝠侠 | 18 |
+| `superman` | 超人 | 17 |
+| `avengers` | 复仇者联盟 | 18 |
+| `spider_man` | 蜘蛛侠 | 4 |
+| `line_friends` | Line Friends（布朗熊） | 0 |
+| `marvel` | 漫威 | 4 |

@@ -1,0 +1,42 @@
+diff --git a/build_gallery.py b/build_gallery.py
+index 12c71940..9fb95d98 100644
+--- a/build_gallery.py
++++ b/build_gallery.py
+@@ -207,6 +207,8 @@ def _macro_collections(doc: dict[str, Any], children: list[dict[str, Any]], medi
+ 
+ 
+ def _sheet_group(filename: str) -> str:
++    if filename.startswith("dlc_v15_media_"):
++        return "DLC v1.5 影视动漫游戏扩池与新增项目核验"
+     if filename.startswith("dlc_v14_brands_"):
+         return "DLC v1.4 奢侈品与腕表实体视觉核验"
+     if filename.startswith("dlc_v14_anchors_"):
+@@ -412,6 +414,20 @@ def _apply_ip_scope(
+     root_ids = {row["doc_id"] for row in scope["entities"]}
+     name_root_ids = root_ids | set(scope.get("role_name_scope", []))
+ 
++    for row in read_jsonl(pack / "macros.jsonl"):
++        doc_id = row["doc_id"]
++        if doc_id not in root_ids or doc_id in docs or not row["source_url"].startswith("https://"):
++            raise ValueError(f"Invalid or repeated DLC macro: {doc_id}")
++        docs[doc_id] = {
++            "doc_id": doc_id, "parent_doc_id": None,
++            "category_type": row.get("category_type") or "media_anime_game",
++            "doc_level": "macro", "submodule_type": "", "origin": "dlc_ip_scope",
++            "pool_tier": "core", "status": "active",
++            "name_zh": row["name_zh"], "name_en": row["name_en"], "aliases": row.get("aliases", []),
++            "summary_text": row["summary_text"], "source_name_zh": row["source_url"],
++            "has_scoped_name": True, "mounted_asset_ids": [],
++        }
++
+     for row in read_jsonl(pack / "characters.jsonl"):
+         parent_id, doc_id = row["ip_doc_id"], row["doc_id"]
+         parent = docs.get(parent_id)
+@@ -708,6 +724,7 @@ def build_gallery_payload(
+         ("IP_FLYWHEEL_BRAND_VISUAL_PACK", "brand_visual_v1_3"),
+         ("IP_FLYWHEEL_BRAND_VISUAL_V14_PACK", "brand_visual_v1_4"),
+         ("IP_FLYWHEEL_MEDIA_ANCHORS_V14_PACK", "media_anchors_v1_4"),
++        ("IP_FLYWHEEL_MEDIA_EXPAND_V15_PACK", "media_expand_v1_5"),
+     ):
+         configured_scope = os.environ.get(env_var)
+         if not configured_scope and store_dir.resolve() != DEFAULT_STORE_DIR:

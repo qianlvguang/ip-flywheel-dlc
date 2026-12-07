@@ -8,11 +8,12 @@
 
 | 补丁文件 | 类型 | 适用基线（`ip_flywheel`） | 目标文件 | 核心作用 |
 |---|---|---|---|---|
-| `ip_flywheel_gallery.patch` | 全量累计补丁（1,375 行） | `dd91c5f4` / `c61e8c1b`（未接入 DLC 的基础库） | `build_gallery.py` | 一次性接入 `server_docs_v1`、`pokemon_index_v1`、`scoped_ips_v1_2`、`media_depth_v1_3`、`brand_visual_v1_3`、`brand_visual_v1_4`、`media_anchors_v1_4` 及 1.4 资产分片机制 |
+| `ip_flywheel_gallery.patch` | 全量累计补丁（1,405 行） | `dd91c5f4` / `c61e8c1b`（未接入 DLC 的基础库） | `build_gallery.py` | 一次性接入 `server_docs_v1`、`pokemon_index_v1`、`scoped_ips_v1_2`、`media_depth_v1_3`、`brand_visual_v1_3`、`brand_visual_v1_4`、`media_anchors_v1_4`、`media_expand_v1_5`、1.4 资产分片与 1.5 `macros.jsonl` 注入 |
 | `gallery_v1_1_to_v1_2.patch` | 增量补丁 | 已应用 v1.1 补丁 | `build_gallery.py` | 接入 `scoped_ips_v1_2`（`_apply_ip_scope`、名称对照与别档重定向） |
 | `gallery_v1_2_0_to_v1_2_1.patch` | 增量补丁 | 已应用 v1.2.0 补丁 | `build_gallery.py` | 补齐 24 张角色子条目卡挂载支持 |
 | `gallery_v1_2_1_to_v1_3.patch` | 增量补丁 | 已应用 v1.2.1 补丁 | `build_gallery.py` | 接入 `media_depth_v1_3` 与 `brand_visual_v1_3` |
-| `gallery_v1_3_to_v1_4.patch` | 增量补丁（79 行） | `6f96cd4f`（已合入 1.3 的主库） | `build_gallery.py` | 资产分片瘦身、`submodule_type` 泛化、1.4 双包挂载、1.4 审图拼图分组 |
+| `gallery_v1_3_to_v1_4.patch` | 增量补丁（96 行） | `6f96cd4f`（已合入 1.3 的主库） | `build_gallery.py` | 资产分片瘦身、`submodule_type` 泛化、1.4 双包挂载、1.4 审图拼图分组、`asset_exclusions.jsonl` 剔除 |
+| `gallery_v1_4_to_v1_5.patch` | 增量补丁 | `e653394a`（已合入 1.4 的主库） | `build_gallery.py` | 新增 `macros.jsonl` 主条目挂载、接入 `media_expand_v1_5`、1.5 审图拼图分组 |
 
 ---
 
@@ -79,10 +80,10 @@
 
 ## 三、`ip_flywheel_gallery.patch` 累计结构参考
 
-从基础库 `c61e8c1b` 一次性升级至 v1.4 时，全量补丁在 `build_gallery.py` 中引入以下完整链路：
+从基础库 `c61e8c1b` 一次性升级至 v1.5 时，全量补丁在 `build_gallery.py` 中引入以下完整链路：
 1. **`_load_dlc_pack()`**：加载 `packs/server_docs_v1/` 的增量档案、参考图及 `tpl_to_ip_map.json` 映射表，写入 `shards/dlc_server_docs_v1.js`。
 2. **`_load_pokemon_index()`**：加载 `packs/pokemon_index_v1/index.json`（1,025 个宝可梦全国图鉴世代与多语种索引），并在详情面板渲染世代与官网图覆盖率。
-3. **`_apply_ip_scope()`**：统一处理 `scoped_ips_v1_2`、`media_depth_v1_3`、`brand_visual_v1_3`、`brand_visual_v1_4`、`media_anchors_v1_4` 五个作用域包的 5 类 JSONL 契约：
+3. **`_apply_ip_scope()`**：统一处理 `scoped_ips_v1_2`、`media_depth_v1_3`、`brand_visual_v1_3`、`brand_visual_v1_4`、`media_anchors_v1_4`、`media_expand_v1_5` 六个作用域包的 JSONL 契约：
    - `characters.jsonl`（新增 `character` / `faction` / `symbol_element` / `work_reference` 子条目）
    - `asset_reassignments.jsonl`（修正跨子条目误挂载资产）
    - `identity_aliases.jsonl`（同身份别档合并与重定向映射 `doc_redirects`）
@@ -121,3 +122,20 @@ python3 -m unittest discover -p "test_*.py"
 ```
 
 **验收标准**：`broken_active_links == 0`、`data_js_mb < 8.5`、`unittest` 全部 `OK`，`fetch_scoped_ip_art.py --check` 输出 `275/275` 与 `110/110` 校验通过。
+
+---
+
+## 六、`gallery_v1_4_to_v1_5.patch` 结构变更详述（DLC 1.5）
+
+1. **新增 `macros.jsonl` 主条目注入（`_apply_ip_scope`）**
+   - 在读取 `characters.jsonl` 之前，先读取可选的 `macros.jsonl`（每行包含 `doc_id`、`category_type`、`name_zh`、`name_en`、`aliases`、`summary_text`、`source_url`），校验 `doc_id in root_ids`、`doc_id not in docs` 且 `source_url.startswith("https://")`，随后以 `doc_level: "macro"`、`pool_tier: "core"`、`status: "active"`、`origin: "dlc_ip_scope"` 注入 `docs`。
+   - 使 `media_expand_v1_5` 得以在不修改私有 `store/docs.jsonl` 的前提下，独立新增 58 个旗舰动漫/游戏/特摄/潮玩主条目。
+2. **挂载 `media_expand_v1_5`（`build_gallery_payload`）**
+   - 新增 `("IP_FLYWHEEL_MEDIA_EXPAND_V15_PACK", "media_expand_v1_5")`，离线随包附带 **1,067 张（约 102 MB）**参考图与 **427 个**角色子条目。
+3. **1.5 拼图分组（`_sheet_group`）**
+   - `dlc_v15_media_*` → `"DLC v1.5 影视动漫游戏扩池与新增项目核验"`。
+
+```bash
+python3 ../IP-Flywheel-DLC/fetch_scoped_ip_art.py --pack ../IP-Flywheel-DLC/packs/media_expand_v1_5 --check
+# 预期输出：已校验 1067/1067 张 DLC 参考图
+```

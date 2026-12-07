@@ -1,0 +1,471 @@
+{
+  "version": "1.5.0",
+  "schema": "ip_flywheel_scoped_release_v1",
+  "entities": [
+    {
+      "doc_id": "code_geass",
+      "title_zh": "反叛的鲁路修",
+      "title_en": "Code Geass: Lelouch of the Rebellion"
+    },
+    {
+      "doc_id": "madoka_magica",
+      "title_zh": "魔法少女小圆",
+      "title_en": "Puella Magi Madoka Magica"
+    },
+    {
+      "doc_id": "violet_evergarden",
+      "title_zh": "紫罗兰永恒花园",
+      "title_en": "Violet Evergarden"
+    },
+    {
+      "doc_id": "cyberpunk_edgerunners",
+      "title_zh": "赛博朋克：边缘行者",
+      "title_en": "Cyberpunk: Edgerunners"
+    },
+    {
+      "doc_id": "overlord",
+      "title_zh": "不死者之王",
+      "title_en": "Overlord"
+    },
+    {
+      "doc_id": "slime_tensura",
+      "title_zh": "关于我转生变成史莱姆这档事",
+      "title_en": "That Time I Got Reincarnated as a Slime"
+    },
+    {
+      "doc_id": "black_myth_wukong",
+      "title_zh": "黑神话：悟空",
+      "title_en": "Black Myth: Wukong"
+    },
+    {
+      "doc_id": "hollow_knight",
+      "title_zh": "空洞骑士",
+      "title_en": "Hollow Knight"
+    },
+    {
+      "doc_id": "monster_hunter",
+      "title_zh": "怪物猎人",
+      "title_en": "Monster Hunter"
+    },
+    {
+      "doc_id": "persona_5",
+      "title_zh": "女神异闻录5",
+      "title_en": "Persona 5"
+    },
+    {
+      "doc_id": "nier_automata",
+      "title_zh": "尼尔：机械纪元",
+      "title_en": "NieR:Automata"
+    },
+    {
+      "doc_id": "baldurs_gate_3",
+      "title_zh": "博德之门3",
+      "title_en": "Baldur's Gate 3"
+    },
+    {
+      "doc_id": "stardew_valley",
+      "title_zh": "星露谷物语",
+      "title_en": "Stardew Valley"
+    },
+    {
+      "doc_id": "splatoon",
+      "title_zh": "斯普拉遁",
+      "title_en": "Splatoon"
+    },
+    {
+      "doc_id": "kamen_rider",
+      "title_zh": "假面骑士",
+      "title_en": "Kamen Rider"
+    },
+    {
+      "doc_id": "tamagotchi",
+      "title_zh": "拓麻歌子",
+      "title_en": "Tamagotchi"
+    },
+    {
+      "doc_id": "sylvanian_families",
+      "title_zh": "森林家族",
+      "title_en": "Sylvanian Families"
+    },
+    {
+      "doc_id": "mofusand",
+      "title_zh": "猫福珊迪",
+      "title_en": "mofusand"
+    },
+    {
+      "doc_id": "steins_gate",
+      "title_zh": "命运石之门",
+      "title_en": "Steins;Gate"
+    },
+    {
+      "doc_id": "mob_psycho_100",
+      "title_zh": "灵能百分百",
+      "title_en": "Mob Psycho 100"
+    },
+    {
+      "doc_id": "vinland_saga",
+      "title_zh": "冰海战记",
+      "title_en": "Vinland Saga"
+    },
+    {
+      "doc_id": "dr_stone",
+      "title_zh": "石纪元",
+      "title_en": "Dr. STONE"
+    },
+    {
+      "doc_id": "kill_la_kill",
+      "title_zh": "斩服少女",
+      "title_en": "Kill la Kill"
+    },
+    {
+      "doc_id": "gurren_lagann",
+      "title_zh": "天元突破红莲螺岩",
+      "title_en": "Gurren Lagann"
+    },
+    {
+      "doc_id": "kaguya_sama",
+      "title_zh": "辉夜大小姐想让我告白",
+      "title_en": "Kaguya-sama: Love Is War"
+    },
+    {
+      "doc_id": "made_in_abyss",
+      "title_zh": "来自深渊",
+      "title_en": "Made in Abyss"
+    },
+    {
+      "doc_id": "mushoku_tensei",
+      "title_zh": "无职转生",
+      "title_en": "Mushoku Tensei: Jobless Reincarnation"
+    },
+    {
+      "doc_id": "elden_ring",
+      "title_zh": "艾尔登法环",
+      "title_en": "Elden Ring"
+    },
+    {
+      "doc_id": "sekiro",
+      "title_zh": "只狼：影逝二度",
+      "title_en": "Sekiro: Shadows Die Twice"
+    },
+    {
+      "doc_id": "dark_souls",
+      "title_zh": "黑暗之魂",
+      "title_en": "Dark Souls"
+    },
+    {
+      "doc_id": "the_witcher",
+      "title_zh": "巫师",
+      "title_en": "The Witcher"
+    },
+    {
+      "doc_id": "red_dead_redemption",
+      "title_zh": "荒野大镖客",
+      "title_en": "Red Dead Redemption"
+    },
+    {
+      "doc_id": "god_of_war",
+      "title_zh": "战神",
+      "title_en": "God of War"
+    },
+    {
+      "doc_id": "resident_evil",
+      "title_zh": "生化危机",
+      "title_en": "Resident Evil"
+    },
+    {
+      "doc_id": "devil_may_cry",
+      "title_zh": "鬼泣",
+      "title_en": "Devil May Cry"
+    },
+    {
+      "doc_id": "hades",
+      "title_zh": "哈迪斯",
+      "title_en": "Hades"
+    },
+    {
+      "doc_id": "cuphead",
+      "title_zh": "茶杯头",
+      "title_en": "Cuphead"
+    },
+    {
+      "doc_id": "celeste",
+      "title_zh": "蔚蓝",
+      "title_en": "Celeste"
+    },
+    {
+      "doc_id": "terraria",
+      "title_zh": "泰拉瑞亚",
+      "title_en": "Terraria"
+    },
+    {
+      "doc_id": "palworld",
+      "title_zh": "幻兽帕鲁",
+      "title_en": "Palworld"
+    },
+    {
+      "doc_id": "helldivers_2",
+      "title_zh": "绝地潜兵2",
+      "title_en": "HELLDIVERS 2"
+    },
+    {
+      "doc_id": "elder_scrolls",
+      "title_zh": "上古卷轴",
+      "title_en": "The Elder Scrolls"
+    },
+    {
+      "doc_id": "your_lie_in_april",
+      "title_zh": "四月是你的谎言",
+      "title_en": "Your Lie in April"
+    },
+    {
+      "doc_id": "angel_beats",
+      "title_zh": "Angel Beats!",
+      "title_en": "Angel Beats!"
+    },
+    {
+      "doc_id": "toradora",
+      "title_zh": "龙与虎",
+      "title_en": "Toradora!"
+    },
+    {
+      "doc_id": "psycho_pass",
+      "title_zh": "心理测量者",
+      "title_en": "PSYCHO-PASS"
+    },
+    {
+      "doc_id": "fate_zero",
+      "title_zh": "Fate/Zero",
+      "title_en": "Fate/Zero"
+    },
+    {
+      "doc_id": "assassination_classroom",
+      "title_zh": "暗杀教室",
+      "title_en": "Assassination Classroom"
+    },
+    {
+      "doc_id": "haikyuu",
+      "title_zh": "排球少年！！",
+      "title_en": "Haikyu!!"
+    },
+    {
+      "doc_id": "parasyte",
+      "title_zh": "寄生兽",
+      "title_en": "Parasyte -the maxim-"
+    },
+    {
+      "doc_id": "doom_eternal",
+      "title_zh": "毁灭战士：永恒",
+      "title_en": "DOOM Eternal"
+    },
+    {
+      "doc_id": "ori_blind_forest",
+      "title_zh": "奥日与黑暗森林",
+      "title_en": "Ori and the Blind Forest"
+    },
+    {
+      "doc_id": "dead_cells",
+      "title_zh": "死亡细胞",
+      "title_en": "Dead Cells"
+    },
+    {
+      "doc_id": "slay_the_spire",
+      "title_zh": "杀戮尖塔",
+      "title_en": "Slay the Spire"
+    },
+    {
+      "doc_id": "disco_elysium",
+      "title_zh": "极乐迪斯科",
+      "title_en": "Disco Elysium"
+    },
+    {
+      "doc_id": "subnautica",
+      "title_zh": "深海迷航",
+      "title_en": "Subnautica"
+    },
+    {
+      "doc_id": "outer_wilds",
+      "title_zh": "星际拓荒",
+      "title_en": "Outer Wilds"
+    },
+    {
+      "doc_id": "risk_of_rain_2",
+      "title_zh": "雨中冒险2",
+      "title_en": "Risk of Rain 2"
+    },
+    {
+      "doc_id": "your_name",
+      "title_zh": "你的名字。",
+      "title_en": "Your Name"
+    },
+    {
+      "doc_id": "suzume",
+      "title_zh": "铃芽之旅",
+      "title_en": "Suzume"
+    },
+    {
+      "doc_id": "weathering_with_you",
+      "title_zh": "天气之子",
+      "title_en": "Weathering with You"
+    },
+    {
+      "doc_id": "a_silent_voice",
+      "title_zh": "声之形",
+      "title_en": "A Silent Voice"
+    },
+    {
+      "doc_id": "ghost_in_the_shell",
+      "title_zh": "攻壳机动队",
+      "title_en": "Ghost in the Shell"
+    },
+    {
+      "doc_id": "ultraman",
+      "title_zh": "奥特曼",
+      "title_en": "Ultraman"
+    },
+    {
+      "doc_id": "final_fantasy",
+      "title_zh": "最终幻想",
+      "title_en": "Final Fantasy"
+    },
+    {
+      "doc_id": "assassins_creed",
+      "title_zh": "刺客信条",
+      "title_en": "Assassin's Creed"
+    },
+    {
+      "doc_id": "grand_theft_auto",
+      "title_zh": "侠盗猎车手",
+      "title_en": "Grand Theft Auto (GTA)"
+    },
+    {
+      "doc_id": "halo",
+      "title_zh": "光环",
+      "title_en": "Halo"
+    },
+    {
+      "doc_id": "metal_gear",
+      "title_zh": "合金装备",
+      "title_en": "Metal Gear Solid"
+    },
+    {
+      "doc_id": "portal",
+      "title_zh": "传送门",
+      "title_en": "Portal"
+    },
+    {
+      "doc_id": "peppa_pig",
+      "title_zh": "小猪佩奇",
+      "title_en": "Peppa Pig"
+    },
+    {
+      "doc_id": "kung_fu_panda",
+      "title_zh": "功夫熊猫",
+      "title_en": "Kung Fu Panda"
+    },
+    {
+      "doc_id": "house_of_the_dragon",
+      "title_zh": "龙之家族",
+      "title_en": "House of the Dragon"
+    },
+    {
+      "doc_id": "sherlock_bbc",
+      "title_zh": "神探夏洛克",
+      "title_en": "Sherlock"
+    },
+    {
+      "doc_id": "chiikawa",
+      "title_zh": "吉伊卡哇",
+      "title_en": "Chiikawa"
+    },
+    {
+      "doc_id": "half_life",
+      "title_zh": "半条命",
+      "title_en": "Half-Life"
+    },
+    {
+      "doc_id": "team_fortress",
+      "title_zh": "军团要塞",
+      "title_en": "Team Fortress"
+    },
+    {
+      "doc_id": "diablo",
+      "title_zh": "暗黑破坏神",
+      "title_en": "Diablo"
+    },
+    {
+      "doc_id": "megaman",
+      "title_zh": "洛克人",
+      "title_en": "Mega Man"
+    },
+    {
+      "doc_id": "arcane",
+      "title_zh": "双城之战",
+      "title_en": "Arcane"
+    },
+    {
+      "doc_id": "hazbin_hotel",
+      "title_zh": "地狱客栈",
+      "title_en": "Hazbin Hotel"
+    },
+    {
+      "doc_id": "squid_game",
+      "title_zh": "鱿鱼游戏",
+      "title_en": "Squid Game"
+    },
+    {
+      "doc_id": "wednesday",
+      "title_zh": "星期三 / 亚当斯一家",
+      "title_en": "Wednesday (The Addams Family)"
+    },
+    {
+      "doc_id": "the_big_bang_theory",
+      "title_zh": "生活大爆炸",
+      "title_en": "The Big Bang Theory"
+    },
+    {
+      "doc_id": "scoobydoo",
+      "title_zh": "史酷比",
+      "title_en": "Scooby-Doo"
+    },
+    {
+      "doc_id": "sesame_street",
+      "title_zh": "芝麻街",
+      "title_en": "Sesame Street"
+    },
+    {
+      "doc_id": "x_men",
+      "title_zh": "X战警",
+      "title_en": "X-Men"
+    },
+    {
+      "doc_id": "batman",
+      "title_zh": "蝙蝠侠",
+      "title_en": "Batman"
+    },
+    {
+      "doc_id": "superman",
+      "title_zh": "超人",
+      "title_en": "Superman"
+    },
+    {
+      "doc_id": "avengers",
+      "title_zh": "复仇者联盟",
+      "title_en": "Avengers"
+    },
+    {
+      "doc_id": "spider_man",
+      "title_zh": "蜘蛛侠",
+      "title_en": "Spider-Man"
+    },
+    {
+      "doc_id": "line_friends",
+      "title_zh": "Line Friends（布朗熊）",
+      "title_en": "Line Friends"
+    },
+    {
+      "doc_id": "marvel",
+      "title_zh": "漫威",
+      "title_en": "Marvel"
+    }
+  ]
+}
