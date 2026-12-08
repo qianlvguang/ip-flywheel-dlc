@@ -1,0 +1,31 @@
+{
+  "pack_id": "media_expand_v1_6_1",
+  "version": "1.6.1",
+  "description": "Targeted patch pack for 8 thin templates: minions, monchhichi, stealabrainrot, thebadguys, monsterhigh, pinkpanther, spirit, scoobydoo.",
+  "entities": [
+    {
+      "doc_id": "minions"
+    },
+    {
+      "doc_id": "monchhichi"
+    },
+    {
+      "doc_id": "stealabrainrot"
+    },
+    {
+      "doc_id": "thebadguys"
+    },
+    {
+      "doc_id": "monsterhigh"
+    },
+    {
+      "doc_id": "pinkpanther"
+    },
+    {
+      "doc_id": "spirit"
+    },
+    {
+      "doc_id": "scoobydoo"
+    }
+  ]
+}

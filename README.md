@@ -115,3 +115,15 @@ python3 fetch_scoped_ip_art.py --pack packs/media_expand_v1_6 --check
 cd ../ip_flywheel
 python3 build_gallery.py
 ```
+
+## DLC 1.6.1 八大重点薄弱模板专项补厚（知识与视觉侧）
+
+- **离线随包原图**：[媒体补厚包 v1.6.1](packs/media_expand_v1_6_1/README.md) 共 **331 张（约 39 MB，单文件 `< 1.5 MB`）**视觉审计通过的参考图已随仓库直接附带在 `packs/media_expand_v1_6_1/images/` 中，离线可用。
+- **专项补厚明细**：`scoobydoo`（+93）、`spirit`（+63）、`monsterhigh`（+62）、`thebadguys`（+35）、`stealabrainrot`（+34）、`minions`（+20）、`monchhichi`（+16）、`pinkpanther`（+8）。
+- **增量补丁**：[1.6.0 至 1.6.1 增量补丁](integration/gallery_v1_6_0_to_v1_6_1.patch)（结构说明见 [integration/README.md](integration/README.md)）。
+
+```bash
+python3 fetch_scoped_ip_art.py --pack packs/media_expand_v1_6_1 --check
+cd ../ip_flywheel
+python3 build_gallery.py
+```

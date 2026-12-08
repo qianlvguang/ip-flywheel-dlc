@@ -8,13 +8,14 @@
 
 | 补丁文件 | 类型 | 适用基线（`ip_flywheel`） | 目标文件 | 核心作用 |
 |---|---|---|---|---|
-| `ip_flywheel_gallery.patch` | 全量累计补丁（1,410 行） | `dd91c5f4` / `c61e8c1b`（未接入 DLC 的基础库） | `build_gallery.py` | 一次性接入 `server_docs_v1`、`pokemon_index_v1`、`scoped_ips_v1_2`、`media_depth_v1_3`、`brand_visual_v1_3`、`brand_visual_v1_4`、`media_anchors_v1_4`、`media_expand_v1_5`、`media_expand_v1_6`、1.4 资产分片与 1.5 `macros.jsonl` 注入 |
+| `ip_flywheel_gallery.patch` | 全量累计补丁（1,413 行） | `dd91c5f4` / `c61e8c1b`（未接入 DLC 的基础库） | `build_gallery.py` | 一次性接入 `server_docs_v1`、`pokemon_index_v1`、`scoped_ips_v1_2`、`media_depth_v1_3`、`brand_visual_v1_3`、`brand_visual_v1_4`、`media_anchors_v1_4`、`media_expand_v1_5`、`media_expand_v1_6`、`media_expand_v1_6_1`、1.4 资产分片与 1.5 `macros.jsonl` 注入 |
 | `gallery_v1_1_to_v1_2.patch` | 增量补丁 | 已应用 v1.1 补丁 | `build_gallery.py` | 接入 `scoped_ips_v1_2`（`_apply_ip_scope`、名称对照与别档重定向） |
 | `gallery_v1_2_0_to_v1_2_1.patch` | 增量补丁 | 已应用 v1.2.0 补丁 | `build_gallery.py` | 补齐 24 张角色子条目卡挂载支持 |
 | `gallery_v1_2_1_to_v1_3.patch` | 增量补丁 | 已应用 v1.2.1 补丁 | `build_gallery.py` | 接入 `media_depth_v1_3` 与 `brand_visual_v1_3` |
 | `gallery_v1_3_to_v1_4.patch` | 增量补丁（96 行） | `6f96cd4f`（已合入 1.3 的主库） | `build_gallery.py` | 资产分片瘦身、`submodule_type` 泛化、1.4 双包挂载、1.4 审图拼图分组、`asset_exclusions.jsonl` 剔除 |
 | `gallery_v1_4_to_v1_5.patch` | 增量补丁 | `e653394a`（已合入 1.4 的主库） | `build_gallery.py` | 新增 `macros.jsonl` 主条目挂载、接入 `media_expand_v1_5`、1.5 审图拼图分组 |
 | `gallery_v1_5_to_v1_6.patch` | 增量补丁（23 行） | `b4e711a0`（已合入 1.5 的主库） | `build_gallery.py` | 接入 `media_expand_v1_6` 与 1.6 审图拼图分组 |
+| `gallery_v1_6_0_to_v1_6_1.patch` | 增量补丁（21 行） | `2f06a3f3`（已合入 1.6.0 的主库） | `build_gallery.py` | 接入 `media_expand_v1_6_1` 与 1.6.1 审图拼图分组 |
 
 ---
 
@@ -154,4 +155,18 @@ python3 ../IP-Flywheel-DLC/fetch_scoped_ip_art.py --pack ../IP-Flywheel-DLC/pack
 ```bash
 python3 ../IP-Flywheel-DLC/fetch_scoped_ip_art.py --pack ../IP-Flywheel-DLC/packs/media_expand_v1_6 --check
 # 预期输出：已校验 2185/2185 张 DLC 参考图
+```
+
+---
+
+## 八、`gallery_v1_6_0_to_v1_6_1.patch` 结构变更详述（DLC 1.6.1）
+
+1. **挂载 `media_expand_v1_6_1`（`build_gallery_payload`）**
+   - 新增 `("IP_FLYWHEEL_MEDIA_EXPAND_V161_PACK", "media_expand_v1_6_1")`，离线随包附带 **331 张（约 39 MB）**参考图，专项补厚 `minions`、`monchhichi`、`stealabrainrot`、`thebadguys`、`monsterhigh`、`pinkpanther`、`spirit`、`scoobydoo`。
+2. **1.6.1 拼图分组（`_sheet_group`）**
+   - `dlc_v161_media_*` → `"DLC v1.6.1 八大重点薄弱模板专项补厚核验"`。
+
+```bash
+python3 ../IP-Flywheel-DLC/fetch_scoped_ip_art.py --pack ../IP-Flywheel-DLC/packs/media_expand_v1_6_1 --check
+# 预期输出：已校验 331/331 张 DLC 参考图
 ```

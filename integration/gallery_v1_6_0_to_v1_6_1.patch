@@ -1,0 +1,21 @@
+diff --git a/build_gallery.py b/build_gallery.py
+index 964d7ce3..e26c639a 100644
+--- a/build_gallery.py
++++ b/build_gallery.py
+@@ -213,6 +213,8 @@ def _sheet_group(filename: str) -> str:
+         return "DLC v1.6 重点模板补厚与影视动漫游戏扩池核验"
+     if filename.startswith("dlc_v16_deep_"):
+         return "DLC v1.6 头部大动漫深度扩容核验"
++    if filename.startswith("dlc_v161_media_"):
++        return "DLC v1.6.1 八大重点薄弱模板专项补厚核验"
+     if filename.startswith("dlc_v14_brands_"):
+         return "DLC v1.4 奢侈品与腕表实体视觉核验"
+     if filename.startswith("dlc_v14_anchors_"):
+@@ -730,6 +732,7 @@ def build_gallery_payload(
+         ("IP_FLYWHEEL_MEDIA_ANCHORS_V14_PACK", "media_anchors_v1_4"),
+         ("IP_FLYWHEEL_MEDIA_EXPAND_V15_PACK", "media_expand_v1_5"),
+         ("IP_FLYWHEEL_MEDIA_EXPAND_V16_PACK", "media_expand_v1_6"),
++        ("IP_FLYWHEEL_MEDIA_EXPAND_V161_PACK", "media_expand_v1_6_1"),
+     ):
+         configured_scope = os.environ.get(env_var)
+         if not configured_scope and store_dir.resolve() != DEFAULT_STORE_DIR:
