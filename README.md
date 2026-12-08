@@ -74,7 +74,7 @@ python3 build_gallery.py
 
 ## DLC 1.4 品牌实体视觉、零图清理与媒体阵营/符号锚点（知识与视觉侧）
 
-- **离线随包原图（v1.4 起）**：为避免服务器外网访问受限，1.4 两套数据包共 **385 张（约 63 MB）** 审计通过的原图已随仓库直接附带在 `packs/*/images/` 中，检出即可离线校验并构建图库（1.2 / 1.3 保持 URL 清单不变）。
+- **离线随包原图（v1.4 起）**：为避免服务器外网访问受限，1.4 两套数据包共 **385 张（约 63 MB）** 审计通过的原图已随仓库直接附带在 `packs/*/images/` 中，检出即可离线校验并构建图库（1.2 / 1.3 影视动漫游戏原图已于 **1.6.2** 补传随包）。
 - **结构修正补丁详述**：完整代码改动说明（`data.js` 资产分片、`submodule_type` 泛化、多包挂载顺序、拼图分组）见 [集成补丁与结构说明](integration/README.md)。
   - [品牌实体视觉包 v1.4](packs/brand_visual_v1_4/README.md)：18 个旗舰奢侈品/时尚/腕表品牌 **275 张**实物/馆藏参考图（44 MB，环境变量 `IP_FLYWHEEL_BRAND_VISUAL_V14_PACK`）。
   - [媒体视觉锚点包 v1.4](packs/media_anchors_v1_4/README.md)：7 个长尾/零图 IP 清理 + **28 个** `faction` / `symbol_element` 子条目，共 **110 张**参考图（19 MB，环境变量 `IP_FLYWHEEL_MEDIA_ANCHORS_V14_PACK`）。
@@ -127,3 +127,13 @@ python3 fetch_scoped_ip_art.py --pack packs/media_expand_v1_6_1 --check
 cd ../ip_flywheel
 python3 build_gallery.py
 ```
+
+## DLC 1.6.2 历史全量原图离线随包补传（v1.0–v1.3 + L1 基础原图）
+
+- **补传范围**：将 v1.4 之前所有未随仓库上传的真实原图（不含 `1.4–1.6.1` 已上传原图，0 缩略图）全部随 `IP-Flywheel-DLC` 离线附带：
+  - `packs/pokemon_index_v1/art_cache/`：**1,025 张**宝可梦官方原图（`126.6 MB`）
+  - `packs/scoped_ips_v1_2/images/`：**406 张**（`66.9 MB`）
+  - `packs/media_depth_v1_3/images/`：**2,097 张**（`425.0 MB`）
+  - `packs/brand_visual_v1_3/images/`：**238 张**（`46.0 MB`）
+  - `packs/l1_originals_v1_6_2/`：**6,573 张** L1 `Assert`（2,123）+ `Datawheel`（4,450）原图（`477.4 MB`）
+- **合计补传**：**10,339 张真实原图（约 1.14 GB）**，100% SHA-256 校验通过。
