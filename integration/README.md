@@ -99,6 +99,7 @@
 
 - **v1.4 原图随包随附**：针对服务器无公网或外网访问受限的场景，v1.4 的两套数据包（`brand_visual_v1_4` **275 张 / 44 MB**，`media_anchors_v1_4` **110 张 / 19 MB**，单文件均小于 2 MB）**已直接将 `images/` 原图随仓库提交**。检出 `IP-Flywheel-DLC` 后无需再联网下载，可直接离线通过 SHA-256 校验并构建主图库。
 - **v1.0–v1.3 及 L1 历史原图已于 v1.6.2 全量补传**：`pokemon_index_v1`（1,025 张）、`scoped_ips_v1_2`（406 张）、`media_depth_v1_3`（2,097 张）、`brand_visual_v1_3`（238 张）及 `l1_originals_v1_6_2`（6,573 张 L1 Assert/Datawheel 原图）现已全部随仓库离线附带。
+- **v1.6.3 补齐 L1 Crawled 全量原图**：`packs/l1_crawled_originals_v1_6_3/` 离线随包附带 `ip_flywheel/store/crawled/` 全部 **7,830 张（813.53 MB）** L1 原图（100% SHA-256 校验通过），使 DLC 仓库对 `ip_flywheel/store/assets.jsonl` 的 L1 原图覆盖达到 **14,403 / 14,403（100%）**。
 
 ---
 

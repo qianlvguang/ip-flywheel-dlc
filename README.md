@@ -137,3 +137,8 @@ python3 build_gallery.py
   - `packs/brand_visual_v1_3/images/`：**238 张**（`46.0 MB`）
   - `packs/l1_originals_v1_6_2/`：**6,573 张** L1 `Assert`（2,123）+ `Datawheel`（4,450）原图（`477.4 MB`）
 - **合计补传**：**10,339 张真实原图（约 1.14 GB）**，100% SHA-256 校验通过。
+
+## DLC 1.6.3 L1 Crawled 全量原图离线随包补传（ip_flywheel/store/crawled）
+
+- **补传范围**：将 `ip_flywheel/store/assets.jsonl` 中来自 `ip_flywheel/store/crawled/` 的全部 **7,830 张真实原图（约 813.53 MB，0 缩略图、100% SHA-256 校验通过）** 随 [packs/l1_crawled_originals_v1_6_3/](packs/l1_crawled_originals_v1_6_3/README.md) 离线附带，保留原始子树结构（`sch_official_roster_20261201`、`character_breadth`、`wave_b1_ensemble_games_20261201`、`wave_b2_mihoyo_gacha_20261201`、`wave_b3_gacha_classic_20261201`、`wave_b4_new_games_20261201`、`wave_c1_long_anime_20261202`、`wave_c2_classic_anime_gt_20261202`、`wave_d1_ghibli_sanrio_mario_20261202`、`wave_d2_marvel_dc_20261202`、`sch_phase1_character_depth_20261201`、`sch_official_gap_fill_20261201`、`media_catalog`、`disney_works` 等 65 个子目录）。
+- **全量覆盖**：与 `v1.6.2`（`l1_originals_v1_6_2`，6,573 张）合并后，`ip_flywheel/store/assets.jsonl` 全部 **14,403 张** L1 原图已 100% 离线随仓交付。
