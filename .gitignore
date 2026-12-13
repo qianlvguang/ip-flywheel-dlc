@@ -13,3 +13,6 @@ fetch_summary.json
 /.staging_media_v1_5.json
 /.staging_media_v1_6.json
 /.staging_media_v1_6_1.json
+
+# 离线构建产物
+/dist/

@@ -1,5 +1,11 @@
 # IP Flywheel DLC
 
+## 当前发布与同步入口（图 + 结构随包发版 → 同步 Assert 与 ip_flywheel）
+
+每次 DLC 更新在 `packs/<pack_id>/` 中同时包含**参考图与结构元数据**，在 [pack_order.json](pack_order.json) 登记依赖后，运行 `python3 build_catalog.py` 更新 `catalog.json`，再执行 `ip_flywheel/sync_dlc_release.py --pack <pack_id>` 一键将新图入库至私有 `Assert` Vault 并装配刷新 `ip_flywheel` 快照。
+
+下文描述旧包与历史集成方法。旧 checkout 的补丁与同级目录硬编码仅用于历史重放，新版不需要反复打补丁。
+
 维护 IP Flywheel 的增量档案、参考图、模板关系和训练数据契约。基础图库的 L1 快照由原工程管理。
 
 ## 服务端档案包

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "server_docs_v1",
+    "kind": "server",
+    "requires": []
+  },
+  {
+    "id": "pokemon_index_v1",
+    "kind": "index",
+    "requires": []
+  },
+  {
+    "id": "scoped_ips_v1_2",
+    "kind": "scope",
+    "requires": []
+  },
+  {
+    "id": "media_depth_v1_3",
+    "kind": "scope",
+    "requires": [
+      "scoped_ips_v1_2"
+    ]
+  },
+  {
+    "id": "brand_visual_v1_3",
+    "kind": "scope",
+    "requires": []
+  },
+  {
+    "id": "brand_visual_v1_4",
+    "kind": "scope",
+    "requires": []
+  },
+  {
+    "id": "media_anchors_v1_4",
+    "kind": "scope",
+    "requires": [
+      "media_depth_v1_3"
+    ]
+  },
+  {
+    "id": "media_expand_v1_5",
+    "kind": "scope",
+    "requires": [
+      "media_anchors_v1_4"
+    ]
+  },
+  {
+    "id": "media_expand_v1_6",
+    "kind": "scope",
+    "requires": [
+      "media_expand_v1_5"
+    ]
+  },
+  {
+    "id": "media_expand_v1_6_1",
+    "kind": "scope",
+    "requires": [
+      "media_expand_v1_6"
+    ]
+  },
+  {
+    "id": "l1_originals_v1_6_2",
+    "kind": "mirror",
+    "requires": []
+  },
+  {
+    "id": "l1_crawled_originals_v1_6_3",
+    "kind": "mirror",
+    "requires": []
+  }
+]
