@@ -2,6 +2,8 @@
 
 ## 当前发布与同步入口（图 + 结构随包发版 → 同步 Assert 与 ip_flywheel）
 
+> **线上 `Generation/` 与本地四仓对齐指挥书**：[docs/POD_LOCAL_MIGRATION_DIRECTIVE.md](docs/POD_LOCAL_MIGRATION_DIRECTIVE.md)（`Assert v2.0.0-vault` + `ip_flywheel v2.0.0-snapshot` + `Datawheel v3.0.0-sdk` + `Pod Generation/` 迁移与协同规范，含 Pod + Windows 双端全量资产盘点指令，1号女仆与线上运维以该文档为执行准绳）。
+
 每次 DLC 更新在 `packs/<pack_id>/` 中同时包含**参考图与结构元数据**，在 [pack_order.json](pack_order.json) 登记依赖后，运行 `python3 build_catalog.py` 更新 `catalog.json`，再执行 `ip_flywheel/sync_dlc_release.py --pack <pack_id>` 一键将新图入库至私有 `Assert` Vault 并装配刷新 `ip_flywheel` 快照。
 
 下文描述旧包与历史集成方法。旧 checkout 的补丁与同级目录硬编码仅用于历史重放，新版不需要反复打补丁。
