@@ -137,6 +137,23 @@
       }
     },
     {
+      "id": "eval_51_expand_v1_7_3",
+      "kind": "scope",
+      "requires": [
+        "media_expand_v1_6_1"
+      ],
+      "files": {
+        "scope.json": "6e9fa6ef22ab708c89a413609b8255272ff00df92673750c89ca82dbbdd06807",
+        "assets.jsonl": "28ff3d16e959b7466b18f428f4475e05572115e4ac859614090e3124e674c237",
+        "macros.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "characters.jsonl": "7780761fa69c8a21783f644cf15145908eac04a5ad9737c1f76233d5a65cead6",
+        "names.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity_aliases.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "asset_reassignments.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "asset_exclusions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
       "id": "l1_originals_v1_6_2",
       "kind": "mirror",
       "requires": [],

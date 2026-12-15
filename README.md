@@ -150,3 +150,15 @@ python3 build_gallery.py
 
 - **补传范围**：将 `ip_flywheel/store/assets.jsonl` 中来自 `ip_flywheel/store/crawled/` 的全部 **7,830 张真实原图（约 813.53 MB，0 缩略图、100% SHA-256 校验通过）** 随 [packs/l1_crawled_originals_v1_6_3/](packs/l1_crawled_originals_v1_6_3/README.md) 离线附带，保留原始子树结构（`sch_official_roster_20261201`、`character_breadth`、`wave_b1_ensemble_games_20261201`、`wave_b2_mihoyo_gacha_20261201`、`wave_b3_gacha_classic_20261201`、`wave_b4_new_games_20261201`、`wave_c1_long_anime_20261202`、`wave_c2_classic_anime_gt_20261202`、`wave_d1_ghibli_sanrio_mario_20261202`、`wave_d2_marvel_dc_20261202`、`sch_phase1_character_depth_20261201`、`sch_official_gap_fill_20261201`、`media_catalog`、`disney_works` 等 65 个子目录）。
 - **全量覆盖**：与 `v1.6.2`（`l1_originals_v1_6_2`，6,573 张）合并后，`ip_flywheel/store/assets.jsonl` 全部 **14,403 张** L1 原图已 100% 离线随仓交付。
+
+## DLC 1.7.3 51 评测模板对应实体与十大体育/足球联盟客观图扩充
+
+- **离线随包原图**：[51 模板及体育联盟扩充包 v1.7.3](packs/eval_51_expand_v1_7_3/README.md) 共 **2,518 张（单文件 `< 1.5 MB`）**参考图已随仓库直接附带在 `packs/eval_51_expand_v1_7_3/images/` 中，离线可用。
+- **扩充口径**：
+  - 线上 51 个评测模板对应的 44 个实体中，30 个薄弱 IP 全部补齐（24 个常规/动漫游戏/NHL 达 `>= 100` 张唯一 `match` 图，6 个品牌/人物/高校 `junjiito`、`oster`、`wwe_wrestle`、`taylorswift`、`abba`、`ucl_wenzi` 达 `>= 64` 张）；
+  - 同步补厚 **10 大体育与足球联盟**（`league_nfl`、`league_mlb`、`nba`、`premier_league`、`league_la_liga`、`league_ligue_1`、`league_serie_a`、`league_bundesliga`、`uefa_champions_league`、`fifa_world_cup`），按已有球队子档精准挂载，全部达 `>= 100` 张。
+- **入库与同步**：
+  ```bash
+  python3 build_catalog.py
+  /Users/nitro/Documents/Coding/ip_flywheel/.venv/bin/python ../ip_flywheel/sync_dlc_release.py --pack eval_51_expand_v1_7_3 --assert-parent d4654fc140bae4c401f6cd52604bb1a60c457cfcac67fa336b94899b453628c9 --activate
+  ```

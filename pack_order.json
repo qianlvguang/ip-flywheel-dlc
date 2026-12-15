@@ -60,6 +60,13 @@
     ]
   },
   {
+    "id": "eval_51_expand_v1_7_3",
+    "kind": "scope",
+    "requires": [
+      "media_expand_v1_6_1"
+    ]
+  },
+  {
     "id": "l1_originals_v1_6_2",
     "kind": "mirror",
     "requires": []

@@ -1,0 +1,127 @@
+{
+  "pack_id": "eval_51_expand_v1_7_3",
+  "version": "1.7.3",
+  "description": "Expand objective reference images for 51 eval templates (30 thin IPs brought to >=100 / >=64 unique match images).",
+  "entities": [
+    {
+      "doc_id": "streetfighter"
+    },
+    {
+      "doc_id": "chainsawman"
+    },
+    {
+      "doc_id": "squishmallows"
+    },
+    {
+      "doc_id": "sevendeadlysins"
+    },
+    {
+      "doc_id": "minions"
+    },
+    {
+      "doc_id": "kirby"
+    },
+    {
+      "doc_id": "hatsune_miku"
+    },
+    {
+      "doc_id": "zelda"
+    },
+    {
+      "doc_id": "meitanteikonan"
+    },
+    {
+      "doc_id": "anpanman"
+    },
+    {
+      "doc_id": "berserk"
+    },
+    {
+      "doc_id": "crayonshinchan"
+    },
+    {
+      "doc_id": "lupinthethird"
+    },
+    {
+      "doc_id": "junjiito"
+    },
+    {
+      "doc_id": "thesimpsonver2"
+    },
+    {
+      "doc_id": "rilakkuma"
+    },
+    {
+      "doc_id": "strawberryshortcake"
+    },
+    {
+      "doc_id": "miffyrabbit"
+    },
+    {
+      "doc_id": "coraline"
+    },
+    {
+      "doc_id": "adventuretime"
+    },
+    {
+      "doc_id": "dav_pilkey_dogman"
+    },
+    {
+      "doc_id": "amongus"
+    },
+    {
+      "doc_id": "nhl"
+    },
+    {
+      "doc_id": "oster"
+    },
+    {
+      "doc_id": "wwe_wrestle"
+    },
+    {
+      "doc_id": "taylorswift"
+    },
+    {
+      "doc_id": "abba"
+    },
+    {
+      "doc_id": "sesame_street"
+    },
+    {
+      "doc_id": "league_nfl"
+    },
+    {
+      "doc_id": "league_mlb"
+    },
+    {
+      "doc_id": "nba"
+    },
+    {
+      "doc_id": "premier_league"
+    },
+    {
+      "doc_id": "league_la_liga"
+    },
+    {
+      "doc_id": "league_ligue_1"
+    },
+    {
+      "doc_id": "league_serie_a"
+    },
+    {
+      "doc_id": "league_bundesliga"
+    },
+    {
+      "doc_id": "uefa_champions_league"
+    },
+    {
+      "doc_id": "fifa_world_cup"
+    },
+    {
+      "doc_id": "ucl_wenzi"
+    },
+    {
+      "doc_id": "annabelle"
+    }
+  ]
+}
