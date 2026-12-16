@@ -1,0 +1,352 @@
+{
+  "pack_id": "brand_expand_v2_0_1",
+  "version": "2.0.1",
+  "description": "Wave 2 brand expansion: 138 thin active-template brand_trademark macros.",
+  "entities": [
+    {
+      "doc_id": "amiri"
+    },
+    {
+      "doc_id": "cookies"
+    },
+    {
+      "doc_id": "billionaire_boys_club"
+    },
+    {
+      "doc_id": "vision_street_wear"
+    },
+    {
+      "doc_id": "juliusk9"
+    },
+    {
+      "doc_id": "totto"
+    },
+    {
+      "doc_id": "zippo"
+    },
+    {
+      "doc_id": "marshall"
+    },
+    {
+      "doc_id": "yeti"
+    },
+    {
+      "doc_id": "velcro"
+    },
+    {
+      "doc_id": "gorillaglue"
+    },
+    {
+      "doc_id": "daddario"
+    },
+    {
+      "doc_id": "benchmade"
+    },
+    {
+      "doc_id": "511"
+    },
+    {
+      "doc_id": "agv"
+    },
+    {
+      "doc_id": "zigzag"
+    },
+    {
+      "doc_id": "tumi"
+    },
+    {
+      "doc_id": "audi"
+    },
+    {
+      "doc_id": "bentley"
+    },
+    {
+      "doc_id": "bmw"
+    },
+    {
+      "doc_id": "buick"
+    },
+    {
+      "doc_id": "chevrolet"
+    },
+    {
+      "doc_id": "dodge"
+    },
+    {
+      "doc_id": "ferrari"
+    },
+    {
+      "doc_id": "ford"
+    },
+    {
+      "doc_id": "honda"
+    },
+    {
+      "doc_id": "jeep"
+    },
+    {
+      "doc_id": "ktm"
+    },
+    {
+      "doc_id": "mercedes_benz"
+    },
+    {
+      "doc_id": "suzuki"
+    },
+    {
+      "doc_id": "tesla"
+    },
+    {
+      "doc_id": "toyota"
+    },
+    {
+      "doc_id": "triumph"
+    },
+    {
+      "doc_id": "volkswagen"
+    },
+    {
+      "doc_id": "new_holland"
+    },
+    {
+      "doc_id": "goodyear"
+    },
+    {
+      "doc_id": "hells_angles_motorcycle"
+    },
+    {
+      "doc_id": "bp"
+    },
+    {
+      "doc_id": "gulf"
+    },
+    {
+      "doc_id": "shell"
+    },
+    {
+      "doc_id": "fender"
+    },
+    {
+      "doc_id": "gopro_logoauto"
+    },
+    {
+      "doc_id": "milwaukeetool"
+    },
+    {
+      "doc_id": "mitsubishipencil"
+    },
+    {
+      "doc_id": "samsung_phonecase"
+    },
+    {
+      "doc_id": "whirlpool"
+    },
+    {
+      "doc_id": "windows"
+    },
+    {
+      "doc_id": "corona"
+    },
+    {
+      "doc_id": "dominos"
+    },
+    {
+      "doc_id": "guinness"
+    },
+    {
+      "doc_id": "haribotitle"
+    },
+    {
+      "doc_id": "jim_beam"
+    },
+    {
+      "doc_id": "mandms"
+    },
+    {
+      "doc_id": "mcdonald"
+    },
+    {
+      "doc_id": "molson_coors"
+    },
+    {
+      "doc_id": "monsterenergy"
+    },
+    {
+      "doc_id": "pepsi"
+    },
+    {
+      "doc_id": "purina"
+    },
+    {
+      "doc_id": "starbucks"
+    },
+    {
+      "doc_id": "sunlight"
+    },
+    {
+      "doc_id": "scott"
+    },
+    {
+      "doc_id": "shimano"
+    },
+    {
+      "doc_id": "wilson"
+    },
+    {
+      "doc_id": "asmodee"
+    },
+    {
+      "doc_id": "mega"
+    },
+    {
+      "doc_id": "transportforlondon"
+    },
+    {
+      "doc_id": "usmc"
+    },
+    {
+      "doc_id": "hilton"
+    },
+    {
+      "doc_id": "thenewyorker"
+    },
+    {
+      "doc_id": "vogue"
+    },
+    {
+      "doc_id": "wickedtrademark"
+    },
+    {
+      "doc_id": "men_of_mayhem"
+    },
+    {
+      "doc_id": "bigfoot"
+    },
+    {
+      "doc_id": "alexandermcqueen"
+    },
+    {
+      "doc_id": "ami"
+    },
+    {
+      "doc_id": "balenciaga"
+    },
+    {
+      "doc_id": "balmain"
+    },
+    {
+      "doc_id": "burberry"
+    },
+    {
+      "doc_id": "celine"
+    },
+    {
+      "doc_id": "chanel"
+    },
+    {
+      "doc_id": "chloe"
+    },
+    {
+      "doc_id": "dior"
+    },
+    {
+      "doc_id": "dsquared2"
+    },
+    {
+      "doc_id": "hermes"
+    },
+    {
+      "doc_id": "loewe"
+    },
+    {
+      "doc_id": "louisvuitton"
+    },
+    {
+      "doc_id": "maison_margiela"
+    },
+    {
+      "doc_id": "mcm"
+    },
+    {
+      "doc_id": "miumiu"
+    },
+    {
+      "doc_id": "moschino"
+    },
+    {
+      "doc_id": "prada"
+    },
+    {
+      "doc_id": "stoneisland"
+    },
+    {
+      "doc_id": "swarovski"
+    },
+    {
+      "doc_id": "tiffany_co"
+    },
+    {
+      "doc_id": "van_cleef_arpels"
+    },
+    {
+      "doc_id": "vetements"
+    },
+    {
+      "doc_id": "vivienne_westwood"
+    },
+    {
+      "doc_id": "banana_republic"
+    },
+    {
+      "doc_id": "calvin_klein"
+    },
+    {
+      "doc_id": "champion"
+    },
+    {
+      "doc_id": "converseallstar"
+    },
+    {
+      "doc_id": "costadelmar_costa"
+    },
+    {
+      "doc_id": "dc_shoes"
+    },
+    {
+      "doc_id": "ecco"
+    },
+    {
+      "doc_id": "guess"
+    },
+    {
+      "doc_id": "hollister"
+    },
+    {
+      "doc_id": "lacoste"
+    },
+    {
+      "doc_id": "newbalance"
+    },
+    {
+      "doc_id": "nike"
+    },
+    {
+      "doc_id": "nike_jordan"
+    },
+    {
+      "doc_id": "oakley"
+    },
+    {
+      "doc_id": "ralph_lauren"
+    },
+    {
+      "doc_id": "shein_mark"
+    },
+    {
+      "doc_id": "supreme"
+    },
+    {
+      "doc_id": "tommy_hilfiger"
+    }
+  ]
+}

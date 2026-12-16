@@ -171,6 +171,23 @@
       }
     },
     {
+      "id": "brand_expand_v2_0_1",
+      "kind": "scope",
+      "requires": [
+        "wave1_expand_v2_0_0"
+      ],
+      "files": {
+        "scope.json": "ceb52660bf24107e26d95aedd6603f39c25e195ed5d9a29d08ad6d2b87aad15a",
+        "assets.jsonl": "534d2d5edbed4583f6091d0a9a0ca74ca6dc57efe59f6b0cae22a4176fc4e7f8",
+        "macros.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "characters.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "names.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity_aliases.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "asset_reassignments.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "asset_exclusions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
       "id": "l1_originals_v1_6_2",
       "kind": "mirror",
       "requires": [],

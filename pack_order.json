@@ -74,6 +74,13 @@
     ]
   },
   {
+    "id": "brand_expand_v2_0_1",
+    "kind": "scope",
+    "requires": [
+      "wave1_expand_v2_0_0"
+    ]
+  },
+  {
     "id": "l1_originals_v1_6_2",
     "kind": "mirror",
     "requires": []

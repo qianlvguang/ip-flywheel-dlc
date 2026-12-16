@@ -172,3 +172,13 @@ python3 build_gallery.py
   python3 build_catalog.py
   /Users/nitro/Documents/Coding/ip_flywheel/.venv/bin/python ../ip_flywheel/sync_dlc_release.py --pack wave1_expand_v2_0_0 --assert-parent 345a626e9bb60303675667afdc376676aa0f70a6b8831ef566dabb9a96d70eea --activate
   ```
+
+## DLC 2.0.1 第二波大更新（138 个 `brand_trademark` 品牌主攻）
+
+- **离线随包原图**：[品牌扩充包 v2.0.1](packs/brand_expand_v2_0_1/README.md) 共 **3,321 张（单文件 `< 1.5 MB`）**参考图已随仓库直接附带在 `packs/brand_expand_v2_0_1/images/` 中，离线可用。
+- **覆盖范围**：对 138 个薄弱 `brand_trademark` 模板主档进行多赛道补图（115 个品牌获得净增参考图）。
+- **入库与同步**：
+  ```bash
+  python3 build_catalog.py
+  /Users/nitro/Documents/Coding/ip_flywheel/.venv/bin/python ../ip_flywheel/sync_dlc_release.py --pack brand_expand_v2_0_1 --assert-parent 81e1eaadd0da0b8cb9bced3615d2d800b1e6a6a6a31f056414c12b74ed12ff2c --activate
+  ```
