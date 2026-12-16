@@ -67,6 +67,13 @@
     ]
   },
   {
+    "id": "wave1_expand_v2_0_0",
+    "kind": "scope",
+    "requires": [
+      "eval_51_expand_v1_7_3"
+    ]
+  },
+  {
     "id": "l1_originals_v1_6_2",
     "kind": "mirror",
     "requires": []

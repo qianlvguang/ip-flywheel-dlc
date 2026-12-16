@@ -162,3 +162,13 @@ python3 build_gallery.py
   python3 build_catalog.py
   /Users/nitro/Documents/Coding/ip_flywheel/.venv/bin/python ../ip_flywheel/sync_dlc_release.py --pack eval_51_expand_v1_7_3 --assert-parent d4654fc140bae4c401f6cd52604bb1a60c457cfcac67fa336b94899b453628c9 --activate
   ```
+
+## DLC 2.0.0 第一波大更新（名人/乐队 + NCAA 校队/足协 + 薄弱影视动漫游戏）
+
+- **离线随包原图**：[Wave 1 扩充包 v2.0.0](packs/wave1_expand_v2_0_0/README.md) 共 **3,225 张（单文件 `< 1.5 MB`）**参考图已随仓库直接附带在 `packs/wave1_expand_v2_0_0/images/` 中，离线可用。
+- **覆盖范围**：80 个薄弱启用模板主档（31 名人/乐队/艺术家 + 25 NCAA 校队/足协/奥运 + 24 薄弱影视动漫游戏）。
+- **入库与同步**：
+  ```bash
+  python3 build_catalog.py
+  /Users/nitro/Documents/Coding/ip_flywheel/.venv/bin/python ../ip_flywheel/sync_dlc_release.py --pack wave1_expand_v2_0_0 --assert-parent 345a626e9bb60303675667afdc376676aa0f70a6b8831ef566dabb9a96d70eea --activate
+  ```

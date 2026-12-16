@@ -1,0 +1,232 @@
+{
+  "pack_id": "wave1_expand_v2_0_0",
+  "version": "2.0.0",
+  "description": "Wave 1 major expansion: 31 celebrity/band/artist + 25 NCAA/sports/federation + 24 thin media_anime_game macros.",
+  "entities": [
+    {
+      "doc_id": "acdcllm"
+    },
+    {
+      "doc_id": "bensonboone"
+    },
+    {
+      "doc_id": "beyonce"
+    },
+    {
+      "doc_id": "elvis"
+    },
+    {
+      "doc_id": "greenday"
+    },
+    {
+      "doc_id": "gunsnroses"
+    },
+    {
+      "doc_id": "juicewrld"
+    },
+    {
+      "doc_id": "ledzeppelin"
+    },
+    {
+      "doc_id": "metallica"
+    },
+    {
+      "doc_id": "michael_jackson"
+    },
+    {
+      "doc_id": "nirvana"
+    },
+    {
+      "doc_id": "one_direction"
+    },
+    {
+      "doc_id": "pitbull"
+    },
+    {
+      "doc_id": "postyaustin"
+    },
+    {
+      "doc_id": "ratt"
+    },
+    {
+      "doc_id": "rundmc"
+    },
+    {
+      "doc_id": "twentyonepilots"
+    },
+    {
+      "doc_id": "slayer"
+    },
+    {
+      "doc_id": "marilyn_monroe"
+    },
+    {
+      "doc_id": "evelknievel"
+    },
+    {
+      "doc_id": "lionel_messi"
+    },
+    {
+      "doc_id": "maradona"
+    },
+    {
+      "doc_id": "muhammad_ali"
+    },
+    {
+      "doc_id": "neymar"
+    },
+    {
+      "doc_id": "novak_djokovic"
+    },
+    {
+      "doc_id": "yamal"
+    },
+    {
+      "doc_id": "higuchi_yuko"
+    },
+    {
+      "doc_id": "oklahoma_university"
+    },
+    {
+      "doc_id": "alabama"
+    },
+    {
+      "doc_id": "arizona_university"
+    },
+    {
+      "doc_id": "duke_university"
+    },
+    {
+      "doc_id": "florida"
+    },
+    {
+      "doc_id": "libertyuniversity"
+    },
+    {
+      "doc_id": "maryland"
+    },
+    {
+      "doc_id": "michigan_state"
+    },
+    {
+      "doc_id": "nebraska"
+    },
+    {
+      "doc_id": "oregon"
+    },
+    {
+      "doc_id": "uga"
+    },
+    {
+      "doc_id": "university_of_michigan"
+    },
+    {
+      "doc_id": "university_of_utah"
+    },
+    {
+      "doc_id": "universityofkentucky"
+    },
+    {
+      "doc_id": "wku"
+    },
+    {
+      "doc_id": "ohio"
+    },
+    {
+      "doc_id": "alemannia_aachen"
+    },
+    {
+      "doc_id": "all_blacks"
+    },
+    {
+      "doc_id": "apf"
+    },
+    {
+      "doc_id": "cbf"
+    },
+    {
+      "doc_id": "hendrickmotorsports"
+    },
+    {
+      "doc_id": "olympic"
+    },
+    {
+      "doc_id": "rbfa"
+    },
+    {
+      "doc_id": "rfef"
+    },
+    {
+      "doc_id": "sharks_rugby"
+    },
+    {
+      "doc_id": "et"
+    },
+    {
+      "doc_id": "sandmaennchen"
+    },
+    {
+      "doc_id": "spotit"
+    },
+    {
+      "doc_id": "hotstuff"
+    },
+    {
+      "doc_id": "mr_men_little_miss"
+    },
+    {
+      "doc_id": "rockybalboa"
+    },
+    {
+      "doc_id": "ohayou_spank"
+    },
+    {
+      "doc_id": "pikmin"
+    },
+    {
+      "doc_id": "atari"
+    },
+    {
+      "doc_id": "monopoly"
+    },
+    {
+      "doc_id": "pandorobo"
+    },
+    {
+      "doc_id": "underdog"
+    },
+    {
+      "doc_id": "cobra"
+    },
+    {
+      "doc_id": "forza"
+    },
+    {
+      "doc_id": "itmovie"
+    },
+    {
+      "doc_id": "pinkpanther"
+    },
+    {
+      "doc_id": "monchhichi"
+    },
+    {
+      "doc_id": "legorelated"
+    },
+    {
+      "doc_id": "stealabrainrot"
+    },
+    {
+      "doc_id": "dune"
+    },
+    {
+      "doc_id": "angry_birds"
+    },
+    {
+      "doc_id": "dandys_world"
+    },
+    {
+      "doc_id": "paw_patrol"
+    }
+  ]
+}
