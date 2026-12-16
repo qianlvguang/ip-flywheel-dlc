@@ -89,5 +89,19 @@
     "id": "l1_crawled_originals_v1_6_3",
     "kind": "mirror",
     "requires": []
+  },
+  {
+    "id": "brand_audit_v2_0_2",
+    "kind": "scope",
+    "requires": [
+      "brand_expand_v2_0_1"
+    ]
+  },
+  {
+    "id": "brand_candidates_v2_0_2",
+    "kind": "scope",
+    "requires": [
+      "brand_audit_v2_0_2"
+    ]
   }
 ]

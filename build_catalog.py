@@ -12,7 +12,8 @@ KINDS = {
                "mount_summary.json", "dlc_backlog.json"],
     "index": ["index.json", "art_manifest.jsonl"],
     "scope": ["scope.json", "assets.jsonl", "macros.jsonl", "characters.jsonl", "names.jsonl",
-              "identity_aliases.jsonl", "asset_reassignments.jsonl", "asset_exclusions.jsonl"],
+              "identity_aliases.jsonl", "asset_reassignments.jsonl", "asset_exclusions.jsonl",
+              "asset_status_overrides.jsonl"],
     "mirror": ["manifest.jsonl"],
 }
 

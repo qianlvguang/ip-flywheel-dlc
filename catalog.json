@@ -202,6 +202,35 @@
       "files": {
         "manifest.jsonl": "f2d5423f0b04193537b45501b91233402001a811b9cb9318de5c53e2f1c76ff5"
       }
+    },
+    {
+      "id": "brand_audit_v2_0_2",
+      "kind": "scope",
+      "requires": [
+        "brand_expand_v2_0_1"
+      ],
+      "files": {
+        "scope.json": "186b2f14cb2f67d7b336b28fb448854c03f9b18275424ca61b5c653baf396b6d",
+        "assets.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "macros.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "characters.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "names.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity_aliases.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "asset_reassignments.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "asset_exclusions.jsonl": "19c1ce5757e4b49f3cdb25c4ebe566b5df568b204e98310304fc36c8db18a267",
+        "asset_status_overrides.jsonl": "6a9c62d90aa08f9dfd6c30574b9a8f710e98a4fc73c6fe3243f2018c3d6de821"
+      }
+    },
+    {
+      "id": "brand_candidates_v2_0_2",
+      "kind": "scope",
+      "requires": [
+        "brand_audit_v2_0_2"
+      ],
+      "files": {
+        "scope.json": "ab9fff3f2203c39d28f9d41b84ec77be53efda7e00f4112cd9e3a7b3f85c6aa4",
+        "assets.jsonl": "0c1878a1574890a591c850eef0e241a04646f608c721073de551b0ed250ee977"
+      }
     }
   ]
 }

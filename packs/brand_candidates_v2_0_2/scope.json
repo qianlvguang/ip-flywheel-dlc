@@ -1,0 +1,136 @@
+{
+  "pack_id": "brand_candidates_v2_0_2",
+  "version": "2.0.2",
+  "storage": "assert_vault",
+  "entities": [
+    {
+      "doc_id": "adanola"
+    },
+    {
+      "doc_id": "alexandermcqueen"
+    },
+    {
+      "doc_id": "ami"
+    },
+    {
+      "doc_id": "apple"
+    },
+    {
+      "doc_id": "audi"
+    },
+    {
+      "doc_id": "bad_bunny"
+    },
+    {
+      "doc_id": "balenciaga"
+    },
+    {
+      "doc_id": "banana_republic"
+    },
+    {
+      "doc_id": "bebe"
+    },
+    {
+      "doc_id": "beck_s"
+    },
+    {
+      "doc_id": "bench"
+    },
+    {
+      "doc_id": "billionaire_boys_club"
+    },
+    {
+      "doc_id": "bleach"
+    },
+    {
+      "doc_id": "bmw"
+    },
+    {
+      "doc_id": "bp"
+    },
+    {
+      "doc_id": "budweiser"
+    },
+    {
+      "doc_id": "buick"
+    },
+    {
+      "doc_id": "butterfly"
+    },
+    {
+      "doc_id": "chainsawman"
+    },
+    {
+      "doc_id": "chanel"
+    },
+    {
+      "doc_id": "chloe"
+    },
+    {
+      "doc_id": "cobra"
+    },
+    {
+      "doc_id": "cohiba"
+    },
+    {
+      "doc_id": "costadelmar_costa"
+    },
+    {
+      "doc_id": "covernat"
+    },
+    {
+      "doc_id": "crocs"
+    },
+    {
+      "doc_id": "fender"
+    },
+    {
+      "doc_id": "gant"
+    },
+    {
+      "doc_id": "gap"
+    },
+    {
+      "doc_id": "goorinbros"
+    },
+    {
+      "doc_id": "kaffe"
+    },
+    {
+      "doc_id": "kimesranch"
+    },
+    {
+      "doc_id": "kith"
+    },
+    {
+      "doc_id": "marcon"
+    },
+    {
+      "doc_id": "mastermind"
+    },
+    {
+      "doc_id": "mcm"
+    },
+    {
+      "doc_id": "ninewest"
+    },
+    {
+      "doc_id": "panini_0325quanliang"
+    },
+    {
+      "doc_id": "patagonia"
+    },
+    {
+      "doc_id": "plexaderm"
+    },
+    {
+      "doc_id": "purplebrand"
+    },
+    {
+      "doc_id": "rusty"
+    },
+    {
+      "doc_id": "whitefox"
+    }
+  ]
+}

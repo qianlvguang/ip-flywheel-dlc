@@ -1,0 +1,310 @@
+[
+  {
+    "doc_id": "adanola",
+    "previous_unique": 0,
+    "new_candidates": 42,
+    "combined": 42,
+    "gap": 58
+  },
+  {
+    "doc_id": "whitefox",
+    "previous_unique": 0,
+    "new_candidates": 100,
+    "combined": 100,
+    "gap": 0
+  },
+  {
+    "doc_id": "kimesranch",
+    "previous_unique": 0,
+    "new_candidates": 44,
+    "combined": 44,
+    "gap": 56
+  },
+  {
+    "doc_id": "purplebrand",
+    "previous_unique": 0,
+    "new_candidates": 15,
+    "combined": 15,
+    "gap": 85
+  },
+  {
+    "doc_id": "rusty",
+    "previous_unique": 0,
+    "new_candidates": 22,
+    "combined": 22,
+    "gap": 78
+  },
+  {
+    "doc_id": "mastermind",
+    "previous_unique": 0,
+    "new_candidates": 100,
+    "combined": 100,
+    "gap": 0
+  },
+  {
+    "doc_id": "kaffe",
+    "previous_unique": 0,
+    "new_candidates": 100,
+    "combined": 100,
+    "gap": 0
+  },
+  {
+    "doc_id": "plexaderm",
+    "previous_unique": 0,
+    "new_candidates": 18,
+    "combined": 18,
+    "gap": 82
+  },
+  {
+    "doc_id": "goorinbros",
+    "previous_unique": 1,
+    "new_candidates": 15,
+    "combined": 16,
+    "gap": 84
+  },
+  {
+    "doc_id": "kith",
+    "previous_unique": 2,
+    "new_candidates": 98,
+    "combined": 100,
+    "gap": 0
+  },
+  {
+    "doc_id": "bench",
+    "previous_unique": 2,
+    "new_candidates": 48,
+    "combined": 50,
+    "gap": 50
+  },
+  {
+    "doc_id": "bebe",
+    "previous_unique": 2,
+    "new_candidates": 17,
+    "combined": 19,
+    "gap": 81
+  },
+  {
+    "doc_id": "ninewest",
+    "previous_unique": 2,
+    "new_candidates": 42,
+    "combined": 44,
+    "gap": 56
+  },
+  {
+    "doc_id": "covernat",
+    "previous_unique": 2,
+    "new_candidates": 13,
+    "combined": 15,
+    "gap": 85
+  },
+  {
+    "doc_id": "marcon",
+    "previous_unique": 2,
+    "new_candidates": 8,
+    "combined": 10,
+    "gap": 90
+  },
+  {
+    "doc_id": "beck_s",
+    "previous_unique": 2,
+    "new_candidates": 21,
+    "combined": 23,
+    "gap": 77
+  },
+  {
+    "doc_id": "budweiser",
+    "previous_unique": 2,
+    "new_candidates": 12,
+    "combined": 14,
+    "gap": 86
+  },
+  {
+    "doc_id": "cohiba",
+    "previous_unique": 2,
+    "new_candidates": 8,
+    "combined": 10,
+    "gap": 90
+  },
+  {
+    "doc_id": "butterfly",
+    "previous_unique": 2,
+    "new_candidates": 10,
+    "combined": 12,
+    "gap": 88
+  },
+  {
+    "doc_id": "panini_0325quanliang",
+    "previous_unique": 2,
+    "new_candidates": 9,
+    "combined": 11,
+    "gap": 89
+  },
+  {
+    "doc_id": "gant",
+    "previous_unique": 2,
+    "new_candidates": 16,
+    "combined": 18,
+    "gap": 82
+  },
+  {
+    "doc_id": "gap",
+    "previous_unique": 2,
+    "new_candidates": 19,
+    "combined": 21,
+    "gap": 79
+  },
+  {
+    "doc_id": "patagonia",
+    "previous_unique": 2,
+    "new_candidates": 10,
+    "combined": 12,
+    "gap": 88
+  },
+  {
+    "doc_id": "banana_republic",
+    "previous_unique": 4,
+    "new_candidates": 17,
+    "combined": 21,
+    "gap": 79
+  },
+  {
+    "doc_id": "apple",
+    "previous_unique": 3,
+    "new_candidates": 12,
+    "combined": 15,
+    "gap": 85
+  },
+  {
+    "doc_id": "bad_bunny",
+    "previous_unique": 3,
+    "new_candidates": 15,
+    "combined": 18,
+    "gap": 82
+  },
+  {
+    "doc_id": "crocs",
+    "previous_unique": 10,
+    "new_candidates": 18,
+    "combined": 28,
+    "gap": 72
+  },
+  {
+    "doc_id": "mcm",
+    "previous_unique": 18,
+    "new_candidates": 9,
+    "combined": 27,
+    "gap": 73
+  },
+  {
+    "doc_id": "billionaire_boys_club",
+    "previous_unique": 17,
+    "new_candidates": 43,
+    "combined": 60,
+    "gap": 40
+  },
+  {
+    "doc_id": "cobra",
+    "previous_unique": 23,
+    "new_candidates": 11,
+    "combined": 34,
+    "gap": 66
+  },
+  {
+    "doc_id": "balenciaga",
+    "previous_unique": 66,
+    "new_candidates": 10,
+    "combined": 76,
+    "gap": 24
+  },
+  {
+    "doc_id": "chanel",
+    "previous_unique": 66,
+    "new_candidates": 10,
+    "combined": 76,
+    "gap": 24
+  },
+  {
+    "doc_id": "bmw",
+    "previous_unique": 66,
+    "new_candidates": 11,
+    "combined": 77,
+    "gap": 23
+  },
+  {
+    "doc_id": "audi",
+    "previous_unique": 63,
+    "new_candidates": 11,
+    "combined": 74,
+    "gap": 26
+  },
+  {
+    "doc_id": "alexandermcqueen",
+    "previous_unique": 51,
+    "new_candidates": 8,
+    "combined": 59,
+    "gap": 41
+  },
+  {
+    "doc_id": "benchmade",
+    "previous_unique": 46,
+    "new_candidates": 0,
+    "combined": 46,
+    "gap": 54
+  },
+  {
+    "doc_id": "fender",
+    "previous_unique": 38,
+    "new_candidates": 10,
+    "combined": 48,
+    "gap": 52
+  },
+  {
+    "doc_id": "buick",
+    "previous_unique": 33,
+    "new_candidates": 17,
+    "combined": 50,
+    "gap": 50
+  },
+  {
+    "doc_id": "bp",
+    "previous_unique": 32,
+    "new_candidates": 10,
+    "combined": 42,
+    "gap": 58
+  },
+  {
+    "doc_id": "ami",
+    "previous_unique": 33,
+    "new_candidates": 12,
+    "combined": 45,
+    "gap": 55
+  },
+  {
+    "doc_id": "chloe",
+    "previous_unique": 31,
+    "new_candidates": 69,
+    "combined": 100,
+    "gap": 0
+  },
+  {
+    "doc_id": "costadelmar_costa",
+    "previous_unique": 32,
+    "new_candidates": 10,
+    "combined": 42,
+    "gap": 58
+  },
+  {
+    "doc_id": "bleach",
+    "previous_unique": 240,
+    "new_candidates": 4,
+    "combined": 244,
+    "gap": 0
+  },
+  {
+    "doc_id": "chainsawman",
+    "previous_unique": 111,
+    "new_candidates": 4,
+    "combined": 115,
+    "gap": 0
+  }
+]
