@@ -103,5 +103,12 @@
     "requires": [
       "brand_audit_v2_0_2"
     ]
+  },
+  {
+    "id": "cross_ip_cleanup_v2_0_3",
+    "kind": "scope",
+    "requires": [
+      "brand_candidates_v2_0_2"
+    ]
   }
 ]

@@ -13,7 +13,7 @@ KINDS = {
     "index": ["index.json", "art_manifest.jsonl"],
     "scope": ["scope.json", "assets.jsonl", "macros.jsonl", "characters.jsonl", "names.jsonl",
               "identity_aliases.jsonl", "asset_reassignments.jsonl", "asset_exclusions.jsonl",
-              "asset_status_overrides.jsonl"],
+              "asset_status_overrides.jsonl", "doc_exclusions.jsonl"],
     "mirror": ["manifest.jsonl"],
 }
 

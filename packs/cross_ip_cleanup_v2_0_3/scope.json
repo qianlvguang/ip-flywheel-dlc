@@ -1,0 +1,73 @@
+{
+  "pack_id": "cross_ip_cleanup_v2_0_3",
+  "version": "2.0.3",
+  "description": "Cross-IP mis-mount & placeholder cleanup across Conan, Anpanman, Steam, iTunes, and Commons.",
+  "entities": [
+    {
+      "doc_id": ""
+    },
+    {
+      "doc_id": "adventuretime"
+    },
+    {
+      "doc_id": "amongus"
+    },
+    {
+      "doc_id": "annabelle"
+    },
+    {
+      "doc_id": "anpanman"
+    },
+    {
+      "doc_id": "coraline"
+    },
+    {
+      "doc_id": "crayonshinchan"
+    },
+    {
+      "doc_id": "dav_pilkey_dogman"
+    },
+    {
+      "doc_id": "hatsune_miku"
+    },
+    {
+      "doc_id": "kirby"
+    },
+    {
+      "doc_id": "lupinthethird"
+    },
+    {
+      "doc_id": "meitanteikonan"
+    },
+    {
+      "doc_id": "minions"
+    },
+    {
+      "doc_id": "monopoly"
+    },
+    {
+      "doc_id": "ohayou_spank"
+    },
+    {
+      "doc_id": "oster"
+    },
+    {
+      "doc_id": "paw_patrol"
+    },
+    {
+      "doc_id": "sandmaennchen"
+    },
+    {
+      "doc_id": "spotit"
+    },
+    {
+      "doc_id": "stealabrainrot"
+    },
+    {
+      "doc_id": "strawberryshortcake"
+    },
+    {
+      "doc_id": "underdog"
+    }
+  ]
+}
