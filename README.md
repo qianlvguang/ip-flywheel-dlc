@@ -1,6 +1,21 @@
 # IP Flywheel DLC
 
-## 2.0.2 当前发布
+## 2.0.4 当前发布
+
+本次 [tplv6 扩充包](packs/tplv6_expand_v2_0_4/README.md) 新增 **436 条**外置原图候选（全部为 `auto_candidate`，未获训练审批），覆盖 `tplv6` 点名薄弱 IP（`vetements` +105、`stoneisland` +88、`nebraska` +68、`ninewest` +65、`on_running` +61、`oregon` +24、`scott` +20、`sandmaennchen` +3、`shein_mark` +2；`panini_0325quanliang` 因反爬 +0）。
+
+本包仅发布纯元数据（0 张图片）。请直接下载轻量 Release 附件：
+- 本仓库 Release `v2.0.4` 附件 `dlc_tplv6_expand_v2_0_4_metadata.zip`（仅元数据包）；
+- 私有 [Assert Release `v2.0.4`](https://github.com/qianlvguang/Assert/releases/tag/v2.0.4) 附件 `assert_tplv6_v2_0_4.zip`（436 张原图 + `plan.jsonl`，约 121.7 MiB）。
+- **请勿下载 GitHub 自动生成的 `Source code (zip)`**（其仍包含 `v1.0–v2.0.1` 历史原图）。
+
+同步与发布命令：
+```bash
+/Users/nitro/Documents/Coding/ip_flywheel/.venv/bin/python ../ip_flywheel/sync_dlc_release.py --pack tplv6_expand_v2_0_4 --assert-parent 318042bcb91c1a6ca7b0436725ffa258edc1a2fc2d980f10a6f7c9ee03c9695a
+/Users/nitro/Documents/Coding/ip_flywheel/.venv/bin/python ../ip_flywheel/release_snapshot.py --activate
+```
+
+## 2.0.2 发布
 
 本次 [审核修订](packs/brand_audit_v2_0_2/README.md) 排除 22 条、降级 3,299 条。[补图候选](packs/brand_candidates_v2_0_2/README.md) 新增 1,098 条，覆盖点名的 44 个档案中的 43 个。此前空缺的 8 个档案均有候选。Benchmade 的标志命中已有原件，未重复新增。[逐项缺口](packs/brand_candidates_v2_0_2/coverage.json) 按档案去重统计，含未审核候选。
 

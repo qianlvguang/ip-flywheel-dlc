@@ -1,0 +1,35 @@
+{
+  "pack_id": "tplv6_expand_v2_0_4",
+  "version": "2.0.4",
+  "storage": "assert_vault",
+  "description": "tplv6 gap-fill expansion (externalized originals in Assert vault, auto_candidate).",
+  "entities": [
+    {
+      "doc_id": "nebraska"
+    },
+    {
+      "doc_id": "ninewest"
+    },
+    {
+      "doc_id": "on_running"
+    },
+    {
+      "doc_id": "oregon"
+    },
+    {
+      "doc_id": "sandmaennchen"
+    },
+    {
+      "doc_id": "scott"
+    },
+    {
+      "doc_id": "shein_mark"
+    },
+    {
+      "doc_id": "stoneisland"
+    },
+    {
+      "doc_id": "vetements"
+    }
+  ]
+}

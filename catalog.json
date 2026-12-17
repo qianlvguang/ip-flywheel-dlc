@@ -250,6 +250,17 @@
         "asset_status_overrides.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "doc_exclusions.jsonl": "bcf0a7fb8a179d4889f5f1f0c6996782956327edf6663f6665327d84484f2fa8"
       }
+    },
+    {
+      "id": "tplv6_expand_v2_0_4",
+      "kind": "scope",
+      "requires": [
+        "cross_ip_cleanup_v2_0_3"
+      ],
+      "files": {
+        "scope.json": "977f9b08e1d701c236f851b155647628a273141f007b6f643c3750ab572acde0",
+        "assets.jsonl": "65d5f20a72925f9e3375d702b14c6b0ce39d666d20807c425b359a947cb94ac4"
+      }
     }
   ]
 }

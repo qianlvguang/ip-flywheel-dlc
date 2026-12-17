@@ -110,5 +110,12 @@
     "requires": [
       "brand_candidates_v2_0_2"
     ]
+  },
+  {
+    "id": "tplv6_expand_v2_0_4",
+    "kind": "scope",
+    "requires": [
+      "cross_ip_cleanup_v2_0_3"
+    ]
   }
 ]

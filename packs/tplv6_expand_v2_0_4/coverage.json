@@ -1,0 +1,17 @@
+{
+  "pack_id": "tplv6_expand_v2_0_4",
+  "version": "2.0.4",
+  "assert_snapshot": "318042bcb91c1a6ca7b0436725ffa258edc1a2fc2d980f10a6f7c9ee03c9695a",
+  "total_added": 436,
+  "by_ip": {
+    "ninewest": 65,
+    "on_running": 61,
+    "sandmaennchen": 3,
+    "scott": 20,
+    "shein_mark": 2,
+    "stoneisland": 88,
+    "nebraska": 68,
+    "oregon": 24,
+    "vetements": 105
+  }
+}
