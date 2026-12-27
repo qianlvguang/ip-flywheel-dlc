@@ -1,0 +1,274 @@
+{
+  "pack_id": "name_audit_and_expand_v2_0_5",
+  "version": "2.0.5",
+  "description": "3-layer name-collision audit cleanup (exclusions + high-error P1 downgrades) and visually verified entity/brand-anchored expansion for eval_51/tplv6/P0 gaps.",
+  "entities": [
+    {
+      "doc_id": "abba"
+    },
+    {
+      "doc_id": "adidas"
+    },
+    {
+      "doc_id": "agv"
+    },
+    {
+      "doc_id": "alabama"
+    },
+    {
+      "doc_id": "alemannia_aachen"
+    },
+    {
+      "doc_id": "all_blacks"
+    },
+    {
+      "doc_id": "amongus"
+    },
+    {
+      "doc_id": "annabelle"
+    },
+    {
+      "doc_id": "apf"
+    },
+    {
+      "doc_id": "atari"
+    },
+    {
+      "doc_id": "benetton"
+    },
+    {
+      "doc_id": "carhartt"
+    },
+    {
+      "doc_id": "cbf"
+    },
+    {
+      "doc_id": "champion"
+    },
+    {
+      "doc_id": "chevrolet"
+    },
+    {
+      "doc_id": "converseallstar"
+    },
+    {
+      "doc_id": "coraline"
+    },
+    {
+      "doc_id": "corona"
+    },
+    {
+      "doc_id": "crocs_charms"
+    },
+    {
+      "doc_id": "dav_pilkey_dogman"
+    },
+    {
+      "doc_id": "dc_shoes"
+    },
+    {
+      "doc_id": "delorean"
+    },
+    {
+      "doc_id": "elvis"
+    },
+    {
+      "doc_id": "evelknievel"
+    },
+    {
+      "doc_id": "fc_twente"
+    },
+    {
+      "doc_id": "fifa_world_cup"
+    },
+    {
+      "doc_id": "foo_fighters"
+    },
+    {
+      "doc_id": "hollister"
+    },
+    {
+      "doc_id": "jeep"
+    },
+    {
+      "doc_id": "jim_beam"
+    },
+    {
+      "doc_id": "kirby"
+    },
+    {
+      "doc_id": "lacoste"
+    },
+    {
+      "doc_id": "league_nfl"
+    },
+    {
+      "doc_id": "lionel_messi"
+    },
+    {
+      "doc_id": "lord_of_the_rings"
+    },
+    {
+      "doc_id": "lupinthethird"
+    },
+    {
+      "doc_id": "maison_margiela"
+    },
+    {
+      "doc_id": "marshall"
+    },
+    {
+      "doc_id": "mercedes_benz"
+    },
+    {
+      "doc_id": "michigan_state"
+    },
+    {
+      "doc_id": "miffyrabbit"
+    },
+    {
+      "doc_id": "minions"
+    },
+    {
+      "doc_id": "monopoly"
+    },
+    {
+      "doc_id": "monsterenergy"
+    },
+    {
+      "doc_id": "montreal_canadiens"
+    },
+    {
+      "doc_id": "moschino"
+    },
+    {
+      "doc_id": "mr_men_little_miss"
+    },
+    {
+      "doc_id": "mr_porter"
+    },
+    {
+      "doc_id": "nebraska"
+    },
+    {
+      "doc_id": "newbalance"
+    },
+    {
+      "doc_id": "neymar"
+    },
+    {
+      "doc_id": "nhl"
+    },
+    {
+      "doc_id": "nike_jordan"
+    },
+    {
+      "doc_id": "nirvana"
+    },
+    {
+      "doc_id": "novak_djokovic"
+    },
+    {
+      "doc_id": "oakley"
+    },
+    {
+      "doc_id": "ohio"
+    },
+    {
+      "doc_id": "oklahoma_university"
+    },
+    {
+      "doc_id": "on_running"
+    },
+    {
+      "doc_id": "opel"
+    },
+    {
+      "doc_id": "oregon"
+    },
+    {
+      "doc_id": "pandorobo"
+    },
+    {
+      "doc_id": "panini_0325quanliang"
+    },
+    {
+      "doc_id": "pinkpanther"
+    },
+    {
+      "doc_id": "pitbull"
+    },
+    {
+      "doc_id": "ratt"
+    },
+    {
+      "doc_id": "rbfa"
+    },
+    {
+      "doc_id": "rfef"
+    },
+    {
+      "doc_id": "rilakkuma"
+    },
+    {
+      "doc_id": "rocky_horror_picture_show"
+    },
+    {
+      "doc_id": "rockybalboa"
+    },
+    {
+      "doc_id": "rundmc"
+    },
+    {
+      "doc_id": "sandmaennchen"
+    },
+    {
+      "doc_id": "scott"
+    },
+    {
+      "doc_id": "sesame_street"
+    },
+    {
+      "doc_id": "shein_mark"
+    },
+    {
+      "doc_id": "shimano"
+    },
+    {
+      "doc_id": "spotit"
+    },
+    {
+      "doc_id": "starbucks"
+    },
+    {
+      "doc_id": "stoneisland"
+    },
+    {
+      "doc_id": "taylorswift"
+    },
+    {
+      "doc_id": "triumph"
+    },
+    {
+      "doc_id": "uga"
+    },
+    {
+      "doc_id": "ugg"
+    },
+    {
+      "doc_id": "underdog"
+    },
+    {
+      "doc_id": "university_of_michigan"
+    },
+    {
+      "doc_id": "vetements"
+    },
+    {
+      "doc_id": "wku"
+    },
+    {
+      "doc_id": "yamal"
+    }
+  ]
+}

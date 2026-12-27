@@ -261,6 +261,25 @@
         "scope.json": "977f9b08e1d701c236f851b155647628a273141f007b6f643c3750ab572acde0",
         "assets.jsonl": "65d5f20a72925f9e3375d702b14c6b0ce39d666d20807c425b359a947cb94ac4"
       }
+    },
+    {
+      "id": "name_audit_and_expand_v2_0_5",
+      "kind": "scope",
+      "requires": [
+        "tplv6_expand_v2_0_4"
+      ],
+      "files": {
+        "scope.json": "de0ae75b25f1d4abd230222680a9c1a27ab464010413acb8eb4b9bb7f83c399d",
+        "assets.jsonl": "6b8418bafe2d2d68d175dd8035673b843c21c80d99673e8448582133aae2811c",
+        "macros.jsonl": "76a67485b79c009ebecb91ba4bcacf3defa59513787f7ac770ccdc16241f49cc",
+        "characters.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "names.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity_aliases.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "asset_reassignments.jsonl": "5fc6d58ff9d8f085c75c4166433153c998db07900c49938e6ec10e5fdc896602",
+        "asset_exclusions.jsonl": "b7137d6aba83761e4028d9be8ed22b944b8d2237497f05065d6aa2cc12f547bc",
+        "asset_status_overrides.jsonl": "65deaeefa62d87723f72a776808229d7abc25006805479dc9c6ff13bb9d157ab",
+        "doc_exclusions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ]
 }

@@ -1,6 +1,23 @@
 # IP Flywheel DLC
 
-## 2.0.4 当前发布
+## 2.0.5 当前发布（2.0 收官版）
+
+本次 [名称碰撞审计、广度扩充与跨 IP 重定位包](packs/name_audit_and_expand_v2_0_5/README.md)（`name_audit_and_expand_v2_0_5`）作为 **2.0 收官版**，纯元数据发布（**0 张图片**）：
+- **`assets.jsonl`**：净增 **`1,231` 条**目视复核候选原图（Assert 共入库 1,305 张；本包内移除 74 条视觉/URL 重复）；
+- **`macros.jsonl`**：新增 **`6` 个核心主类**（`benetton`、`delorean`、`fc_twente`、`montreal_canadiens`、`mr_porter`、`rocky_horror_picture_show`）；
+- **`asset_reassignments.jsonl`**：**`29` 条**跨 IP 重定位（含剔除复核回收 14 条，以及 `yamal`/`lionel_messi` → `adidas` ×7 / `fifa_world_cup` ×8）；
+- **`asset_exclusions.jsonl`**：**`2,115` 条**剔除（含 Wave 1 名称碰撞清洗 257、`base` 无损去重 1,489、名人非人物误混 42、跨包视觉/响应式 URL 去重 327）；
+- **`asset_status_overrides.jsonl`**：**`520` 条** P1 高误报降级（`match` → `auto_candidate`）。
+
+请直接下载轻量 Release 附件（**请勿下载 GitHub 自动生成的 `Source code (zip)`**）：
+- 本仓库 Release `v2.0.5` 附件 `dlc_name_audit_and_expand_v2_0_5_metadata.zip`（`269,527` 字节，SHA-256 `3541ebc8e750921b1dad49adc46f38e8bf08d57f055f45b9c318bf3e38bf7389`）；
+- 私有 [Assert Release `v2.0.5`](https://github.com/qianlvguang/Assert/releases/tag/v2.0.5) 附件 `assert_name_audit_v2_0_5.zip`（1,305 张原图 + `plan.jsonl`，约 317.1 MiB）。
+
+对应快照：
+- Assert 快照：`0735512bc4afc212a7f679565b2be2bf01f2d38da0efee6352dda2192ea03f4b`（`34,727` 对象 / `50,585` 来源 / `0` 隔离）；
+- `ip_flywheel` 活跃快照：`6aaaa32b4fb546d498945bc5f9194b60733ab1f08430e2166efb98435e4a22e2`（`16,245` 文档 / `1,792` 核心主类 / `34,026` 挂载 / `pending_visual_review: 5`）。
+
+## 2.0.4 发布
 
 本次 [tplv6 扩充包](packs/tplv6_expand_v2_0_4/README.md) 新增 **436 条**外置原图候选（全部为 `auto_candidate`，未获训练审批），覆盖 `tplv6` 点名薄弱 IP（`vetements` +105、`stoneisland` +88、`nebraska` +68、`ninewest` +65、`on_running` +61、`oregon` +24、`scott` +20、`sandmaennchen` +3、`shein_mark` +2；`panini_0325quanliang` 因反爬 +0）。
 

@@ -117,5 +117,12 @@
     "requires": [
       "cross_ip_cleanup_v2_0_3"
     ]
+  },
+  {
+    "id": "name_audit_and_expand_v2_0_5",
+    "kind": "scope",
+    "requires": [
+      "tplv6_expand_v2_0_4"
+    ]
   }
 ]

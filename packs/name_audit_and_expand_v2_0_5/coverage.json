@@ -1,0 +1,303 @@
+{
+  "pack_id": "name_audit_and_expand_v2_0_5",
+  "version": "2.0.5",
+  "parent_snapshot": "d39974a74ed09579c8a93ada941eea8f5906a49faa3c21e0e249f6e872a621a3",
+  "parent_assert_snapshot": "318042bcb91c1a6ca7b0436725ffa258edc1a2fc2d980f10a6f7c9ee03c9695a",
+  "assert_snapshot": "0735512bc4afc212a7f679565b2be2bf01f2d38da0efee6352dda2192ea03f4b",
+  "total_exclusions": 2115,
+  "total_downgrades": 521,
+  "total_added": 587,
+  "skipped_dup_images": 0,
+  "by_ip": {
+    "abba": {
+      "before_unique": 82,
+      "excluded": 3,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 79
+    },
+    "amongus": {
+      "before_unique": 98,
+      "excluded": 18,
+      "downgraded_p1": 0,
+      "added_anchored": 29,
+      "after_unique_est": 109
+    },
+    "annabelle": {
+      "before_unique": 82,
+      "excluded": 10,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 72
+    },
+    "atari": {
+      "before_unique": 77,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 76
+    },
+    "coraline": {
+      "before_unique": 108,
+      "excluded": 8,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 100
+    },
+    "dav_pilkey_dogman": {
+      "before_unique": 112,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 111
+    },
+    "elvis": {
+      "before_unique": 74,
+      "excluded": 3,
+      "downgraded_p1": 69,
+      "added_anchored": 0,
+      "after_unique_est": 71
+    },
+    "evelknievel": {
+      "before_unique": 40,
+      "excluded": 3,
+      "downgraded_p1": 34,
+      "added_anchored": 0,
+      "after_unique_est": 37
+    },
+    "kirby": {
+      "before_unique": 96,
+      "excluded": 2,
+      "downgraded_p1": 0,
+      "added_anchored": 14,
+      "after_unique_est": 108
+    },
+    "league_nfl": {
+      "before_unique": 113,
+      "excluded": 10,
+      "downgraded_p1": 38,
+      "added_anchored": 0,
+      "after_unique_est": 103
+    },
+    "miffyrabbit": {
+      "before_unique": 118,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 117
+    },
+    "minions": {
+      "before_unique": 99,
+      "excluded": 19,
+      "downgraded_p1": 0,
+      "added_anchored": 44,
+      "after_unique_est": 124
+    },
+    "monopoly": {
+      "before_unique": 56,
+      "excluded": 2,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 54
+    },
+    "mr_men_little_miss": {
+      "before_unique": 48,
+      "excluded": 7,
+      "downgraded_p1": 38,
+      "added_anchored": 0,
+      "after_unique_est": 41
+    },
+    "nebraska": {
+      "before_unique": 109,
+      "excluded": 7,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 102
+    },
+    "nhl": {
+      "before_unique": 116,
+      "excluded": 3,
+      "downgraded_p1": 47,
+      "added_anchored": 0,
+      "after_unique_est": 113
+    },
+    "nirvana": {
+      "before_unique": 74,
+      "excluded": 6,
+      "downgraded_p1": 66,
+      "added_anchored": 0,
+      "after_unique_est": 68
+    },
+    "ohio": {
+      "before_unique": 48,
+      "excluded": 3,
+      "downgraded_p1": 42,
+      "added_anchored": 0,
+      "after_unique_est": 45
+    },
+    "oklahoma_university": {
+      "before_unique": 57,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 56
+    },
+    "on_running": {
+      "before_unique": 62,
+      "excluded": 0,
+      "downgraded_p1": 0,
+      "added_anchored": 50,
+      "after_unique_est": 112
+    },
+    "oregon": {
+      "before_unique": 71,
+      "excluded": 31,
+      "downgraded_p1": 0,
+      "added_anchored": 54,
+      "after_unique_est": 94
+    },
+    "pandorobo": {
+      "before_unique": 33,
+      "excluded": 15,
+      "downgraded_p1": 0,
+      "added_anchored": 46,
+      "after_unique_est": 64
+    },
+    "panini_0325quanliang": {
+      "before_unique": 11,
+      "excluded": 0,
+      "downgraded_p1": 0,
+      "added_anchored": 104,
+      "after_unique_est": 115
+    },
+    "pinkpanther": {
+      "before_unique": 50,
+      "excluded": 8,
+      "downgraded_p1": 25,
+      "added_anchored": 0,
+      "after_unique_est": 42
+    },
+    "pitbull": {
+      "before_unique": 74,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 73
+    },
+    "ratt": {
+      "before_unique": 74,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 73
+    },
+    "rilakkuma": {
+      "before_unique": 118,
+      "excluded": 3,
+      "downgraded_p1": 42,
+      "added_anchored": 0,
+      "after_unique_est": 115
+    },
+    "rockybalboa": {
+      "before_unique": 63,
+      "excluded": 17,
+      "downgraded_p1": 0,
+      "added_anchored": 28,
+      "after_unique_est": 74
+    },
+    "rundmc": {
+      "before_unique": 74,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 73
+    },
+    "sandmaennchen": {
+      "before_unique": 42,
+      "excluded": 26,
+      "downgraded_p1": 0,
+      "added_anchored": 75,
+      "after_unique_est": 91
+    },
+    "scott": {
+      "before_unique": 74,
+      "excluded": 5,
+      "downgraded_p1": 0,
+      "added_anchored": 55,
+      "after_unique_est": 124
+    },
+    "sesame_street": {
+      "before_unique": 108,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 107
+    },
+    "shein_mark": {
+      "before_unique": 17,
+      "excluded": 8,
+      "downgraded_p1": 0,
+      "added_anchored": 39,
+      "after_unique_est": 48
+    },
+    "spotit": {
+      "before_unique": 22,
+      "excluded": 1,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 21
+    },
+    "stoneisland": {
+      "before_unique": 113,
+      "excluded": 5,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 108
+    },
+    "taylorswift": {
+      "before_unique": 76,
+      "excluded": 3,
+      "downgraded_p1": 71,
+      "added_anchored": 0,
+      "after_unique_est": 73
+    },
+    "underdog": {
+      "before_unique": 43,
+      "excluded": 19,
+      "downgraded_p1": 0,
+      "added_anchored": 49,
+      "after_unique_est": 73
+    },
+    "university_of_michigan": {
+      "before_unique": 55,
+      "excluded": 4,
+      "downgraded_p1": 49,
+      "added_anchored": 0,
+      "after_unique_est": 51
+    },
+    "vetements": {
+      "before_unique": 122,
+      "excluded": 14,
+      "downgraded_p1": 0,
+      "added_anchored": 0,
+      "after_unique_est": 108
+    }
+  },
+  "total_reroutes": 29,
+  "new_macro_classes": [
+    "mr_porter",
+    "rocky_horror_picture_show",
+    "delorean",
+    "montreal_canadiens",
+    "benetton",
+    "fc_twente"
+  ],
+  "total_assets_added": 1231,
+  "wave1_assets": 587,
+  "wave2_and_3_assets": 718,
+  "base_dedup_exclusions": 1489,
+  "celeb_burst_exclusions": 42,
+  "scope_entities": 89,
+  "visual_url_dedup_removed_self": 74,
+  "visual_url_dedup_added_excl": 327
+}
