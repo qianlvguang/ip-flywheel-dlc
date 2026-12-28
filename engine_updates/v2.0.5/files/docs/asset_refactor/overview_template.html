@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>IP Flywheel · 资产与快照档案索引</title>
+<style>
+  :root {
+    --canvas: #F6F7F5;
+    --surface: #FFFFFF;
+    --well: #ECEEE9;
+    --ink: #141918;
+    --quiet: #525C59;
+    --line: #D8DDD9;
+    --accent: #1B4332;
+    --accent-soft: #EBF3EE;
+    --accent-border: #B7D5C5;
+    --st-match-ink: #1B4332;
+    --st-match-bg: #EBF3EE;
+    --st-cand-ink: #1D4ED8;
+    --st-cand-bg: #EFF6FF;
+    --st-pend-ink: #9A3412;
+    --st-pend-bg: #FFF7ED;
+    --st-route-ink: #6D28D9;
+    --st-route-bg: #F5F3FF;
+    --st-disc-ink: #9F1239;
+    --st-disc-bg: #FFF1F2;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 14px/1.6 var(--sans);
+    background: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+  main, nav { width: min(1180px, 92vw); margin: auto; }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  nav {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  nav .brand {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    letter-spacing: -0.01em;
+  }
+  nav svg { width: 24px; height: 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  nav a { font-size: 13px; font-weight: 500; color: var(--quiet); }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.02em; }
+  h2 { font-family: var(--serif); font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; }
+  h3 { font-family: var(--serif); font-size: 18px; }
+  section { margin: 36px 0; scroll-margin-top: 76px; }
+
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero p { color: var(--quiet); margin-top: 6px; max-width: 68ch; font-size: 14px; }
+  .hero-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: #143326; text-decoration: none; }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--accent);
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    border: 1px solid var(--accent-border);
+  }
+  .btn-secondary:hover { background: var(--accent-soft); text-decoration: none; }
+
+  .heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .heading small { color: var(--quiet); font-size: 12px; font-family: var(--mono); }
+
+  /* Top Factual Ledger Strip */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .ledger-cell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .ledger-cell .label { font-size: 12px; color: var(--quiet); font-weight: 500; }
+  .ledger-cell .value {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 4px 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .ledger-cell .meta { font-size: 12px; color: var(--quiet); }
+  .ledger-cell .meta a { font-family: var(--mono); font-size: 11px; }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .b-match { color: var(--st-match-ink); background: var(--st-match-bg); }
+  .b-cand { color: var(--st-cand-ink); background: var(--st-cand-bg); }
+  .b-pend { color: var(--st-pend-ink); background: var(--st-pend-bg); }
+  .b-route { color: var(--st-route-ink); background: var(--st-route-bg); }
+  .b-disc { color: var(--st-disc-ink); background: var(--st-disc-bg); }
+  .b-tier-core { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); }
+  .b-tier-aux { color: var(--quiet); background: var(--well); border: 1px solid var(--line); }
+
+  /* Tables */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: var(--well);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: #FAFBF9; }
+  .num {
+    text-align: right;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .row-total td {
+    background: var(--accent-soft);
+    font-weight: 600;
+    border-top: 1px solid var(--accent-border);
+  }
+
+  /* Specimen Showcase */
+  .feature {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 290px;
+  }
+  .picture {
+    position: relative;
+    background: var(--well);
+    display: grid;
+    place-items: center;
+    background-image:
+      linear-gradient(45deg, #DDE1DC 25%, transparent 25%),
+      linear-gradient(-45deg, #DDE1DC 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #DDE1DC 75%),
+      linear-gradient(-45deg, transparent 75%, #DDE1DC 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    min-height: 260px;
+    border-right: 1px solid var(--line);
+  }
+  .picture > img {
+    width: 84%;
+    height: 230px;
+    object-fit: contain;
+  }
+  .thumbs {
+    position: absolute;
+    display: flex;
+    gap: 6px;
+    left: 12px;
+    bottom: 12px;
+  }
+  .thumb {
+    width: 44px;
+    height: 44px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .thumb[aria-pressed=true] { border: 2px solid var(--accent); }
+  .detail { padding: 22px 26px; min-width: 0; }
+  .tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .tabs button {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--quiet);
+    padding: 0 0 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tabs button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+  .detail p { margin: 8px 0 12px; color: var(--ink); }
+  .detail small {
+    display: block;
+    color: var(--quiet);
+    font-family: var(--mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    margin-top: 2px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 13px; font-weight: 500; }
+
+  .links-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0 40px;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--quiet);
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 920px) {
+    .ledger { grid-template-columns: 1fr 1fr; }
+    .feature { grid-template-columns: 1fr; }
+    .picture { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .ledger { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <span class="brand">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
+        <g stroke="#1B4332" stroke-width="3"><path d="M16 3a13 13 0 0 1 11 20M24 27a13 13 0 0 1-20-6M3 16A13 13 0 0 1 11 4"/></g>
+        <circle cx="16" cy="16" r="4" fill="#1B4332"/>
+      </svg>
+      IP Flywheel · 档案索引
+    </span>
+    <a href="#islands">岛屿库存</a>
+    <a href="#packs">增量包台账</a>
+    <a href="#specimens">标本核验</a>
+    <a href="#governance">模板与协同</a>
+    <a href="@@ID@@/gallery/index.html">图库</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <div class="hero">
+      <div>
+        <h1>资产与快照事实索引</h1>
+        <p>只读快照装配台账：原图内容指纹、实体档案层级、DLC 增量挂载与待复核项均由本机校验产物直接生成。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="@@ID@@/gallery/index.html">浏览完整图库</a>
+        <a class="btn-secondary" href="@@ID@@/gallery/index.html#assets">打开资产检索</a>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-cell">
+        <div class="label">Assert 去重原图</div>
+        <div class="value" id="l-vault"></div>
+        <div class="meta"><span id="l-vault-sources"></span> · <a href="checks/verified.json">verified.json</a></div>
+      </div>
+      <div class="ledger-cell">
+        <div class="label">知识档案（宏 + 子模块）</div>
+        <div class="value" id="l-docs"></div>
+        <div class="meta" id="l-docs-split"></div>
+      </div>
+      <div class="ledger-cell">
+        <div class="label">图库活跃唯一图片</div>
+        <div class="value" id="l-unique"></div>
+        <div class="meta"><span id="l-mounts"></span> · <a href="@@ID@@/release_check.json">release_check.json</a></div>
+      </div>
+      <div class="ledger-cell">
+        <div class="label">挂载状态分布</div>
+        <div class="status-row" id="l-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="islands">
+    <div class="heading">
+      <h2>核心岛屿与辅助池盘点</h2>
+      <small>7 个核心岛屿 + 2 个辅助池 · 按 docs.jsonl / assets.jsonl 实时聚合</small>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>层级</th>
+            <th>岛屿 / 池</th>
+            <th class="num">宏档案</th>
+            <th class="num">子模块</th>
+            <th class="num">有图宏</th>
+            <th class="num">唯一 match</th>
+            <th class="num">唯一 auto_candidate</th>
+            <th class="num">唯一 pending</th>
+          </tr>
+        </thead>
+        <tbody id="island-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="packs">
+    <div class="heading">
+      <h2>已装配 DLC 增量包台账</h2>
+      <small>按 pack_order 顺序排列 · 纯数字挂载明细</small>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:88px">版本</th>
+            <th>来源包标题</th>
+            <th class="num">挂载总数</th>
+            <th class="num">match</th>
+            <th class="num">auto_candidate</th>
+            <th class="num">pending_visual_review</th>
+            <th class="num">rerouted</th>
+            <th class="num">discarded</th>
+          </tr>
+        </thead>
+        <tbody id="pack-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="specimens">
+    <div class="heading">
+      <h2>标本核验示例</h2>
+      <small>点击缩略图切换原图与指纹来源</small>
+    </div>
+    <div class="feature">
+      <div class="picture"><img id="photo" alt=""><div class="thumbs" id="thumbs"></div></div>
+      <div class="detail">
+        <div id="tabs" class="tabs" role="group" aria-label="标本案例"></div>
+        <div aria-live="polite">
+          <h3 id="title"></h3>
+          <p id="story"></p>
+          <small id="trace"></small>
+          <small id="fingerprint"></small>
+        </div>
+        <div class="actions">
+          <a id="detail">查看角色档案</a>
+          <a href="@@ID@@/redirects.json">查看别名映射</a>
+          <a href="@@ID@@/gallery/index.html#assets">在资产检索中定位</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="governance">
+    <div class="heading">
+      <h2>模板、绑定、待复核与下游仓库</h2>
+      <small id="eval-lock-meta"></small>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:180px;">项目 / 仓库</th>
+            <th>事实状态</th>
+            <th style="width:160px;">产物 / 文档</th>
+          </tr>
+        </thead>
+        <tbody id="gov-rows"></tbody>
+      </table>
+    </div>
+    <div class="links-grid">
+      <a href="@@ID@@/knowledge.lock.json">knowledge.lock.json</a>
+      <a href="@@ID@@/unresolved.jsonl">unresolved.jsonl</a>
+      <a href="@@ID@@/relations/unresolved.jsonl">relations/unresolved.jsonl</a>
+      <a href="@@ID@@/relations/unmapped_dlc.jsonl">relations/unmapped_dlc.jsonl</a>
+      <a href="@@ID@@/gallery/index.html#cov-templates">审核模板覆盖对照</a>
+      <a href="checks/qat_diff.json">qat_diff.json</a>
+    </div>
+  </section>
+
+  <footer>
+    <span id="version"></span>
+    <a href="../docs/asset_refactor/implementation.md">实施记录与重建步骤</a>
+  </footer>
+</main>
+
+<script>
+const D = @@DATA@@;
+const $ = id => document.getElementById(id);
+const set = (id, text) => $(id).textContent = text;
+const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+const { report: r, summary: s, relations: l, vault: v, evaluation: e, inventory: t, eval_lock: el } = D;
+
+// Top factual ledger strip
+set('l-vault', fmt(v.verified));
+set('l-vault-sources', fmt(v.sources) + ' 条来源路径');
+const totalMacros = (D.islands || []).reduce((acc, x) => acc + x.macros, 0);
+const totalSubs = (D.islands || []).reduce((acc, x) => acc + x.submodules, 0);
+set('l-docs', fmt(r.docs));
+set('l-docs-split', '宏 ' + fmt(totalMacros) + ' · 子模块 ' + fmt(totalSubs));
+set('l-unique', fmt(r.unique_images));
+set('l-mounts', fmt(r.mounts) + ' 条挂载');
+
+const statusMeta = [
+  ['match', 'b-match'],
+  ['auto_candidate', 'b-cand'],
+  ['pending_visual_review', 'b-pend'],
+  ['rerouted', 'b-route'],
+  ['discarded', 'b-disc'],
+];
+const statusWrap = $('l-status');
+for (const [key, cls] of statusMeta) {
+  const b = document.createElement('span');
+  b.className = 'badge ' + cls;
+  b.textContent = key + ' ' + fmt(r.status[key] || 0);
+  statusWrap.append(b);
+}
+
+// 7 core islands + 2 aux pools table
+const islandBody = $('island-rows');
+let sumMacros = 0, sumSubs = 0, sumPic = 0, sumMatch = 0, sumCand = 0, sumPend = 0;
+for (const row of D.islands || []) {
+  sumMacros += row.macros;
+  sumSubs += row.submodules;
+  sumPic += row.pictured_macros;
+  sumMatch += row.unique_match;
+  sumCand += row.unique_auto_candidate;
+  sumPend += row.unique_pending_visual_review;
+  const tr = islandBody.insertRow();
+  const tierCell = tr.insertCell();
+  const tierBadge = document.createElement('span');
+  tierBadge.className = 'badge ' + (row.tier === 'core' ? 'b-tier-core' : 'b-tier-aux');
+  tierBadge.textContent = row.tier === 'core' ? '核心岛' : '辅助池';
+  tierCell.append(tierBadge);
+  const nameCell = tr.insertCell();
+  nameCell.textContent = row.label + ' ';
+  const code = document.createElement('span');
+  code.className = 'mono';
+  code.style.color = 'var(--quiet)';
+  code.textContent = '(' + row.key + ')';
+  nameCell.append(code);
+  for (const val of [row.macros, row.submodules, row.pictured_macros, row.unique_match, row.unique_auto_candidate, row.unique_pending_visual_review]) {
+    const td = tr.insertCell();
+    td.className = 'num';
+    td.textContent = fmt(val);
+  }
+}
+const itot = islandBody.insertRow();
+itot.className = 'row-total';
+itot.insertCell().textContent = '合计';
+itot.insertCell().textContent = (D.islands || []).length + ' 个分区（按分区内去重计数）';
+for (const val of [sumMacros, sumSubs, sumPic, sumMatch, sumCand, sumPend]) {
+  const td = itot.insertCell();
+  td.className = 'num';
+  td.textContent = fmt(val);
+}
+
+// Assembled DLC packs ledger table
+const PACK_TITLES = {
+  base: ['base', '主库基础层'],
+  server_docs_v1: ['v1.0', '服务端文档与映射'],
+  pokemon_index_v1: ['v1.0', '宝可梦全国图鉴'],
+  scoped_ips_v1_2: ['v1.2', '重点名单 IP 补图'],
+  media_depth_v1_3: ['v1.3', '影视动漫游戏深度补图'],
+  brand_visual_v1_3: ['v1.3', '品牌视觉参考（首批）'],
+  brand_visual_v1_4: ['v1.4', '品牌视觉参考（二批）'],
+  media_anchors_v1_4: ['v1.4', '媒体阵营与符号锚点'],
+  media_expand_v1_5: ['v1.5', '影视动漫游戏扩池'],
+  media_expand_v1_6: ['v1.6', '头部动漫与重点模板深扩'],
+  media_expand_v1_6_1: ['v1.6.1', '八大薄弱模板专项补厚'],
+  eval_51_expand_v1_7_3: ['v1.7.3', '51 评测模板与十大体育联盟扩充'],
+  wave1_expand_v2_0_0: ['v2.0.0', '第一波大扩充（名人 / 高校 / 薄弱媒体）'],
+  brand_expand_v2_0_1: ['v2.0.1', '第二波消费品牌主攻扩充'],
+  brand_audit_v2_0_2: ['v2.0.2', '品牌审核修订'],
+  brand_candidates_v2_0_2: ['v2.0.2', '外置原图品牌候选'],
+  cross_ip_cleanup_v2_0_3: ['v2.0.3', '跨 IP 错挂专项清洗'],
+  tplv6_expand_v2_0_4: ['v2.0.4', 'tplv6 外置原图扩充'],
+  name_audit_and_expand_v2_0_5: ['v2.0.5', '名称碰撞抽查清洗与锚定补图'],
+};
+function parsePackDisplay(packId) {
+  if (PACK_TITLES[packId]) return { ver: PACK_TITLES[packId][0], title: PACK_TITLES[packId][1], slug: packId };
+  const m = String(packId || '').match(/^(.*?)_v(\d+(?:_\d+)*)$/);
+  if (m) {
+    const nums = m[2].replace(/_/g, '.');
+    return { ver: nums.includes('.') ? 'v' + nums : 'v' + nums + '.0', title: m[1].replace(/_/g, ' '), slug: packId };
+  }
+  return { ver: '—', title: String(packId || ''), slug: packId };
+}
+const packBody = $('pack-rows');
+let pm = 0, pma = 0, pc = 0, pp = 0, pr = 0, pd = 0;
+for (const p of D.packs_detail || []) {
+  pm += p.mounts; pma += p.match; pc += p.auto_candidate; pp += p.pending_visual_review; pr += p.rerouted; pd += p.discarded;
+  const info = parsePackDisplay(p.name);
+  const tr = packBody.insertRow();
+  const vc = tr.insertCell();
+  vc.style.whiteSpace = 'nowrap';
+  const vtag = document.createElement('span');
+  vtag.className = 'mono';
+  vtag.style.cssText = 'font-size:12px;padding:2px 7px;border-radius:4px;background:var(--well);color:var(--ink);';
+  vtag.textContent = info.ver;
+  vc.appendChild(vtag);
+  const nc = tr.insertCell();
+  const ts = document.createElement('strong');
+  ts.textContent = info.title;
+  nc.appendChild(ts);
+  const ss = document.createElement('span');
+  ss.className = 'mono';
+  ss.style.cssText = 'font-size:11px;color:var(--quiet);margin-left:8px;';
+  ss.textContent = info.slug;
+  nc.appendChild(ss);
+  for (const val of [p.mounts, p.match, p.auto_candidate, p.pending_visual_review, p.rerouted, p.discarded]) {
+    const td = tr.insertCell();
+    td.className = 'num';
+    td.textContent = fmt(val);
+  }
+}
+const ptot = packBody.insertRow();
+ptot.className = 'row-total';
+ptot.insertCell().textContent = '合计';
+ptot.insertCell().textContent = (D.packs_detail || []).length + ' 个来源包';
+for (const val of [pm, pma, pc, pp, pr, pd]) {
+  const td = ptot.insertCell();
+  td.className = 'num';
+  td.textContent = fmt(val);
+}
+
+// Specimen showcase
+function show(i) {
+  const c = D.cases[i];
+  [...$('tabs').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  set('title', c.parent + ' · ' + c.title);
+  set('story', c.desc);
+  $('detail').href = c.url;
+  $('thumbs').replaceChildren();
+  function choose(k) {
+    $('photo').src = c.images[k];
+    $('photo').alt = c.title + '参考图 ' + (k + 1);
+    [...$('thumbs').children].forEach((b, n) => b.setAttribute('aria-pressed', n === k));
+    set('trace', '档案 ID  ' + c.id);
+    set('fingerprint', '图片来源  ' + (c.links[k].pack === 'base' ? '主库基础层' : c.links[k].pack) + '  ·  SHA-256  ' + c.links[k].sha.slice(0, 16));
+  }
+  if (c.images.length > 1) {
+    c.images.forEach((url, k) => {
+      const b = document.createElement('button');
+      const im = document.createElement('img');
+      b.className = 'thumb';
+      b.setAttribute('aria-label', '参考图 ' + (k + 1));
+      im.alt = '';
+      im.src = url;
+      b.append(im);
+      b.onclick = () => choose(k);
+      $('thumbs').append(b);
+    });
+  }
+  choose(0);
+}
+D.cases.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.textContent = c.title.split('（')[0];
+  b.onclick = () => show(i);
+  $('tabs').append(b);
+});
+show(0);
+
+// Governance & downstream repos factual table
+if (el) {
+  set('eval-lock-meta', 'eval_lock ' + el.eval_id.slice(0, 12) + ' · 排除键 ' + fmt(el.denominator.unique_image_keys));
+}
+const q = l.templates_by_review;
+const govRows = [
+  ['待人工复核图片', fmt(r.status.pending_visual_review) + ' 条挂载待目审，' + fmt(s.unresolved) + ' 条历史引用归属冲突。入库后仍需独立审批才可入训。', 'unresolved.jsonl', '@@ID@@/unresolved.jsonl'],
+  ['模板家族', fmt(r.templates) + ' 个家族：approved ' + q.approved + ' · needs_fix ' + q.needs_fix + ' · needs_asset ' + q.needs_asset + ' · quarantined ' + q.quarantined, 'relations/summary.json', '@@ID@@/relations/summary.json'],
+  ['模板关系绑定', fmt(l.source_rows) + ' 条历史绑定整理为 ' + fmt(l.canonical) + ' 条去重关系，其中 ' + fmt(l.canonical_by_status.approved) + ' 条指向 approved 模板。', 'relations/unresolved.jsonl', '@@ID@@/relations/unresolved.jsonl'],
+  ['开放清单覆盖', '按名称初筛：单候选 ' + fmt(t.single) + ' · 多候选 ' + fmt(t.ambiguous) + ' · 尚无同名候选 ' + fmt(t.missing), '审核模板覆盖对照', '@@ID@@/gallery/index.html#cov-templates'],
+  ['verify_templete', '按图片 ID 对齐历史记录 ' + fmt(e.total) + ' 条，其中 ' + fmt(e.evaluable) + ' 条可评，' + fmt(e.uncertain_or_unviewable) + ' 条不确定或不可见。', 'README.md', '../../verify_templete/README.md'],
+  ['Datawheel', '独立 pip 包暴露贴图与坐标模块；459 张可印底板通过筛选，正式训练仍需用途审批。', 'README.md', '../../Datawheel/README.md'],
+  ['CPT-SFT (v4.3.2)', '修复图像 token 上限覆盖，新增多模态同题面审计与评测 ID 覆盖校验（36/36 通过）。', 'README.md', '../../CPT-SFT/README.md'],
+  ['OPD (v1.1.0)', '独立算法包（ToDi / BSD），已移除对 CPT-SFT 已删目录的死导入（7/7 通过）。', 'README.md', '../../OPD/README.md'],
+  ['QAT', '新增 compare_profiles.py 静态核验差异，待 B300 运行时验证后统一脚本。', 'qat_diff.json', 'checks/qat_diff.json'],
+  ['lagrange-interface', '已去除脚本本机 Downloads 硬编码，支持独立目录预览。', 'README.md', '../../lagrange-interface/README.md'],
+];
+const govBody = $('gov-rows');
+for (const [name, desc, linkText, href] of govRows) {
+  const tr = govBody.insertRow();
+  const c1 = tr.insertCell();
+  c1.style.fontWeight = '600';
+  c1.textContent = name;
+  tr.insertCell().textContent = desc;
+  const c3 = tr.insertCell();
+  const a = document.createElement('a');
+  a.className = 'mono';
+  a.href = href;
+  a.textContent = linkText;
+  c3.append(a);
+}
+
+set('version', 'snapshot ' + r.snapshot_id.slice(0, 12) + '  ·  assert ' + v.id.slice(0, 12));
+</script>
+</body>
+</html>
